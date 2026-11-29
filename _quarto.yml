@@ -44,6 +44,7 @@ project:
     - lessons/02-descriptive-statistics.qmd
     - lessons/03-probability-foundations.qmd
     - lessons/04-statistical-inference-and-estimation.qmd
+    - slides/03-probability-foundations.qmd
     - extended-cases/superstore/index.qmd
     - extended-cases/superstore/practical-01-categorical-business-data.qmd
     - extended-cases/superstore/practical-02-numerical-business-data.qmd

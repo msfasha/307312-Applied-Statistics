@@ -1,0 +1,19 @@
+/* Petra burgundy accents for the Reveal.js presentation versions. */
+.reveal h1, .reveal h2, .reveal h3, .reveal .title, .reveal .subtitle {
+  color: #7a1f3d;
+  text-transform: none;
+}
+.reveal h2 { font-size: 1.6em; border-bottom: 2px solid #D6D6D6; padding-bottom: 0.15em; }
+.reveal a { color: #7a1f3d; }
+.reveal a:hover { color: #5a1730; }
+.reveal { color: #303030; }
+.reveal strong { color: #262626; }
+.reveal table { font-size: 0.85em; }
+.reveal table th { background: #F2F2F2; }
+.reveal pre { box-shadow: none; }
+.reveal pre { font-size: 0.78em; line-height: 1.35; }
+.reveal pre code { max-height: 460px; }
+.reveal div.cell-output pre code, .reveal .cell-output-stdout pre code { background: #FAFAFA; }
+.reveal .footer { color: #666666; }
+.reveal .slide-number { color: #7a1f3d; background: transparent; }
+.reveal pre code { white-space: pre-wrap; }

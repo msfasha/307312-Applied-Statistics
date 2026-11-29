@@ -82,6 +82,15 @@ The shared Petra theme is `assets/petra-theme.md`, synchronized with
 `../petra_theme/petra_theme.md`. Use the shared burgundy headings, neutral teaching
 surfaces, centred figures and consistent meaningful analytical colours.
 
+## Presentation slides
+
+`slides/03-probability-foundations.qmd` is a short Reveal.js deck for presenting
+Part 3 in class. It is a hand-written companion to the Part 3 lecture notes, not a
+generated copy, so it is exempt from the QMD/HTML/PDF/R/IPYNB synchronization rule
+and is not in the student ZIP or PDF bundle. When the lecture notes change a fact,
+number or notation that the deck also shows, update the deck by hand. Its R chunks
+run during the website render.
+
 ## Downloads
 
 Each part landing page has one resource line, formats side by side (HTML · PDF · R code), the same layout as the 307307 GenAI site; each part also offers

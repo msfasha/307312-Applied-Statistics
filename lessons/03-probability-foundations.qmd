@@ -465,23 +465,6 @@ Some random processes follow a pattern that a standard distribution describes we
 
 ::::::
 
-:::::: {.source-slide #distribution-relationships-note .course-foundation}
-### Interesting fact: distributions are a family
-
-We meet these models one at a time, but they are related. The Poisson can approximate the binomial, and the normal appears as a limit of many others. Statisticians have drawn a map of these links.
-
-- **What it is:** the *Univariate Distribution Relationship Chart*, which shows 76 distributions (19 discrete, 57 continuous) and the arrows between them.
-- **Who made it:** Lawrence M. Leemis (College of William & Mary, USA) and Jacquelyn T. McQueston. The first version was a figure by Leemis in 1986. The updated chart was published in 2008 in *The American Statistician* (vol. 62, no. 1), in its "Teacher's Corner". An interactive web version was later built with William & Mary students.
-- **Why it was created:** introductory textbooks present distributions one by one and seldom show how they connect. The chart puts the properties of each distribution and the relationships between them in a single figure.
-- **How to read it:** solid arrows are special cases or transformations, dashed arrows are limiting cases, and dotted arrows are Bayesian relationships.
-
-You do not need to learn the chart. Look at where the five models above sit on it. It also previews later lessons, since the chi-square, *t* and *F* distributions used in inference all grow out of the normal.
-
-Chart: <https://www.math.wm.edu/~leemis/chart/UDR/UDR.html>
-
-*Reference: Leemis, L. M. and McQueston, J. T. (2008). Univariate distribution relationships. The American Statistician, 62(1). DOI: 10.1198/000313008X270448.*
-::::::
-
 :::::: {.source-slide #part3-01-slide-14}
 
 ### Discrete Uniform Distribution {#part3-title-01-14}
