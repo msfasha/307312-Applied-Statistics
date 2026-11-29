@@ -84,12 +84,14 @@ surfaces, centred figures and consistent meaningful analytical colours.
 
 ## Presentation slides
 
-`slides/03-probability-foundations.qmd` is a short Reveal.js deck for presenting
-Part 3 in class. It is a hand-written companion to the Part 3 lecture notes, not a
-generated copy, so it is exempt from the QMD/HTML/PDF/R/IPYNB synchronization rule
-and is not in the student ZIP or PDF bundle. When the lecture notes change a fact,
-number or notation that the deck also shows, update the deck by hand. Its R chunks
-run during the website render.
+`slides/` holds short Reveal.js decks for presenting in class: Part 3
+(`03-probability-foundations.qmd`) and Part 4 in three decks (`04-1-inference-and-estimation.qmd`,
+`04-2-hypothesis-testing.qmd`, `04-3-regression.qmd`). Each is a hand-written
+companion to its lecture notes, not a generated copy, so it is exempt from the QMD/HTML/PDF/R/IPYNB synchronization rule
+and the decks are not in the student ZIP or PDF bundle. When the lecture notes change
+a fact, number or notation that a deck also shows, update the deck by hand. Deck R
+chunks run during the website render and read data from `data/`. Check every slide
+for overflow after editing: print with `?print-pdf` in headless Chrome and inspect.
 
 ## Downloads
 

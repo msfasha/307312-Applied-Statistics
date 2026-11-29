@@ -5,6 +5,10 @@ toc: false
 
 Study inference, sampling distributions, standard error and the CLT before confidence intervals. Continue with hypothesis testing and regression, with explained R examples throughout.
 
-- Statistical inference and estimation: [HTML](../lessons/04-statistical-inference-and-estimation.qmd) · [PDF](../pdf/04-statistical-inference-and-estimation.pdf) · [R code (.R)](../downloads/04-statistical-inference-and-estimation.R){download="04-statistical-inference-and-estimation.R"}
+- Slides (for presenting in class):
+  - [4.1 Inference and estimation](../slides/04-1-inference-and-estimation.qmd)
+  - [4.2 Hypothesis testing](../slides/04-2-hypothesis-testing.qmd)
+  - [4.3 Regression](../slides/04-3-regression.qmd)
+- Lecture notes (full explanations and all R examples): [HTML](../lessons/04-statistical-inference-and-estimation.qmd) · [PDF](../pdf/04-statistical-inference-and-estimation.pdf) · [R code (.R)](../downloads/04-statistical-inference-and-estimation.R){download="04-statistical-inference-and-estimation.R"}
 
 [Home](../index.qmd)

@@ -1,0 +1,209 @@
+---
+title: "Inference and estimation"
+subtitle: "Part 4.1 · Slides"
+author: "307312 Applied Statistics"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    margin: 0.06
+    smaller: true
+    slide-number: true
+    footer: "307312 Applied Statistics · Part 4.1: Inference and estimation"
+    code-overflow: wrap
+    code-line-numbers: false
+    css: ../assets/petra-slides.css
+    theme: simple
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: ""
+    fig.width: 7
+    fig.height: 3.4
+    fig.align: center
+---
+
+## Statistical inference
+
+**Inferential statistics** draws conclusions about a **population** from a **sample**.
+
+:::: {.columns}
+::: {.column width="55%"}
+| Term | Meaning | Example |
+|:--|:--|:--|
+| **Population** | the whole group of interest | all students at the university |
+| **Sample** | the subset we measure | 50 randomly chosen students |
+| **Parameter** | a population number | true mean weight $\mu$ |
+| **Statistic** | a sample number | sample mean weight $\bar{x}$ |
+
+**Three main tools:** estimation, hypothesis testing and regression.
+:::
+::: {.column width="45%"}
+![](../assets/inferential-statistics/part-01-slide-03-graphic-02.png){width="100%" fig-alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"}
+:::
+::::
+
+## Sampling distribution and standard error
+
+A statistic changes from sample to sample. Its **sampling distribution** is the distribution of its values over repeated random samples of the same size $n$.
+
+- The **standard error (SE)** is the standard deviation of that sampling distribution.
+- For the sample mean: $\quad E(\bar{X})=\mu, \qquad SE(\bar{X})=\dfrac{\sigma}{\sqrt{n}}$
+- If $\sigma$ is unknown, estimate the SE with $s/\sqrt{n}$.
+
+| | Standard deviation (SD) | Standard error (SE) |
+|:--|:--|:--|
+| Describes the spread of | individual observations | an estimate across repeated samples |
+| Gets smaller with larger $n$? | no | yes, as $1/\sqrt{n}$ |
+
+**Sample size vs repetitions:** $n$ is the number of observations in *one* sample. Repeating the sampling many times only shows the sampling distribution more clearly.
+
+## The Central Limit Theorem
+
+For independent observations with mean $\mu$ and standard deviation $\sigma$:
+
+> As the sample size $n$ grows, the sample mean $\bar{X}$ becomes approximately **normal**, with mean $\mu$ and standard error $\sigma/\sqrt{n}$, **whatever the shape of the population**.
+
+- It is about the distribution of **sample means**, not individual observations.
+- There is no universal "large enough" $n$. Strong skewness or extreme values need a larger $n$.
+- If the population is already normal, $\bar{X}$ is exactly normal for every $n$.
+- This is why the normal distribution appears in confidence intervals and tests for means.
+
+## Try it in R: the CLT
+
+Start with a strongly skewed population and look at sample means for $n = 2$, $10$ and $50$.
+
+```{r}
+#| fig-width: 11
+#| fig-height: 2.7
+set.seed(307312)
+par(mfrow = c(1, 3), mar = c(4, 4, 3, 1))
+for (n in c(2, 10, 50)) {
+  means <- replicate(10000, mean(rexp(n, rate = 1)))   # 10,000 sample means
+  hist(means, breaks = 40, freq = FALSE, col = "#D4D4D4",
+       main = paste("n =", n), xlab = "Sample mean")
+  curve(dnorm(x, mean = 1, sd = 1 / sqrt(n)), add = TRUE, lwd = 2, col = "#7a1f3d")
+}
+```
+
+As $n$ grows, the histogram becomes symmetric and narrower, and the normal curve fits better.
+
+## Point and interval estimates
+
+**Question:** what is the mean weight of all students at the university? We weigh a random sample of 50.
+
+- **Point estimate:** one number, the sample mean, e.g. $\bar{x}=73.16$ kg.
+- A different sample would give a different $\bar{x}$, so a single number hides the uncertainty.
+- **Interval estimate (confidence interval):** a range of plausible values for $\mu$.
+
+![](../assets/inferential-statistics/part-02-slide-09-graphic-02.png){width="50%" fig-align="center" fig-alt="Normal curve with a 95% confidence interval from the lower limit x-bar minus 1.96 s over root n to the upper limit x-bar plus 1.96 s over root n"}
+
+$$\text{CI} = \text{point estimate} \pm \text{margin of error} = \bar{x} \pm z\,\frac{\sigma}{\sqrt{n}}$$
+
+## Confidence level and significance level
+
+$$\text{confidence level} = 1-\alpha$$
+
+| Confidence level | 90% | 95% | 99% |
+|:--|:--:|:--:|:--:|
+| Significance level $\alpha$ | 10% | 5% | 1% |
+| Critical value $z$ | 1.645 | 1.96 | 2.576 |
+| R | `qnorm(0.95)` | `qnorm(0.975)` | `qnorm(0.995)` |
+
+**Meaning of 95% confidence:** if we took many samples and built an interval from each, about 95% of those intervals would contain the true $\mu$.
+
+- It describes the **method in the long run**, not a 95% chance for one particular interval.
+- Higher confidence means a **wider** interval.
+
+## Example: confidence interval with $z$
+
+Sample of $n=50$ students, mean weight $\bar{x}=73.16$ kg, population SD $\sigma=8.63$ (treated as known). Find the **90%** CI.
+
+:::: {.columns}
+::: {.column width="45%"}
+1. 90% leaves 5% in each tail: $z=1.645$
+2. Margin of error: $1.645\times\dfrac{8.63}{\sqrt{50}}\approx2.0$
+3. CI: $73.16\pm2.0=[71.2,\ 75.2]$ kg
+:::
+::: {.column width="55%"}
+```{r}
+n <- 50; xbar <- 73.16; sigma <- 8.63
+z <- qnorm(0.95)                 # 1.645
+xbar + c(-1, 1) * z * sigma / sqrt(n)
+```
+:::
+::::
+
+**Interpretation:** we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg.
+
+## The t distribution
+
+In practice $\sigma$ is **unknown**, so we use the sample SD $s$. This adds uncertainty, and the $t$ distribution allows for it.
+
+:::: {.columns}
+::: {.column width="55%"}
+- Bell-shaped and symmetric, like $z$, but with **heavier tails**.
+- Its shape depends on the **degrees of freedom**, $df=n-1$.
+- As $n$ grows, $t$ approaches $z$.
+- Use $t$ whenever $\sigma$ is estimated by $s$:
+
+$$\bar{x} \pm t_{df}\,\frac{s}{\sqrt{n}}$$
+
+- R: `qt(0.95, df = 19)` gives the 90% critical value for $n=20$: **1.729**.
+:::
+::: {.column width="45%"}
+![](../assets/inferential-statistics/part-02-slide-20-graphic-02.png){width="100%" fig-alt="The t distribution is lower in the centre and has heavier tails than the z distribution"}
+:::
+::::
+
+## Example: confidence interval with $t$
+
+Sample of $n=20$ students, $\bar{x}=72.94$ kg, sample SD $s=8.3946$. Find the **90%** CI.
+
+:::: {.columns}
+::: {.column width="45%"}
+1. $df=20-1=19$, so $t=1.729$
+2. Margin of error: $1.729\times\dfrac{8.3946}{\sqrt{20}}\approx3.25$
+3. CI: $72.94\pm3.25=[69.69,\ 76.19]$ kg
+:::
+::: {.column width="55%"}
+```{r}
+n <- 20; xbar <- 72.94; s <- 8.3946
+t <- qt(0.95, df = n - 1)        # 1.729
+xbar + c(-1, 1) * t * s / sqrt(n)
+```
+:::
+::::
+
+This interval is **wider** than the $z$ example: a smaller sample, and an estimated SD, mean more uncertainty.
+
+## How large a sample do we need?
+
+Choose the confidence level and the **margin of error** $E$ you can accept, then solve for $n$.
+
+| Estimating | Sample size | Notes |
+|:--|:--|:--|
+| a mean | $n=\dfrac{z^2\sigma^2}{E^2}$ | use a past or pilot estimate of $\sigma$ |
+| a proportion | $n=\dfrac{z^2\,p(1-p)}{E^2}$ | use $p=0.5$ if unknown (largest $n$) |
+
+**Example:** estimate a proportion within $\pm3$ percentage points at 95% confidence.
+
+```{r}
+ceiling(qnorm(0.975)^2 * 0.5 * 0.5 / 0.03^2)
+```
+
+Always round **up**, and allow extra for people who do not respond.
+
+## Summary
+
+- **Inference** uses a sample statistic to learn about a population parameter.
+- The **standard error** $\sigma/\sqrt{n}$ measures how much an estimate varies between samples.
+- The **CLT**: sample means are approximately normal for large $n$, whatever the population shape.
+- **Confidence interval:** $\bar{x}\pm z\,\sigma/\sqrt{n}$ when $\sigma$ is known; $\bar{x}\pm t\,s/\sqrt{n}$ when it is estimated.
+- Higher confidence or a smaller sample gives a **wider** interval.
+- R: `qnorm()` and `qt()` give the critical values.
+
+**Full explanations, more examples and all R code:** [Part 4 lecture notes](../lessons/04-statistical-inference-and-estimation.qmd)

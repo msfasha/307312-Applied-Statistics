@@ -17,3 +17,4 @@
 .reveal .footer { color: #666666; }
 .reveal .slide-number { color: #7a1f3d; background: transparent; }
 .reveal pre code { white-space: pre-wrap; }
+.reveal div.cell-output pre { font-size: 0.72em; line-height: 1.25; }

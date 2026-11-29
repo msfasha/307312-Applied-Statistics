@@ -1,0 +1,333 @@
+---
+title: "Hypothesis testing"
+subtitle: "Part 4.2 · Slides"
+author: "307312 Applied Statistics"
+format:
+  revealjs:
+    width: 1280
+    height: 720
+    margin: 0.06
+    smaller: true
+    slide-number: true
+    footer: "307312 Applied Statistics · Part 4.2: Hypothesis testing"
+    code-overflow: wrap
+    code-line-numbers: false
+    css: ../assets/petra-slides.css
+    theme: simple
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    comment: ""
+    fig.width: 7
+    fig.height: 3.4
+    fig.align: center
+---
+
+## What is hypothesis testing?
+
+A method that uses **sample data** to decide whether there is enough evidence for a claim about a **population**.
+
+**Business questions it answers:**
+
+- Does a new marketing campaign increase customer engagement?
+- Does a redesigned website improve conversion rates?
+- Does a new supplier lead to fewer defective products?
+- Does training improve sales team performance?
+- Is customer satisfaction different between two branches?
+
+The answer is never "proven"; it is "the data give enough evidence" or "they do not".
+
+## Null and alternative hypotheses
+
+A company claims its average delivery time is **3 days**.
+
+| | Statement | Symbols |
+|:--|:--|:--|
+| **Null hypothesis** $H_0$ | no difference: the mean **is** 3 days | $H_0:\ \mu=3$ |
+| **Alternative hypothesis** $H_a$ | there is a difference: the mean is **not** 3 days | $H_a:\ \mu\neq3$ |
+
+- $H_0$ is the **baseline**. The burden of proof is on $H_a$.
+- We either **reject** $H_0$ or **fail to reject** it. We never "accept" $H_0$.
+- *Why?* To show "all students live in Amman" we would need to check everyone; one student who lives elsewhere is enough to reject it.
+
+## Key concepts
+
+- **Significance level $\alpha$:** the risk we accept of rejecting a true $H_0$. Usually 0.05 or 0.01, chosen **before** collecting data.
+- **Test statistic:** how far the sample result is from $H_0$, in standard-error units, e.g.
+  $$t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}$$
+- **p-value:** the probability of a result at least as extreme as ours, **if $H_0$ were true**. A small p-value is strong evidence against $H_0$.
+
+**The process in brief**
+
+:::: {.columns}
+::: {.column width="45%"}
+1. State $H_0$ and $H_a$.
+2. Choose $\alpha$.
+3. Collect data and compute the test statistic.
+:::
+::: {.column width="55%"}
+4. Find the p-value.
+5. **If $p\le\alpha$, reject $H_0$**; otherwise fail to reject.
+6. Interpret the result in context.
+:::
+::::
+
+## Critical value or p-value?
+
+Both approaches always give the **same decision**.
+
+| | Critical value approach | p-value approach |
+|:--|:--|:--|
+| Compare | test statistic with a cutoff from $\alpha$ | p-value with $\alpha$ |
+| Reject $H_0$ when | the statistic is in the rejection region | $p\le\alpha$ |
+| Two-tailed, $\alpha=0.05$, $df=39$ | reject if $\lvert t\rvert > 2.02$ | reject if $p\le0.05$ |
+
+```{r}
+qt(0.975, df = 39)    # two-tailed critical value at alpha = 0.05
+```
+
+**One-tailed or two-tailed?** Use $\neq$ in $H_a$ for "different" (two tails); use $>$ or $<$ for a stated direction (one tail).
+
+## Type I and Type II errors
+
+| | $H_0$ is true | $H_0$ is false |
+|:--|:--|:--|
+| **Reject $H_0$** | **Type I error** (false alarm), probability $\alpha$ | correct decision |
+| **Fail to reject $H_0$** | correct decision | **Type II error** (missed effect) |
+
+**Example:** a company tests whether a new drug works.
+
+- **Type I:** it concludes the drug works when it does not, leading to recalls and damaged reputation.
+- **Type II:** it misses a drug that really works, losing revenue and a useful product.
+
+Lowering $\alpha$ reduces Type I errors but makes Type II errors more likely, unless the sample is larger.
+
+## Choosing the right test
+
+| Question | Data | Test | R |
+|:--|:--|:--|:--|
+| Is a mean equal to a target value? | one numerical sample | one-sample $t$ | `t.test(x, mu = )` |
+| Did the same people change? | before/after pairs | paired $t$ | `t.test(x, y, paired = TRUE)` |
+| Do two groups differ in mean? | two independent samples | two-sample $t$ | `t.test(x, y)` |
+| Is a proportion equal to a target? | successes out of $n$ | one-sample proportion | `prop.test(x, n, p = )` |
+| Do two proportions differ? | two groups of successes | two-sample proportion | `prop.test(c(x1, x2), c(n1, n2))` |
+| Are two categorical variables related? | contingency table | chi-square | `chisq.test(table)` |
+| Do three or more groups differ in mean? | one numerical, one grouping variable | ANOVA | `aov(y ~ group)` |
+
+We use $t$ tests because the population SD is almost never known.
+
+## One-sample $t$ test, two tails
+
+A logistics company believes its mean delivery time is **3 days**. A sample of 40 deliveries gives $\bar{x}=3.4$ days, $s=1.37$. Test at $\alpha=0.05$.
+
+:::: {.columns}
+::: {.column width="45%"}
+$H_0:\ \mu=3 \qquad H_a:\ \mu\neq3$
+
+$$t=\frac{3.4-3}{1.37/\sqrt{40}}\approx1.84$$
+
+$p=0.073>0.05$, so we **fail to reject** $H_0$.
+
+The data do not give enough evidence that the mean differs from 3 days.
+:::
+::: {.column width="55%"}
+```{r}
+n <- 40; xbar <- 3.4; s <- 1.37375
+t_stat <- (xbar - 3) / (s / sqrt(n))
+p_value <- 2 * pt(abs(t_stat), df = n - 1,
+                  lower.tail = FALSE)
+c(t = t_stat, p_value = p_value)
+```
+With the raw data: `t.test(times, mu = 3)`.
+:::
+::::
+
+## One-sample $t$ test, one tail
+
+A factory believes its daily output is **more than 500 units**. Over 30 days: $\bar{x}=520$, $s^2=340.07$. Test at $\alpha=0.05$.
+
+:::: {.columns}
+::: {.column width="45%"}
+$H_0:\ \mu\le500 \qquad H_a:\ \mu>500$ (upper tail)
+
+$$t=\frac{520-500}{\sqrt{340.07/30}}\approx5.94$$
+
+$p<0.001$, so we **reject** $H_0$: mean output is above 500 units.
+:::
+::: {.column width="55%"}
+```{r}
+t_stat <- (520 - 500) / sqrt(340.07 / 30)
+c(t = t_stat, critical = qt(0.95, df = 29))
+pt(t_stat, df = 29, lower.tail = FALSE)   # p-value
+```
+:::
+::::
+
+## Two-sample $t$ tests
+
+| Design | Example | R |
+|:--|:--|:--|
+| **Paired** (dependent): same people measured twice | exam scores before and after a tutorial | `t.test(after, before, paired = TRUE)` |
+| **Independent, equal variances** (pooled) | salaries of male and female graduates | `t.test(x, y, var.equal = TRUE)` |
+| **Independent, unequal variances** (Welch) | salaries in two majors | `t.test(x, y)` (Welch is R's default) |
+
+$H_0$: the two population means are equal (or the mean difference is 0).
+
+## Paired $t$ test: online tutorial
+
+Did students who took an online tutorial score higher on the second exam than the first? $H_a$: mean of (score2 − score1) $>0$.
+
+```{r}
+paired <- read.csv("data/inferential-statistics/paired_scores.csv")
+t.test(paired$score2, paired$score1, paired = TRUE, alternative = "greater")
+```
+
+$p=0.0017$: **reject** $H_0$; scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it *caused* the rise.
+
+## Independent $t$ test: graduate salaries
+
+Is the mean annual salary of male and female graduates different? Two-tailed, $\alpha=0.05$, variances assumed equal.
+
+```{r}
+salaries <- read.csv("data/inferential-statistics/graduate_salaries.csv")
+t.test(salaries$male, salaries$female, var.equal = TRUE)
+```
+
+$p<0.001$: **reject** $H_0$. Mean salaries of male and female graduates differ.
+
+## Welch $t$ test: two majors
+
+Do female political science graduates earn **more** than social science graduates? One-tailed, $\alpha=0.01$, unequal variances.
+
+```{r}
+majors <- read.csv("data/inferential-statistics/female_major_salaries.csv")
+t.test(majors$political_science, majors$social_science,
+       alternative = "greater", conf.level = 0.99)
+```
+
+$p=0.018>0.01$: **fail to reject** $H_0$. Not enough evidence at the 1% level that political science salaries are higher.
+
+## Testing proportions
+
+A **proportion** is the share of a population with a trait: satisfied customers, defective items, conversions.
+
+- The data are **categorical** (success/failure), not continuous.
+- For large samples the binomial is approximately normal, so we use a $z$ test.
+- **Condition:** $np\ge10$ and $n(1-p)\ge10$, using the hypothesised $p$.
+
+$$z=\frac{\hat{p}-p_0}{\sqrt{p_0(1-p_0)/n}}$$
+
+where $\hat{p}$ is the sample proportion and $p_0$ the value in $H_0$.
+
+## One-sample proportion test
+
+A company claims **75%** of customers are satisfied. In a sample of 200, **140** are satisfied ($\hat{p}=0.70$).
+
+$H_0:\ p=0.75 \qquad H_a:\ p\neq0.75$
+
+```{r}
+prop.test(140, 200, p = 0.75, correct = FALSE)
+```
+
+$p\approx0.10>0.05$: **fail to reject** $H_0$. The sample does not give enough evidence that satisfaction differs from 75%.
+
+## Two-sample proportion test
+
+A new treatment helped **65 of 100** patients; the standard treatment helped **50 of 100**.
+
+$H_0:\ p_1=p_2 \qquad H_a:\ p_1>p_2$
+
+```{r}
+prop.test(c(65, 50), c(100, 100), alternative = "greater", correct = FALSE)
+```
+
+$p\approx0.016<0.05$: **reject** $H_0$. The new treatment has a higher success rate.
+
+## Chi-square test of independence
+
+Are two **categorical** variables related? Example: is product preference linked to age group?
+
+1. Put the **observed** counts $O$ in a contingency table.
+2. Find the **expected** count for each cell if the variables were independent:
+   $$E=\frac{\text{row total}\times\text{column total}}{\text{grand total}}$$
+3. Compute $\displaystyle\chi^2=\sum\frac{(O-E)^2}{E}$, with $df=(\text{rows}-1)(\text{columns}-1)$.
+4. A large $\chi^2$ (small p-value) means the observed counts are far from independence.
+
+$H_0$: the variables are **independent** (no association). $\quad H_a$: they are **associated**.
+
+## Chi-square example: beverages and age
+
+:::: {.columns}
+::: {.column width="45%"}
+**Observed counts** (200 customers)
+
+| Age | Product A | Product B | Total |
+|:--|--:|--:|--:|
+| Under 30 | 30 | 40 | 70 |
+| 30 to 50 | 50 | 30 | 80 |
+| Over 50 | 20 | 30 | 50 |
+| **Total** | **100** | **100** | **200** |
+
+Expected for "Under 30, A": $70\times100/200=35$.
+:::
+::: {.column width="55%"}
+```{r}
+beverages <- matrix(c(30, 40, 50, 30, 20, 30),
+                    nrow = 3, byrow = TRUE)
+test <- chisq.test(beverages, correct = FALSE)
+test$expected
+test
+```
+:::
+::::
+
+$\chi^2\approx8.43$, $df=2$, $p\approx0.015<0.05$: **reject** $H_0$. Product preference is associated with age group.
+
+## One-way ANOVA
+
+Compares the **means of three or more** independent groups.
+
+$H_0$: all group means are equal. $\quad H_a$: at least one mean is different.
+
+- **Between-group** variation (SSB): how far the group means are from the overall mean.
+- **Within-group** variation (SSW): how spread out the values are inside each group.
+- $$F=\frac{MSB}{MSW}=\frac{SSB/(k-1)}{SSW/(N-k)}$$ where $k$ = number of groups and $N$ = total observations.
+- A large $F$ (small p-value) means the groups differ more than chance would explain.
+- If significant, a **post hoc** test (e.g. Tukey's HSD, `TukeyHSD()`) shows *which* groups differ.
+
+## ANOVA example: teaching methods
+
+Students were randomly assigned to teaching method A, B or C. Do mean test scores differ?
+
+```{r}
+methods <- read.csv("data/inferential-statistics/teaching_methods.csv")
+aggregate(score ~ group, data = methods, FUN = mean)
+summary(aov(score ~ group, data = methods))
+```
+
+$p<0.05$: **reject** $H_0$. At least one teaching method gives a different mean score.
+
+## Two-way ANOVA
+
+Two grouping factors at once. Does exam score depend on **teaching method** (traditional vs online), **gender**, or their **interaction**?
+
+```{r}
+teaching <- read.csv("data/inferential-statistics/teaching_gender.csv")
+summary(aov(score ~ gender * method, data = teaching))
+```
+
+Each row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration.
+
+## Summary
+
+- State $H_0$ (no effect) and $H_a$; choose $\alpha$ before looking at the data.
+- **Reject $H_0$ when $p\le\alpha$**; otherwise fail to reject. Never "accept" $H_0$.
+- Type I error: false alarm (probability $\alpha$). Type II error: missed effect.
+- Means: one-sample, paired and two-sample **$t$ tests**; three or more groups: **ANOVA**.
+- Proportions: **`prop.test()`**; two categorical variables: **chi-square**.
+- Statistical significance is not the same as practical importance, and association is not causation.
+
+**Full explanations, more examples and all R code:** [Part 4 lecture notes](../lessons/04-statistical-inference-and-estimation.qmd)
