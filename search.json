@@ -767,28 +767,28 @@
     "href": "slides/03-probability-foundations.html#sample-space-and-events",
     "title": "Probability foundations",
     "section": "Sample space and events",
-    "text": "Sample space and events\nRandom experiment: select one household at random from 1,000 surveyed households.\n\n\n\nOutcome: one possible result (one household).\nSample space: the set of all possible outcomes (the 1,000 households). 1,000 is the sample size.\nEvent: a subset of the sample space, e.g. the 250 households that planned to purchase.\nComplement, \\(\\text{not }A\\): everything not in \\(A\\) (the textbook writes \\(A'\\)).\n\n\nTable 4.1 Big-screen TV survey\n\n\n\nPlanned?\nBought: Yes\nBought: No\nTotal\n\n\n\n\nYes\n200\n50\n250\n\n\nNo\n100\n650\n750\n\n\nTotal\n300\n700\n1,000\n\n\n\n\\(A\\) = planned to purchase, \\(B\\) = actually purchased."
+    "text": "Sample space and events\nRandom experiment: select one household at random from 1,000 surveyed households.\n\n\n\nOutcome: one possible result (one household).\nSample space: the set of all possible outcomes (the 1,000 households). 1,000 is the sample size.\nEvent: a subset of the sample space, e.g. the 250 households that planned to purchase.\nComplement: “not planned” is everything not in “planned” (the textbook uses letters and a prime: \\(A'\\)).\n\n\nTable 4.1 Big-screen TV survey\n\n\n\nPlanned?\nBought: Yes\nBought: No\nTotal\n\n\n\n\nYes\n200\n50\n250\n\n\nNo\n100\n650\n750\n\n\nTotal\n300\n700\n1,000\n\n\n\nEvents: planned = planned to purchase, purchased = actually purchased."
   },
   {
     "objectID": "slides/03-probability-foundations.html#marginal-joint-and-or",
     "href": "slides/03-probability-foundations.html#marginal-joint-and-or",
     "title": "Probability foundations",
     "section": "Marginal, joint and “or”",
-    "text": "Marginal, joint and “or”\n\nMarginal (simple): one event, read from a table margin. \\(P(A)=\\dfrac{250}{1{,}000}=0.25\\), \\(\\quad P(B)=\\dfrac{300}{1{,}000}=0.30\\), \\(\\quad P(\\text{not }A)=1-0.25=0.75\\)\nJoint: both events together, one cell of the table. \\(P(A\\text{ and }B)=\\dfrac{200}{1{,}000}=0.20\\)\nAddition rule: at least one of the events. \\(P(A\\text{ or }B)=P(A)+P(B)-P(A\\text{ and }B)=0.25+0.30-0.20=0.35\\)\n\n\n\nMutually exclusive: cannot both occur (\\(A\\) and \\(\\text{not }A\\)).\nCollectively exhaustive: one of them must occur (\\(A\\) and \\(\\text{not }A\\) again)."
+    "text": "Marginal, joint and “or”\n\nMarginal (simple): one event, read from a table margin. \\(P(\\text{planned})=\\dfrac{250}{1{,}000}=0.25\\), \\(\\quad P(\\text{purchased})=\\dfrac{300}{1{,}000}=0.30\\), \\(\\quad P(\\text{not planned})=1-0.25=0.75\\)\nJoint: both events together, one cell of the table. \\(P(\\text{planned and purchased})=\\dfrac{200}{1{,}000}=0.20\\)\nAddition rule: at least one of the events. \\(P(\\text{planned or purchased})=P(\\text{planned})+P(\\text{purchased})-P(\\text{planned and purchased})\\)\n\\(\\qquad=0.25+0.30-0.20=0.35\\)\n\n\n\nMutually exclusive: cannot both occur (“planned” and “not planned”).\nCollectively exhaustive: one of them must occur (“planned” and “not planned” again)."
   },
   {
     "objectID": "slides/03-probability-foundations.html#conditional-probability-and-independence",
     "href": "slides/03-probability-foundations.html#conditional-probability-and-independence",
     "title": "Probability foundations",
     "section": "Conditional probability and independence",
-    "text": "Conditional probability and independence\nConditional probability: the chance of \\(B\\) given that \\(A\\) occurred. Keep only the households in \\(A\\).\n\\[P(B\\mid A)=\\frac{P(A\\text{ and }B)}{P(A)}=\\frac{0.20}{0.25}=0.80 \\qquad\\text{(200 of the 250 planners bought)}\\]\n\n\n\nReference group\nHouseholds\nBought\nProbability\n\n\n\n\nall households, \\(P(B)\\)\n1,000\n300\n0.30\n\n\nplanners, \\(P(B\\mid A)\\)\n250\n200\n0.80\n\n\nnon-planners, \\(P(B\\mid \\text{not }A)\\)\n750\n100\n0.13\n\n\n\n\nIndependent events: \\(P(B\\mid A)=P(B)\\). Here \\(0.80\\neq0.30\\), so planning and buying are dependent.\nGeneral rule: \\(P(A\\text{ and }B)=P(A)\\,P(B\\mid A)\\). Only for independent events does it become \\(P(A)\\,P(B)\\)."
+    "text": "Conditional probability and independence\nConditional probability: the chance of purchased given planned. Keep only the 250 planners.\n\\[P(\\text{purchased}\\mid\\text{planned})=\\frac{P(\\text{planned and purchased})}{P(\\text{planned})}=\\frac{0.20}{0.25}=0.80\\]\n\n\n\n\n\n\n\n\n\nReference group\nHouseholds\nBought\nProbability\n\n\n\n\nall households, \\(P(\\text{purchased})\\)\n1,000\n300\n0.30\n\n\nplanners, \\(P(\\text{purchased}\\mid\\text{planned})\\)\n250\n200\n0.80\n\n\nnon-planners, \\(P(\\text{purchased}\\mid\\text{not planned})\\)\n750\n100\n0.13\n\n\n\n\nIndependent events: \\(P(\\text{purchased}\\mid\\text{planned})=P(\\text{purchased})\\). Here \\(0.80\\neq0.30\\), so planning and buying are dependent.\nGeneral rule: \\(P(\\text{planned and purchased})=P(\\text{planned})\\,P(\\text{purchased}\\mid\\text{planned})\\).\nOnly for independent events does it become \\(P(\\text{planned})\\,P(\\text{purchased})\\)."
   },
   {
     "objectID": "slides/03-probability-foundations.html#try-it-in-r-the-tv-survey",
     "href": "slides/03-probability-foundations.html#try-it-in-r-the-tv-survey",
     "title": "Probability foundations",
     "section": "Try it in R: the TV survey",
-    "text": "Try it in R: the TV survey\n\nsurvey &lt;- matrix(c(200, 50, 100, 650), nrow = 2, byrow = TRUE,\n                 dimnames = list(planned = c(\"yes\", \"no\"), bought = c(\"yes\", \"no\")))\ntotal &lt;- sum(survey)\n\nc(P_A         = sum(survey[\"yes\", ]) / total,\n  P_B         = sum(survey[, \"yes\"]) / total,\n  P_A_and_B   = survey[\"yes\", \"yes\"] / total,\n  P_B_given_A = survey[\"yes\", \"yes\"] / sum(survey[\"yes\", ]))\n\n        P_A         P_B   P_A_and_B P_B_given_A \n       0.25        0.30        0.20        0.80 \n\n\nmatrix() stores the table; sum(survey[\"yes\", ]) adds a row, sum(survey[, \"yes\"]) adds a column."
+    "text": "Try it in R: the TV survey\n\nsurvey &lt;- matrix(c(200, 50, 100, 650), nrow = 2, byrow = TRUE,\n                 dimnames = list(planned = c(\"yes\", \"no\"), bought = c(\"yes\", \"no\")))\ntotal &lt;- sum(survey)\n\nc(planned           = sum(survey[\"yes\", ]) / total,\n  purchased         = sum(survey[, \"yes\"]) / total,\n  planned_and_purch = survey[\"yes\", \"yes\"] / total,\n  purch_given_plan  = survey[\"yes\", \"yes\"] / sum(survey[\"yes\", ]))\n\n          planned         purchased planned_and_purch  purch_given_plan \n             0.25              0.30              0.20              0.80 \n\n\nmatrix() stores the table; sum(survey[\"yes\", ]) adds a row, sum(survey[, \"yes\"]) adds a column."
   },
   {
     "objectID": "slides/03-probability-foundations.html#random-variables",
@@ -816,7 +816,7 @@
     "href": "slides/03-probability-foundations.html#the-models-we-will-use",
     "title": "Probability foundations",
     "section": "The models we will use",
-    "text": "The models we will use\n\n\n\n\n\n\n\n\n\n\nModel\nType\nDescribes\nReal-life process\nR functions\n\n\n\n\nDiscrete uniform\ndiscrete\nequally likely whole numbers\na fair die\n—\n\n\nBinomial\ndiscrete\nsuccesses in \\(n\\) independent yes/no trials\ndefective cars in a batch\ndbinom, pbinom\n\n\nPoisson\ndiscrete\nevents in a fixed interval\ncalls per hour\ndpois, ppois\n\n\nContinuous uniform\ncontinuous\nequally likely values in an interval\ndelivery arrival time\npunif\n\n\nNormal\ncontinuous\nbell-shaped measurements\nexam scores, heights\npnorm\n\n\n\nIn R, functions starting with d give \\(P(X=x)\\); functions starting with p give \\(P(X\\le x)\\). Add lower.tail = FALSE for \\(P(X&gt;x)\\)."
+    "text": "The models we will use\n\n\n\n\n\n\n\n\n\n\nModel\nType\nDescribes\nReal-life process\nR functions\n\n\n\n\nDiscrete uniform\ndiscrete\nequally likely whole numbers\na fair die\n—\n\n\nBinomial\ndiscrete\nsuccesses in \\(n\\) independent yes/no trials\ndefective cars in a batch\ndbinom, pbinom\n\n\nPoisson\ndiscrete\nevents in a fixed interval\ncalls per hour\ndpois, ppois\n\n\nContinuous uniform\ncontinuous\nequally likely values in an interval\ndelivery arrival time\npunif\n\n\nExponential\ncontinuous\nwaiting time until the next event\ntime between ATM customers\npexp\n\n\nNormal\ncontinuous\nbell-shaped measurements\nexam scores, heights\npnorm\n\n\n\nIn R: d… gives \\(P(X=x)\\) for discrete models (the density for continuous ones); p… gives \\(P(X\\le x)\\); add lower.tail = FALSE for \\(P(X&gt;x)\\)."
   },
   {
     "objectID": "slides/03-probability-foundations.html#discrete-uniform-distribution",
@@ -861,6 +861,13 @@
     "text": "Continuous uniform distribution\n\n\nEvery value in the interval \\([a,b]\\) is equally likely.\n\n\\(f(x)=\\dfrac{1}{b-a}\\), \\(\\quad E(X)=\\dfrac{a+b}{2}\\)\n\\(P(c\\le X\\le d)=\\dfrac{d-c}{b-a}\\)\n\\(P(X=x)=0\\) for one exact value.\n\nDeliveries arrive uniformly between 8 AM and 12 PM: \\(P(X&lt;9)=\\frac{1}{4}=0.25\\).\nWidget diameters are uniform between 9.8 and 10.2 mm: \\(P(X&gt;10.1)=\\frac{0.1}{0.4}=0.25\\).\n\n\n# punif(q, min, max) gives P(X &lt;= q)\nc(before_9   = punif(9, 8, 12),\n  above_10.1 = 1 - punif(10.1, 9.8, 10.2))\n\n  before_9 above_10.1 \n      0.25       0.25 \n\n\n\\(P(X&gt;10.1)=1-P(X\\le10.1)\\), the complement rule."
   },
   {
+    "objectID": "slides/03-probability-foundations.html#exponential-distribution",
+    "href": "slides/03-probability-foundations.html#exponential-distribution",
+    "title": "Probability foundations",
+    "section": "Exponential distribution",
+    "text": "Exponential distribution\n\n\nThe waiting time until the next event, when events occur independently at a constant rate \\(\\lambda\\) (textbook Section 6.4).\n\nRight-skewed, from 0 to \\(+\\infty\\): short waits are common.\n\\(P(X\\le x)=1-e^{-\\lambda x}\\)\n\\(E(X)=\\sigma=1/\\lambda\\)\nPoisson counts the events; exponential measures the time between them.\n\nATM: 20 customers per hour (\\(\\lambda=20\\)). Next customer within 6 minutes (\\(x=0.1\\) hour)?\n\\(1-e^{-20(0.1)}=1-0.1353=0.8647\\)\n\n\npexp(0.1, rate = 20)   # P(X &lt;= 0.1 hour)\n\n[1] 0.8646647\n\ncurve(dexp(x, rate = 20), from = 0, to = 0.3,\n      lwd = 2, col = \"#7a1f3d\",\n      xlab = \"Hours until next customer\",\n      ylab = \"Density\")"
+  },
+  {
     "objectID": "slides/03-probability-foundations.html#the-normal-distribution",
     "href": "slides/03-probability-foundations.html#the-normal-distribution",
     "title": "Probability foundations",
@@ -900,7 +907,7 @@
     "href": "slides/03-probability-foundations.html#summary",
     "title": "Probability foundations",
     "section": "Summary",
-    "text": "Summary\n\nProbability runs from 0 to 1; events are subsets of the sample space.\nMarginal, joint and conditional probabilities come straight from a contingency table; independence means \\(P(B\\mid A)=P(B)\\).\nA random variable is discrete (counting) or continuous (measuring).\nA distribution gives the probability of every value; \\(E(X)\\) and \\(\\sigma\\) summarise it.\nBinomial and Poisson model counts; uniform and normal model measurements.\nIn R: d… for \\(P(X=x)\\), p… for \\(P(X\\le x)\\), with lower.tail = FALSE for the upper tail.\n\nFull explanations, more examples and all R code: Part 3 lecture notes"
+    "text": "Summary\n\nProbability runs from 0 to 1; events are subsets of the sample space.\nMarginal, joint and conditional probabilities come straight from a contingency table; independence means \\(P(\\text{purchased}\\mid\\text{planned})=P(\\text{purchased})\\).\nA random variable is discrete (counting) or continuous (measuring).\nA distribution gives the probability of every value; \\(E(X)\\) and \\(\\sigma\\) summarise it.\nBinomial and Poisson model counts; uniform, exponential and normal model measurements.\nIn R: d… for \\(P(X=x)\\) (discrete) or the density (continuous), p… for \\(P(X\\le x)\\), lower.tail = FALSE for the upper tail.\n\nFull explanations, more examples and all R code: Part 3 lecture notes"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",

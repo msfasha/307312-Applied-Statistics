@@ -261,7 +261,7 @@
 <li><strong>Outcome:</strong> one possible result (one household).</li>
 <li><strong>Sample space:</strong> the set of all possible outcomes (the 1,000 households). 1,000 is the <em>sample size</em>.</li>
 <li><strong>Event:</strong> a subset of the sample space, e.g.&nbsp;the 250 households that planned to purchase.</li>
-<li><strong>Complement</strong>, <span class="math inline">\(\text{not }A\)</span>: everything not in <span class="math inline">\(A\)</span> (the textbook writes <span class="math inline">\(A'\)</span>).</li>
+<li><strong>Complement:</strong> “not planned” is everything not in “planned” (the textbook uses letters and a prime: <span class="math inline">\(A'\)</span>).</li>
 </ul>
 </div><div class="column" style="width:48%;">
 <p><strong>Table 4.1</strong> Big-screen TV survey</p>
@@ -295,28 +295,35 @@
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\(A\)</span> = planned to purchase, <span class="math inline">\(B\)</span> = actually purchased.</p>
+<p>Events: <strong>planned</strong> = planned to purchase, <strong>purchased</strong> = actually purchased.</p>
 </div></div>
 </section>
 <section id="marginal-joint-and-or" class="slide level2">
 <h2>Marginal, joint and “or”</h2>
 <ul>
-<li><strong>Marginal (simple):</strong> one event, read from a table margin. <span class="math inline">\(P(A)=\dfrac{250}{1{,}000}=0.25\)</span>, <span class="math inline">\(\quad P(B)=\dfrac{300}{1{,}000}=0.30\)</span>, <span class="math inline">\(\quad P(\text{not }A)=1-0.25=0.75\)</span></li>
-<li><strong>Joint:</strong> both events together, one cell of the table. <span class="math inline">\(P(A\text{ and }B)=\dfrac{200}{1{,}000}=0.20\)</span></li>
-<li><strong>Addition rule:</strong> at least one of the events. <span class="math inline">\(P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)=0.25+0.30-0.20=0.35\)</span></li>
+<li><strong>Marginal (simple):</strong> one event, read from a table margin. <span class="math inline">\(P(\text{planned})=\dfrac{250}{1{,}000}=0.25\)</span>, <span class="math inline">\(\quad P(\text{purchased})=\dfrac{300}{1{,}000}=0.30\)</span>, <span class="math inline">\(\quad P(\text{not planned})=1-0.25=0.75\)</span></li>
+<li><strong>Joint:</strong> both events together, one cell of the table. <span class="math inline">\(P(\text{planned and purchased})=\dfrac{200}{1{,}000}=0.20\)</span></li>
+<li><strong>Addition rule:</strong> at least one of the events. <span class="math inline">\(P(\text{planned or purchased})=P(\text{planned})+P(\text{purchased})-P(\text{planned and purchased})\)</span><br>
+<span class="math inline">\(\qquad=0.25+0.30-0.20=0.35\)</span></li>
 </ul>
 <div class="fragment">
 <ul>
-<li><strong>Mutually exclusive:</strong> cannot both occur (<span class="math inline">\(A\)</span> and <span class="math inline">\(\text{not }A\)</span>).</li>
-<li><strong>Collectively exhaustive:</strong> one of them must occur (<span class="math inline">\(A\)</span> and <span class="math inline">\(\text{not }A\)</span> again).</li>
+<li><strong>Mutually exclusive:</strong> cannot both occur (“planned” and “not planned”).</li>
+<li><strong>Collectively exhaustive:</strong> one of them must occur (“planned” and “not planned” again).</li>
 </ul>
 </div>
 </section>
 <section id="conditional-probability-and-independence" class="slide level2">
 <h2>Conditional probability and independence</h2>
-<p><strong>Conditional probability:</strong> the chance of <span class="math inline">\(B\)</span> <em>given that</em> <span class="math inline">\(A\)</span> occurred. Keep only the households in <span class="math inline">\(A\)</span>.</p>
-<p><span class="math display">\[P(B\mid A)=\frac{P(A\text{ and }B)}{P(A)}=\frac{0.20}{0.25}=0.80 \qquad\text{(200 of the 250 planners bought)}\]</span></p>
-<table class="caption-top">
+<p><strong>Conditional probability:</strong> the chance of <em>purchased</em> given <em>planned</em>. Keep only the 250 planners.</p>
+<p><span class="math display">\[P(\text{purchased}\mid\text{planned})=\frac{P(\text{planned and purchased})}{P(\text{planned})}=\frac{0.20}{0.25}=0.80\]</span></p>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 70%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Reference group</th>
@@ -327,19 +334,19 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">all households, <span class="math inline">\(P(B)\)</span></td>
+<td style="text-align: left;">all households, <span class="math inline">\(P(\text{purchased})\)</span></td>
 <td style="text-align: right;">1,000</td>
 <td style="text-align: right;">300</td>
 <td style="text-align: right;">0.30</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">planners, <span class="math inline">\(P(B\mid A)\)</span></td>
+<td style="text-align: left;">planners, <span class="math inline">\(P(\text{purchased}\mid\text{planned})\)</span></td>
 <td style="text-align: right;">250</td>
 <td style="text-align: right;">200</td>
 <td style="text-align: right;">0.80</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">non-planners, <span class="math inline">\(P(B\mid \text{not }A)\)</span></td>
+<td style="text-align: left;">non-planners, <span class="math inline">\(P(\text{purchased}\mid\text{not planned})\)</span></td>
 <td style="text-align: right;">750</td>
 <td style="text-align: right;">100</td>
 <td style="text-align: right;">0.13</td>
@@ -347,8 +354,9 @@
 </tbody>
 </table>
 <ul>
-<li><strong>Independent</strong> events: <span class="math inline">\(P(B\mid A)=P(B)\)</span>. Here <span class="math inline">\(0.80\neq0.30\)</span>, so planning and buying are <strong>dependent</strong>.</li>
-<li><strong>General rule:</strong> <span class="math inline">\(P(A\text{ and }B)=P(A)\,P(B\mid A)\)</span>. Only for independent events does it become <span class="math inline">\(P(A)\,P(B)\)</span>.</li>
+<li><strong>Independent</strong> events: <span class="math inline">\(P(\text{purchased}\mid\text{planned})=P(\text{purchased})\)</span>. Here <span class="math inline">\(0.80\neq0.30\)</span>, so planning and buying are <strong>dependent</strong>.</li>
+<li><strong>General rule:</strong> <span class="math inline">\(P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased}\mid\text{planned})\)</span>.</li>
+<li>Only for independent events does it become <span class="math inline">\(P(\text{planned})\,P(\text{purchased})\)</span>.</li>
 </ul>
 </section>
 <section id="try-it-in-r-the-tv-survey" class="slide level2">
@@ -358,13 +366,13 @@
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>                 <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="at">planned =</span> <span class="fu">c</span>(<span class="st">"yes"</span>, <span class="st">"no"</span>), <span class="at">bought =</span> <span class="fu">c</span>(<span class="st">"yes"</span>, <span class="st">"no"</span>)))</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a>total <span class="ot">&lt;-</span> <span class="fu">sum</span>(survey)</span>
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">P_A         =</span> <span class="fu">sum</span>(survey[<span class="st">"yes"</span>, ]) <span class="sc">/</span> total,</span>
-<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">P_B         =</span> <span class="fu">sum</span>(survey[, <span class="st">"yes"</span>]) <span class="sc">/</span> total,</span>
-<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">P_A_and_B   =</span> survey[<span class="st">"yes"</span>, <span class="st">"yes"</span>] <span class="sc">/</span> total,</span>
-<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">P_B_given_A =</span> survey[<span class="st">"yes"</span>, <span class="st">"yes"</span>] <span class="sc">/</span> <span class="fu">sum</span>(survey[<span class="st">"yes"</span>, ]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">planned           =</span> <span class="fu">sum</span>(survey[<span class="st">"yes"</span>, ]) <span class="sc">/</span> total,</span>
+<span id="cb1-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">purchased         =</span> <span class="fu">sum</span>(survey[, <span class="st">"yes"</span>]) <span class="sc">/</span> total,</span>
+<span id="cb1-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">planned_and_purch =</span> survey[<span class="st">"yes"</span>, <span class="st">"yes"</span>] <span class="sc">/</span> total,</span>
+<span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">purch_given_plan  =</span> survey[<span class="st">"yes"</span>, <span class="st">"yes"</span>] <span class="sc">/</span> <span class="fu">sum</span>(survey[<span class="st">"yes"</span>, ]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>        P_A         P_B   P_A_and_B P_B_given_A 
-       0.25        0.30        0.20        0.80 </code></pre>
+<pre><code>          planned         purchased planned_and_purch  purch_given_plan 
+             0.25              0.30              0.20              0.80 </code></pre>
 </div>
 </div>
 <p><code>matrix()</code> stores the table; <code>sum(survey["yes", ])</code> adds a row, <code>sum(survey[, "yes"])</code> adds a column.</p>
@@ -532,6 +540,13 @@
 <td style="text-align: left;"><code>punif</code></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">Exponential</td>
+<td style="text-align: left;">continuous</td>
+<td style="text-align: left;">waiting time until the next event</td>
+<td style="text-align: left;">time between ATM customers</td>
+<td style="text-align: left;"><code>pexp</code></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">Normal</td>
 <td style="text-align: left;">continuous</td>
 <td style="text-align: left;">bell-shaped measurements</td>
@@ -540,7 +555,7 @@
 </tr>
 </tbody>
 </table>
-<p>In R, functions starting with <strong><code>d</code></strong> give <span class="math inline">\(P(X=x)\)</span>; functions starting with <strong><code>p</code></strong> give <span class="math inline">\(P(X\le x)\)</span>. Add <code>lower.tail = FALSE</code> for <span class="math inline">\(P(X&gt;x)\)</span>.</p>
+<p>In R: <strong><code>d…</code></strong> gives <span class="math inline">\(P(X=x)\)</span> for discrete models (the density for continuous ones); <strong><code>p…</code></strong> gives <span class="math inline">\(P(X\le x)\)</span>; add <code>lower.tail = FALSE</code> for <span class="math inline">\(P(X&gt;x)\)</span>.</p>
 </section>
 <section id="discrete-uniform-distribution" class="slide level2">
 <h2>Discrete uniform distribution</h2>
@@ -667,6 +682,39 @@
 <p><span class="math inline">\(P(X&gt;10.1)=1-P(X\le10.1)\)</span>, the complement rule.</p>
 </div></div>
 </section>
+<section id="exponential-distribution" class="slide level2">
+<h2>Exponential distribution</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p>The <strong>waiting time until the next event</strong>, when events occur independently at a constant rate <span class="math inline">\(\lambda\)</span> (textbook Section 6.4).</p>
+<ul>
+<li>Right-skewed, from 0 to <span class="math inline">\(+\infty\)</span>: short waits are common.</li>
+<li><span class="math inline">\(P(X\le x)=1-e^{-\lambda x}\)</span></li>
+<li><span class="math inline">\(E(X)=\sigma=1/\lambda\)</span></li>
+<li>Poisson counts the events; exponential measures the time between them.</li>
+</ul>
+<p><strong>ATM:</strong> 20 customers per hour (<span class="math inline">\(\lambda=20\)</span>). Next customer within 6 minutes (<span class="math inline">\(x=0.1\)</span> hour)?</p>
+<p><span class="math inline">\(1-e^{-20(0.1)}=1-0.1353=0.8647\)</span></p>
+</div><div class="column" style="width:52%;">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="fl">0.1</span>, <span class="at">rate =</span> <span class="dv">20</span>)   <span class="co"># P(X &lt;= 0.1 hour)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8646647</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dexp</span>(x, <span class="at">rate =</span> <span class="dv">20</span>), <span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="fl">0.3</span>,</span>
+<span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>      <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#7a1f3d"</span>,</span>
+<span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a>      <span class="at">xlab =</span> <span class="st">"Hours until next customer"</span>,</span>
+<span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a>      <span class="at">ylab =</span> <span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="03-probability-foundations_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center" width="528"></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
 <section id="the-normal-distribution" class="slide level2">
 <h2>The normal distribution</h2>
 <div class="columns">
@@ -695,7 +743,7 @@
 <li><strong>Above 90?</strong> The remaining 5% is split between the two tails: <span class="math inline">\(280\times0.025=7\)</span> students.</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">between_58_and_90 =</span> <span class="dv">280</span> <span class="sc">*</span> <span class="fl">0.95</span>, <span class="at">above_90 =</span> <span class="dv">280</span> <span class="sc">*</span> <span class="fl">0.025</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">between_58_and_90 =</span> <span class="dv">280</span> <span class="sc">*</span> <span class="fl">0.95</span>, <span class="at">above_90 =</span> <span class="dv">280</span> <span class="sc">*</span> <span class="fl">0.025</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>between_58_and_90          above_90 
               266                 7 </code></pre>
@@ -710,7 +758,7 @@
 <p><strong>Uses:</strong> compare values from different groups, flag unusual values (<span class="math inline">\(|z|&gt;2\)</span>), and find normal probabilities.</p>
 <p><strong>Example:</strong> Khalid scored 90 in Python (mean 70, SD 10) and 90 in Database (mean 80, SD 10).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Python =</span> (<span class="dv">90</span> <span class="sc">-</span> <span class="dv">70</span>) <span class="sc">/</span> <span class="dv">10</span>, <span class="at">Database =</span> (<span class="dv">90</span> <span class="sc">-</span> <span class="dv">80</span>) <span class="sc">/</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Python =</span> (<span class="dv">90</span> <span class="sc">-</span> <span class="dv">70</span>) <span class="sc">/</span> <span class="dv">10</span>, <span class="at">Database =</span> (<span class="dv">90</span> <span class="sc">-</span> <span class="dv">80</span>) <span class="sc">/</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Python Database 
        2        1 </code></pre>
@@ -745,11 +793,11 @@
 </div><div class="column" style="width:58%;">
 <p><strong>With R</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2023284</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">90</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">90</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.0004290603</code></pre>
 </div>
@@ -762,11 +810,11 @@
 <h2>Summary</h2>
 <ul>
 <li><strong>Probability</strong> runs from 0 to 1; events are subsets of the sample space.</li>
-<li><strong>Marginal, joint and conditional</strong> probabilities come straight from a contingency table; independence means <span class="math inline">\(P(B\mid A)=P(B)\)</span>.</li>
+<li><strong>Marginal, joint and conditional</strong> probabilities come straight from a contingency table; independence means <span class="math inline">\(P(\text{purchased}\mid\text{planned})=P(\text{purchased})\)</span>.</li>
 <li>A <strong>random variable</strong> is discrete (counting) or continuous (measuring).</li>
 <li>A <strong>distribution</strong> gives the probability of every value; <span class="math inline">\(E(X)\)</span> and <span class="math inline">\(\sigma\)</span> summarise it.</li>
-<li><strong>Binomial</strong> and <strong>Poisson</strong> model counts; <strong>uniform</strong> and <strong>normal</strong> model measurements.</li>
-<li>In R: <code>d…</code> for <span class="math inline">\(P(X=x)\)</span>, <code>p…</code> for <span class="math inline">\(P(X\le x)\)</span>, with <code>lower.tail = FALSE</code> for the upper tail.</li>
+<li><strong>Binomial</strong> and <strong>Poisson</strong> model counts; <strong>uniform</strong>, <strong>exponential</strong> and <strong>normal</strong> model measurements.</li>
+<li>In R: <code>d…</code> for <span class="math inline">\(P(X=x)\)</span> (discrete) or the density (continuous), <code>p…</code> for <span class="math inline">\(P(X\le x)\)</span>, <code>lower.tail = FALSE</code> for the upper tail.</li>
 </ul>
 <p><strong>Full explanations, more examples and all R code:</strong> <a href="../lessons/03-probability-foundations.html">Part 3 lecture notes</a></p>
 

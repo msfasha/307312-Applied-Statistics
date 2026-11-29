@@ -87,6 +87,18 @@ segments(x0 = 9.8, y0 = 2.5, x1 = 10.2, y1 = 2.5,
          col = "#763D52", lwd = 3)
 par(old_par)
 
+# --- inferential-1-22-1 ---
+# The rate is 20 arrivals per hour, so time is in hours: 6 minutes = 0.1 hour.
+c(within_6_minutes = pexp(0.1, rate = 20),
+  longer_than_6_minutes = pexp(0.1, rate = 20, lower.tail = FALSE),
+  mean_minutes_between_arrivals = 60 / 20)
+# Draw the density; the shaded area up to 0.1 hour is the probability above.
+curve(dexp(x, rate = 20), from = 0, to = 0.3, lwd = 2,
+      xlab = "Hours until the next customer", ylab = "Density")
+hours <- seq(0, 0.1, length.out = 100)
+polygon(c(0, hours, 0.1), c(0, dexp(hours, rate = 20), 0), col = "#D8D8D8", border = NA)
+curve(dexp(x, rate = 20), from = 0, to = 0.3, lwd = 2, add = TRUE)
+
 # --- inferential-1-28 ---
 # c() collects the two approximate expected counts, using the original 95% empirical-rule approximation.
 # These are normal-model approximations for 280 students, not observed counts.
