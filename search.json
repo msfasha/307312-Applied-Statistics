@@ -315,172 +315,179 @@
     "text": "8. Continue\n\nKeep your tables and briefing in your Positron workspace.\nContinue to Practical 2: Order size.\nSource definitions and extract limits: data/business/README.md."
   },
   {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html",
-    "href": "lessons/04-statistical-inference-and-estimation.html",
-    "title": "Statistical inference and estimation",
+    "objectID": "slides/03-probability-foundations.html#what-is-probability",
+    "href": "slides/03-probability-foundations.html#what-is-probability",
+    "title": "Probability foundations",
+    "section": "What is probability?",
+    "text": "What is probability?\nProbability is the chance that an event will occur.\n\nAlways between 0 (impossible) and 1 (certain).\nIt describes the long run: draw a card many times (with replacement) and the share of black cards approaches 0.50.\n\n\n\n\n\n\n\n\n\nApproach\nWhere it comes from\nExample\n\n\n\n\nA priori (classical)\nknown, equally likely outcomes\n\\(P(\\text{black card})=26/52=0.50\\)\n\n\nEmpirical\nobserved data\n60% of poll respondents prefer a candidate\n\n\nSubjective\npersonal judgement\na manager thinks a product has a 0.6 chance of success\n\n\n\nThis lesson mostly uses the empirical approach: \\(P=\\dfrac{X}{T}=\\dfrac{\\text{ways the event occurs}}{\\text{total outcomes}}\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#sample-space-and-events",
+    "href": "slides/03-probability-foundations.html#sample-space-and-events",
+    "title": "Probability foundations",
+    "section": "Sample space and events",
+    "text": "Sample space and events\nRandom experiment: select one household at random from 1,000 surveyed households.\n\n\n\nOutcome: one possible result (one household).\nSample space: the set of all possible outcomes (the 1,000 households). 1,000 is the sample size.\nEvent: a subset of the sample space, e.g. the 250 households that planned to purchase.\nComplement, \\(\\text{not }A\\): everything not in \\(A\\) (the textbook writes \\(A'\\)).\n\n\nTable 4.1 Big-screen TV survey\n\n\n\nPlanned?\nBought: Yes\nBought: No\nTotal\n\n\n\n\nYes\n200\n50\n250\n\n\nNo\n100\n650\n750\n\n\nTotal\n300\n700\n1,000\n\n\n\n\\(A\\) = planned to purchase, \\(B\\) = actually purchased."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#marginal-joint-and-or",
+    "href": "slides/03-probability-foundations.html#marginal-joint-and-or",
+    "title": "Probability foundations",
+    "section": "Marginal, joint and “or”",
+    "text": "Marginal, joint and “or”\n\nMarginal (simple): one event, read from a table margin. \\(P(A)=\\dfrac{250}{1{,}000}=0.25\\), \\(\\quad P(B)=\\dfrac{300}{1{,}000}=0.30\\), \\(\\quad P(\\text{not }A)=1-0.25=0.75\\)\nJoint: both events together, one cell of the table. \\(P(A\\text{ and }B)=\\dfrac{200}{1{,}000}=0.20\\)\nAddition rule: at least one of the events. \\(P(A\\text{ or }B)=P(A)+P(B)-P(A\\text{ and }B)=0.25+0.30-0.20=0.35\\)\n\n\n\nMutually exclusive: cannot both occur (\\(A\\) and \\(\\text{not }A\\)).\nCollectively exhaustive: one of them must occur (\\(A\\) and \\(\\text{not }A\\) again)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#conditional-probability-and-independence",
+    "href": "slides/03-probability-foundations.html#conditional-probability-and-independence",
+    "title": "Probability foundations",
+    "section": "Conditional probability and independence",
+    "text": "Conditional probability and independence\nConditional probability: the chance of \\(B\\) given that \\(A\\) occurred. Keep only the households in \\(A\\).\n\\[P(B\\mid A)=\\frac{P(A\\text{ and }B)}{P(A)}=\\frac{0.20}{0.25}=0.80 \\qquad\\text{(200 of the 250 planners bought)}\\]\n\n\n\nReference group\nHouseholds\nBought\nProbability\n\n\n\n\nall households, \\(P(B)\\)\n1,000\n300\n0.30\n\n\nplanners, \\(P(B\\mid A)\\)\n250\n200\n0.80\n\n\nnon-planners, \\(P(B\\mid \\text{not }A)\\)\n750\n100\n0.13\n\n\n\n\nIndependent events: \\(P(B\\mid A)=P(B)\\). Here \\(0.80\\neq0.30\\), so planning and buying are dependent.\nGeneral rule: \\(P(A\\text{ and }B)=P(A)\\,P(B\\mid A)\\). Only for independent events does it become \\(P(A)\\,P(B)\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#try-it-in-r-the-tv-survey",
+    "href": "slides/03-probability-foundations.html#try-it-in-r-the-tv-survey",
+    "title": "Probability foundations",
+    "section": "Try it in R: the TV survey",
+    "text": "Try it in R: the TV survey\n\nsurvey &lt;- matrix(c(200, 50, 100, 650), nrow = 2, byrow = TRUE,\n                 dimnames = list(planned = c(\"yes\", \"no\"), bought = c(\"yes\", \"no\")))\ntotal &lt;- sum(survey)\n\nc(P_A         = sum(survey[\"yes\", ]) / total,\n  P_B         = sum(survey[, \"yes\"]) / total,\n  P_A_and_B   = survey[\"yes\", \"yes\"] / total,\n  P_B_given_A = survey[\"yes\", \"yes\"] / sum(survey[\"yes\", ]))\n\n        P_A         P_B   P_A_and_B P_B_given_A \n       0.25        0.30        0.20        0.80 \n\n\nmatrix() stores the table; sum(survey[\"yes\", ]) adds a row, sum(survey[, \"yes\"]) adds a column."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#random-variables",
+    "href": "slides/03-probability-foundations.html#random-variables",
+    "title": "Probability foundations",
+    "section": "Random variables",
+    "text": "Random variables\nA random variable records the numerical result of a random process. Its value is not known in advance.\n\n\n\n\n\n\n\n\n\nDiscrete\nContinuous\n\n\n\n\nValues come from\ncounting\nmeasuring\n\n\nPossible values\ncan be listed: 0, 1, 2, …\nany value in an interval\n\n\nProbability of one exact value\ncan be positive\nalways 0\n\n\nProbabilities come from\nadding values\narea under a curve\n\n\nExamples\nmortgages approved per week, defective items\nheight, delivery time, weight"
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#probability-distributions",
+    "href": "slides/03-probability-foundations.html#probability-distributions",
+    "title": "Probability foundations",
+    "section": "Probability distributions",
+    "text": "Probability distributions\nA probability distribution lists every possible value of a random variable with its probability.\n\nDiscrete: the probability mass function (PMF), \\(P(X=x)\\).\nContinuous: the probability density function (PDF), \\(f(x)\\). Probability is the area under the curve.\nBoth: the cumulative distribution function (CDF), \\(F(x)=P(X\\le x)\\).\n\nValid distribution: every probability is between 0 and 1, and all probabilities add to 1.\nSummary numbers\n\nExpected value (mean): \\(E(X)=\\mu=\\sum x\\,P(x)\\), a probability-weighted average.\nVariance: \\(\\sigma^2=\\sum (x-\\mu)^2P(x)\\); standard deviation \\(\\sigma=\\sqrt{\\sigma^2}\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#example-mortgages-approved-per-week",
+    "href": "slides/03-probability-foundations.html#example-mortgages-approved-per-week",
+    "title": "Probability foundations",
+    "section": "Example: mortgages approved per week",
+    "text": "Example: mortgages approved per week\n\\(X\\) = number of home mortgages approved per week at a bank branch (textbook Table 5.1).\n\n\n\n\\(x\\)\n0\n1\n2\n3\n4\n5\n6\n\n\n\n\n\\(P(X=x)\\)\n0.10\n0.10\n0.20\n0.30\n0.15\n0.10\n0.05\n\n\n\n\n\n\n\\(P(X\\ge4)=0.15+0.10+0.05=0.30\\)\n\\(P(X\\le2)=0.10+0.10+0.20=0.40\\)\n\\(E(X)=2.8\\) approvals per week (long-run average)\n\\(\\sigma=\\sqrt{2.46}\\approx1.57\\)\n\n\n\nx &lt;- 0:6\np &lt;- c(.10, .10, .20, .30, .15, .10, .05)\nmu &lt;- sum(x * p)\n\nc(total       = sum(p),\n  P_4_or_more = sum(p[x &gt;= 4]),\n  mean        = mu,\n  sd          = sqrt(sum((x - mu)^2 * p)))\n\n      total P_4_or_more        mean          sd \n   1.000000    0.300000    2.800000    1.568439"
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#the-models-we-will-use",
+    "href": "slides/03-probability-foundations.html#the-models-we-will-use",
+    "title": "Probability foundations",
+    "section": "The models we will use",
+    "text": "The models we will use\n\n\n\n\n\n\n\n\n\n\nModel\nType\nDescribes\nReal-life process\nR functions\n\n\n\n\nDiscrete uniform\ndiscrete\nequally likely whole numbers\na fair die\n—\n\n\nBinomial\ndiscrete\nsuccesses in \\(n\\) independent yes/no trials\ndefective cars in a batch\ndbinom, pbinom\n\n\nPoisson\ndiscrete\nevents in a fixed interval\ncalls per hour\ndpois, ppois\n\n\nContinuous uniform\ncontinuous\nequally likely values in an interval\ndelivery arrival time\npunif\n\n\nNormal\ncontinuous\nbell-shaped measurements\nexam scores, heights\npnorm\n\n\n\nIn R, functions starting with d give \\(P(X=x)\\); functions starting with p give \\(P(X\\le x)\\). Add lower.tail = FALSE for \\(P(X&gt;x)\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#discrete-uniform-distribution",
+    "href": "slides/03-probability-foundations.html#discrete-uniform-distribution",
+    "title": "Probability foundations",
+    "section": "Discrete uniform distribution",
+    "text": "Discrete uniform distribution\n\n\nEvery whole number from \\(a\\) to \\(b\\) is equally likely.\n\n\\(P(X=x)=\\dfrac{1}{b-a+1}\\)\n\\(E(X)=\\dfrac{a+b}{2}\\)\n\nFair die (\\(a=1\\), \\(b=6\\)):\n\n\\(P(X=3)=1/6\\approx0.167\\)\n\\(P(\\text{even})=3/6=0.5\\)\n\\(P(2\\le X\\le5)=4/6\\approx0.667\\)\n\\(E(X)=3.5\\)\n\n\n\nx &lt;- 1:6            # the six faces\np &lt;- rep(1/6, 6)    # each has probability 1/6\n\nc(three       = p[3],\n  even        = sum(p[x %in% c(2, 4, 6)]),\n  from_2_to_5 = sum(p[x &gt;= 2 & x &lt;= 5]))\n\n      three        even from_2_to_5 \n  0.1666667   0.5000000   0.6666667"
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#binomial-distribution",
+    "href": "slides/03-probability-foundations.html#binomial-distribution",
+    "title": "Probability foundations",
+    "section": "Binomial distribution",
+    "text": "Binomial distribution\nCounts the successes in \\(n\\) independent trials, each with the same success probability \\(p\\).\n\\[P(X=x)=\\binom{n}{x}p^x(1-p)^{n-x}\\qquad E(X)=np\\qquad \\operatorname{Var}(X)=np(1-p)\\]\n\n\\(n\\) = number of trials, \\(p\\) = success probability on each trial.\n\\(\\binom{n}{x}\\) (“\\(n\\) choose \\(x\\)”) counts the ways to place \\(x\\) successes among \\(n\\) trials.\nExample: 10 fair coin tosses, exactly 2 heads: \\(\\binom{10}{2}(0.5)^{10}=45/1024\\approx0.044\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#why-the-combination-term",
+    "href": "slides/03-probability-foundations.html#why-the-combination-term",
+    "title": "Probability foundations",
+    "section": "Why the combination term?",
+    "text": "Why the combination term?\nToss a fair coin three times. Each of the 8 sequences has probability \\(1/8\\).\n\n\n\n\n\n\\(\\binom{3}{2}=3\\) sequences, so \\(P(X=2)=3\\times\\frac{1}{8}=\\frac{3}{8}\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#binomial-in-r-defective-cars",
+    "href": "slides/03-probability-foundations.html#binomial-in-r-defective-cars",
+    "title": "Probability foundations",
+    "section": "Binomial in R: defective cars",
+    "text": "Binomial in R: defective cars\nA factory’s defect rate is 2%, and it makes 80 cars a month (\\(n=80\\), \\(p=0.02\\), \\(E(X)=1.6\\)).\n\n\n\nn &lt;- 80      # cars (trials)\np &lt;- 0.02    # defect probability\n\nc(exactly_2   = dbinom(2, n, p),\n  less_than_2 = pbinom(1, n, p),\n  more_than_2 = pbinom(2, n, p, lower.tail = FALSE),\n  none        = dbinom(0, n, p))\n\n  exactly_2 less_than_2 more_than_2        none \n  0.2614454   0.5229735   0.2155811   0.1986489 \n\n\n“Less than 2” means \\(X\\le1\\), so we use pbinom(1, ...).\n\n\nbarplot(dbinom(0:8, n, p),\n        names.arg = 0:8,\n        col = \"#7a1f3d\",\n        xlab = \"Defective cars\")"
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#poisson-distribution",
+    "href": "slides/03-probability-foundations.html#poisson-distribution",
+    "title": "Probability foundations",
+    "section": "Poisson distribution",
+    "text": "Poisson distribution\nCounts events in a fixed interval of time or space. One parameter, \\(\\lambda\\), the average count.\n\\[P(X=x)=\\frac{\\lambda^x e^{-\\lambda}}{x!}\\qquad E(X)=\\operatorname{Var}(X)=\\lambda\\]\nAssumes events are independent and occur at a constant rate.\nExample: a call centre receives 1,000 calls per hour on average and can handle 1,100. What is the chance that calls exceed capacity?\n\nppois(1100, lambda = 1000, lower.tail = FALSE)   # P(X &gt; 1100)\n\n[1] 0.000867641\n\n\nAbout 0.1%: exceeding capacity in a given hour is rare under this model."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#continuous-uniform-distribution",
+    "href": "slides/03-probability-foundations.html#continuous-uniform-distribution",
+    "title": "Probability foundations",
+    "section": "Continuous uniform distribution",
+    "text": "Continuous uniform distribution\n\n\nEvery value in the interval \\([a,b]\\) is equally likely.\n\n\\(f(x)=\\dfrac{1}{b-a}\\), \\(\\quad E(X)=\\dfrac{a+b}{2}\\)\n\\(P(c\\le X\\le d)=\\dfrac{d-c}{b-a}\\)\n\\(P(X=x)=0\\) for one exact value.\n\nDeliveries arrive uniformly between 8 AM and 12 PM: \\(P(X&lt;9)=\\frac{1}{4}=0.25\\).\nWidget diameters are uniform between 9.8 and 10.2 mm: \\(P(X&gt;10.1)=\\frac{0.1}{0.4}=0.25\\).\n\n\n# punif(q, min, max) gives P(X &lt;= q)\nc(before_9   = punif(9, 8, 12),\n  above_10.1 = 1 - punif(10.1, 9.8, 10.2))\n\n  before_9 above_10.1 \n      0.25       0.25 \n\n\n\\(P(X&gt;10.1)=1-P(X\\le10.1)\\), the complement rule."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#the-normal-distribution",
+    "href": "slides/03-probability-foundations.html#the-normal-distribution",
+    "title": "Probability foundations",
+    "section": "The normal distribution",
+    "text": "The normal distribution\n\n\nThe most widely used distribution in statistics (Gaussian, bell curve).\n\nSymmetric and bell-shaped; mean = median = mode.\nCompletely described by two parameters: the mean \\(\\mu\\) and the standard deviation \\(\\sigma\\).\nThe area under the curve is the probability.\n\nEmpirical rule:\n\nabout 68% of values within \\(\\mu\\pm1\\sigma\\)\nabout 95% within \\(\\mu\\pm2\\sigma\\)\nabout 99.7% within \\(\\mu\\pm3\\sigma\\)"
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#empirical-rule-example",
+    "href": "slides/03-probability-foundations.html#empirical-rule-example",
+    "title": "Probability foundations",
+    "section": "Empirical rule example",
+    "text": "Empirical rule example\nA class of 280 students has exam mean 74 and standard deviation 8.\n\nBetween 58 and 90? These are \\(74\\pm2\\times8\\), so about 95%: \\(280\\times0.95=266\\) students.\nAbove 90? The remaining 5% is split between the two tails: \\(280\\times0.025=7\\) students.\n\n\nc(between_58_and_90 = 280 * 0.95, above_90 = 280 * 0.025)\n\nbetween_58_and_90          above_90 \n              266                 7 \n\n\nThese are approximate expected counts from the normal model, not observed totals."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#the-z-score",
+    "href": "slides/03-probability-foundations.html#the-z-score",
+    "title": "Probability foundations",
+    "section": "The z-score",
+    "text": "The z-score\n\\[z=\\frac{x-\\mu}{\\sigma}\\]\nThe number of standard deviations a value lies above (positive) or below (negative) the mean. The mean has \\(z=0\\).\nUses: compare values from different groups, flag unusual values (\\(|z|&gt;2\\)), and find normal probabilities.\nExample: Khalid scored 90 in Python (mean 70, SD 10) and 90 in Database (mean 80, SD 10).\n\nc(Python = (90 - 70) / 10, Database = (90 - 80) / 10)\n\n  Python Database \n       2        1 \n\n\nRelative to each class, he did better in Python (\\(z=2\\)) than in Database (\\(z=1\\))."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#standard-normal-distribution-and-the-z-table",
+    "href": "slides/03-probability-foundations.html#standard-normal-distribution-and-the-z-table",
+    "title": "Probability foundations",
+    "section": "Standard normal distribution and the z-table",
+    "text": "Standard normal distribution and the z-table\n\nThe standard normal distribution has mean 0 and standard deviation 1.\nConverting any normal value to \\(z\\) lets one table of areas serve every normal distribution.\nThe z-table gives the area to the left of \\(z\\), that is \\(P(Z\\le z)\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#normal-probabilities-table-and-r",
+    "href": "slides/03-probability-foundations.html#normal-probabilities-table-and-r",
+    "title": "Probability foundations",
+    "section": "Normal probabilities: table and R",
+    "text": "Normal probabilities: table and R\nExam scores are normal with mean 70 and SD 6. What is \\(P(\\text{score}&gt;75)\\)?\n\n\nWith the z-table\n\n\\(z=\\dfrac{75-70}{6}=0.83\\)\nTable: \\(P(Z\\le0.83)=0.7967\\)\n\\(P(\\text{score}&gt;75)=1-0.7967\\) \\(=0.2033\\), about 20%\n\n\nWith R\n\npnorm(75, mean = 70, sd = 6, lower.tail = FALSE)\n\n[1] 0.2023284\n\npnorm(90, mean = 70, sd = 6, lower.tail = FALSE)\n\n[1] 0.0004290603\n\n\nA score above 90 is very rare: about 0.04%.\n\nR gives the exact area; the table result differs slightly because \\(z\\) is rounded to 0.83."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#summary",
+    "href": "slides/03-probability-foundations.html#summary",
+    "title": "Probability foundations",
+    "section": "Summary",
+    "text": "Summary\n\nProbability runs from 0 to 1; events are subsets of the sample space.\nMarginal, joint and conditional probabilities come straight from a contingency table; independence means \\(P(B\\mid A)=P(B)\\).\nA random variable is discrete (counting) or continuous (measuring).\nA distribution gives the probability of every value; \\(E(X)\\) and \\(\\sigma\\) summarise it.\nBinomial and Poisson model counts; uniform and normal model measurements.\nIn R: d… for \\(P(X=x)\\), p… for \\(P(X\\le x)\\), with lower.tail = FALSE for the upper tail.\n\nFull explanations, more examples and all R code: Part 3 lecture notes"
+  },
+  {
+    "objectID": "lessons/03-probability-foundations.html",
+    "href": "lessons/03-probability-foundations.html",
+    "title": "Probability foundations",
     "section": "",
     "text": "Read each topic and run the Try this in R examples beside it."
   },
   {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-02",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-02",
-    "title": "Statistical inference and estimation",
-    "section": "4.1 Statistical inference and estimation",
-    "text": "4.1 Statistical inference and estimation"
-  },
-  {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-03",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-03",
-    "title": "Statistical inference and estimation",
-    "section": "4.2 Hypothesis testing",
-    "text": "4.2 Hypothesis testing"
-  },
-  {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-04",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-04",
-    "title": "Statistical inference and estimation",
-    "section": "4.3 Regression",
-    "text": "4.3 Regression"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html",
-    "href": "lessons/02-descriptive-statistics.html",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "",
-    "text": "This notebook combines the descriptive-statistics teaching material with all 20 executable R examples. Read each topic, then run its Try this in R example in Positron. Open the top-level course folder first and run Example 1 to load students; later examples reuse it."
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-01",
-    "href": "lessons/02-descriptive-statistics.html#source-title-01",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "307312 Applied Statistics — Masters Level",
-    "text": "307312 Applied Statistics — Masters Level"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-07",
-    "href": "lessons/02-descriptive-statistics.html#source-title-07",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Types of Data & Levels of Measurements",
-    "text": "Types of Data & Levels of Measurements"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
-    "href": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Data collection and survey quality",
-    "text": "Data collection and survey quality\nBefore summarizing data, ask how they were obtained.\n\nSource: Are suitable data already available, or must we collect them?\nSelection: Who or what should be included?\nMeasurement: How will we obtain comparable, trustworthy answers?\n\nBy the end of this section, you should be able to select a collection approach, justify a survey mode and sampling method, and identify likely survey errors."
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-13",
-    "href": "lessons/02-descriptive-statistics.html#source-title-13",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Descriptive Statistics Tools",
-    "text": "Descriptive Statistics Tools"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-20",
-    "href": "lessons/02-descriptive-statistics.html#source-title-20",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Data Visualization",
-    "text": "Data Visualization"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-35",
-    "href": "lessons/02-descriptive-statistics.html#source-title-35",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Numerical Measures in Descriptive Statistics",
-    "text": "Numerical Measures in Descriptive Statistics"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-57",
-    "href": "lessons/02-descriptive-statistics.html#source-title-57",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Measures of Association",
-    "text": "Measures of Association\n\nCovariance and Coefficient of Correlation"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-65",
-    "href": "lessons/02-descriptive-statistics.html#source-title-65",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Measures of Distribution",
-    "text": "Measures of Distribution\n\nSymmetry and Skewness"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-70",
-    "href": "lessons/02-descriptive-statistics.html#source-title-70",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Percentiles, Quartiles and Boxplots",
-    "text": "Percentiles, Quartiles and Boxplots"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#review-together",
-    "href": "lessons/02-descriptive-statistics.html#review-together",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Review together",
-    "text": "Review together\n\nWhich tables summarize a single variable, and which compare two variables?\nWhich charts suit categorical data, and which suit numerical data?\nWhen should observations be joined by a line? How does a dot plot differ from a histogram?\nHow do the mean and median describe different aspects of the same distribution?\nWhich dispersion measures retain the original units, and which do not?\nWhat do the 90th percentile and the quartiles tell us about the data?\nWhy does an outlier flag call for investigation rather than automatic deletion?"
-  },
-  {
-    "objectID": "extended-cases/index.html",
-    "href": "extended-cases/index.html",
-    "title": "Extended scenarios",
-    "section": "",
-    "text": "Apply the course methods to another business setting after the relevant course topics.\nEach case stays together as one notebook, with a worked analysis and independent business tasks.\nYour instructor may assign selected cases or sections; the extended cases are optional.\nANOVA, forecasting and process control include introductions and are marked as extensions.\nCases 1–6 draw on Berenson, Levine and Krehbiel’s Basic Business Statistics: Concepts and Applications, ninth edition. Each identifies its source, observational unit and limits; Oxford uses reported summary inputs rather than raw box weights."
-  },
-  {
-    "objectID": "extended-cases/index.html#downloads",
-    "href": "extended-cases/index.html#downloads",
-    "title": "Extended scenarios",
-    "section": "Downloads",
-    "text": "Downloads\n\nPositron files (.zip) — editable notebooks and data for running the code.\nPDF collection (.zip) — all lessons and scenarios for reading.\n\nHome"
-  },
-  {
-    "objectID": "course/part-3.html",
-    "href": "course/part-3.html",
+    "objectID": "lessons/03-probability-foundations.html#part3-01",
+    "href": "lessons/03-probability-foundations.html#part3-01",
     "title": "Probability foundations",
-    "section": "",
-    "text": "Start with random experiments, outcomes and events, then study random variables and probability distributions with explained R examples.\n\nProbability foundations: HTML · PDF · R code (.R)\n\nHome"
+    "section": "3.1 Random events and probability",
+    "text": "3.1 Random events and probability\nProbability is the chance that something happens. This lesson follows the approach and examples of Berenson, Levine et al., Basic Business Statistics: Concepts and Applications, 9th ed., Chapters 4 and 5.\n\nExample 1 (3.1): a survey of 1,000 households asked whether they planned to buy a big-screen television and whether they actually bought one.\nExample 2 (3.2–3.3): the number of home mortgages a bank branch approves in a week."
   },
   {
-    "objectID": "course/part-1.html",
-    "href": "course/part-1.html",
-    "title": "Part 1: Introduction to R",
-    "section": "",
-    "text": "One concise, runnable notebook covers R and Positron, basic programming, data frames, dplyr, conventional plots and ggplot2 pipelines.\n\nIntroduction to R: HTML · PDF · R code (.R)\n\nHome"
+    "objectID": "lessons/03-probability-foundations.html#part3-title-01-07",
+    "href": "lessons/03-probability-foundations.html#part3-title-01-07",
+    "title": "Probability foundations",
+    "section": "3.2 Random variables",
+    "text": "3.2 Random variables\nUnderstanding the Basics of Probability in Statistics"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "307312 Applied Statistics",
-    "section": "",
-    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
-  },
-  {
-    "objectID": "index.html#course-material",
-    "href": "index.html#course-material",
-    "title": "307312 Applied Statistics",
-    "section": "",
-    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
-  },
-  {
-    "objectID": "index.html#other-downloads",
-    "href": "index.html#other-downloads",
-    "title": "307312 Applied Statistics",
-    "section": "Other Downloads",
-    "text": "Other Downloads\n\nDownload R code files\nPDF collection (.zip)\nExtended scenarios"
-  },
-  {
-    "objectID": "course/part-2.html",
-    "href": "course/part-2.html",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "",
-    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nDescriptive Statistics — explanations and R examples: HTML · PDF · R code (.R)\n\nHome"
-  },
-  {
-    "objectID": "course/part-4.html",
-    "href": "course/part-4.html",
-    "title": "Statistical inference and estimation",
-    "section": "",
-    "text": "Study inference, sampling distributions, standard error and the CLT before confidence intervals. Continue with hypothesis testing and regression, with explained R examples throughout.\n\nStatistical inference and estimation: HTML · PDF · R code (.R)\n\nHome"
+    "objectID": "lessons/03-probability-foundations.html#part3-title-01-11",
+    "href": "lessons/03-probability-foundations.html#part3-title-01-11",
+    "title": "Probability foundations",
+    "section": "3.3 Probability distributions",
+    "text": "3.3 Probability distributions\n\nDiscrete and Continuous Probability Distributions\nA distribution shows how the total probability of 1 is shared among the values of a random variable."
   },
   {
     "objectID": "lessons/01-introduction-to-r.html",
@@ -581,32 +588,172 @@
     "text": "Sources\nCondensed and adapted from the four supplied 307307 R introduction notebooks and their images, retained in the course reference history. The Superstore CSV is unchanged tutorial data supplied with those materials. The original pipe and Grammar of Graphics illustrations are retained unchanged from the supplied 307307 material. The car examples use the built-in R datasets::mtcars data and the units/provenance documented in ?mtcars.\nOfficial references: R project contributors, Introduction to R, dplyr, ggplot2, Quarto with R, and Positron workspace layout."
   },
   {
-    "objectID": "lessons/03-probability-foundations.html",
-    "href": "lessons/03-probability-foundations.html",
+    "objectID": "course/part-4.html",
+    "href": "course/part-4.html",
+    "title": "Statistical inference and estimation",
+    "section": "",
+    "text": "Study inference, sampling distributions, standard error and the CLT before confidence intervals. Continue with hypothesis testing and regression, with explained R examples throughout.\n\nStatistical inference and estimation: HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "course/part-2.html",
+    "href": "course/part-2.html",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "",
+    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nDescriptive Statistics — explanations and R examples: HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "307312 Applied Statistics",
+    "section": "",
+    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
+  },
+  {
+    "objectID": "index.html#course-material",
+    "href": "index.html#course-material",
+    "title": "307312 Applied Statistics",
+    "section": "",
+    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
+  },
+  {
+    "objectID": "index.html#other-downloads",
+    "href": "index.html#other-downloads",
+    "title": "307312 Applied Statistics",
+    "section": "Other Downloads",
+    "text": "Other Downloads\n\nDownload R code files\nPDF collection (.zip)\nExtended scenarios"
+  },
+  {
+    "objectID": "course/part-1.html",
+    "href": "course/part-1.html",
+    "title": "Part 1: Introduction to R",
+    "section": "",
+    "text": "One concise, runnable notebook covers R and Positron, basic programming, data frames, dplyr, conventional plots and ggplot2 pipelines.\n\nIntroduction to R: HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "course/part-3.html",
+    "href": "course/part-3.html",
     "title": "Probability foundations",
+    "section": "",
+    "text": "Start with random experiments, outcomes and events, then study random variables and probability distributions with explained R examples.\n\nSlides (for presenting in class): Open slides\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "extended-cases/index.html",
+    "href": "extended-cases/index.html",
+    "title": "Extended scenarios",
+    "section": "",
+    "text": "Apply the course methods to another business setting after the relevant course topics.\nEach case stays together as one notebook, with a worked analysis and independent business tasks.\nYour instructor may assign selected cases or sections; the extended cases are optional.\nANOVA, forecasting and process control include introductions and are marked as extensions.\nCases 1–6 draw on Berenson, Levine and Krehbiel’s Basic Business Statistics: Concepts and Applications, ninth edition. Each identifies its source, observational unit and limits; Oxford uses reported summary inputs rather than raw box weights."
+  },
+  {
+    "objectID": "extended-cases/index.html#downloads",
+    "href": "extended-cases/index.html#downloads",
+    "title": "Extended scenarios",
+    "section": "Downloads",
+    "text": "Downloads\n\nPositron files (.zip) — editable notebooks and data for running the code.\nPDF collection (.zip) — all lessons and scenarios for reading.\n\nHome"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html",
+    "href": "lessons/02-descriptive-statistics.html",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "",
+    "text": "This notebook combines the descriptive-statistics teaching material with all 20 executable R examples. Read each topic, then run its Try this in R example in Positron. Open the top-level course folder first and run Example 1 to load students; later examples reuse it."
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-01",
+    "href": "lessons/02-descriptive-statistics.html#source-title-01",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "307312 Applied Statistics — Masters Level",
+    "text": "307312 Applied Statistics — Masters Level"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-07",
+    "href": "lessons/02-descriptive-statistics.html#source-title-07",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Types of Data & Levels of Measurements",
+    "text": "Types of Data & Levels of Measurements"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
+    "href": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Data collection and survey quality",
+    "text": "Data collection and survey quality\nBefore summarizing data, ask how they were obtained.\n\nSource: Are suitable data already available, or must we collect them?\nSelection: Who or what should be included?\nMeasurement: How will we obtain comparable, trustworthy answers?\n\nBy the end of this section, you should be able to select a collection approach, justify a survey mode and sampling method, and identify likely survey errors."
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-13",
+    "href": "lessons/02-descriptive-statistics.html#source-title-13",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Descriptive Statistics Tools",
+    "text": "Descriptive Statistics Tools"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-20",
+    "href": "lessons/02-descriptive-statistics.html#source-title-20",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Data Visualization",
+    "text": "Data Visualization"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-35",
+    "href": "lessons/02-descriptive-statistics.html#source-title-35",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Numerical Measures in Descriptive Statistics",
+    "text": "Numerical Measures in Descriptive Statistics"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-57",
+    "href": "lessons/02-descriptive-statistics.html#source-title-57",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Measures of Association",
+    "text": "Measures of Association\n\nCovariance and Coefficient of Correlation"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-65",
+    "href": "lessons/02-descriptive-statistics.html#source-title-65",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Measures of Distribution",
+    "text": "Measures of Distribution\n\nSymmetry and Skewness"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-70",
+    "href": "lessons/02-descriptive-statistics.html#source-title-70",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Percentiles, Quartiles and Boxplots",
+    "text": "Percentiles, Quartiles and Boxplots"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#review-together",
+    "href": "lessons/02-descriptive-statistics.html#review-together",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Review together",
+    "text": "Review together\n\nWhich tables summarize a single variable, and which compare two variables?\nWhich charts suit categorical data, and which suit numerical data?\nWhen should observations be joined by a line? How does a dot plot differ from a histogram?\nHow do the mean and median describe different aspects of the same distribution?\nWhich dispersion measures retain the original units, and which do not?\nWhat do the 90th percentile and the quartiles tell us about the data?\nWhy does an outlier flag call for investigation rather than automatic deletion?"
+  },
+  {
+    "objectID": "lessons/04-statistical-inference-and-estimation.html",
+    "href": "lessons/04-statistical-inference-and-estimation.html",
+    "title": "Statistical inference and estimation",
     "section": "",
     "text": "Read each topic and run the Try this in R examples beside it."
   },
   {
-    "objectID": "lessons/03-probability-foundations.html#part3-01",
-    "href": "lessons/03-probability-foundations.html#part3-01",
-    "title": "Probability foundations",
-    "section": "3.1 Random events and probability",
-    "text": "3.1 Random events and probability\nProbability is the chance that something happens. This lesson follows the approach and examples of Berenson, Levine et al., Basic Business Statistics: Concepts and Applications, 9th ed., Chapters 4 and 5.\n\nExample 1 (3.1): a survey of 1,000 households asked whether they planned to buy a big-screen television and whether they actually bought one.\nExample 2 (3.2–3.3): the number of home mortgages a bank branch approves in a week."
+    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-02",
+    "href": "lessons/04-statistical-inference-and-estimation.html#part3-02",
+    "title": "Statistical inference and estimation",
+    "section": "4.1 Statistical inference and estimation",
+    "text": "4.1 Statistical inference and estimation"
   },
   {
-    "objectID": "lessons/03-probability-foundations.html#part3-title-01-07",
-    "href": "lessons/03-probability-foundations.html#part3-title-01-07",
-    "title": "Probability foundations",
-    "section": "3.2 Random variables",
-    "text": "3.2 Random variables\nUnderstanding the Basics of Probability in Statistics"
+    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-03",
+    "href": "lessons/04-statistical-inference-and-estimation.html#part3-03",
+    "title": "Statistical inference and estimation",
+    "section": "4.2 Hypothesis testing",
+    "text": "4.2 Hypothesis testing"
   },
   {
-    "objectID": "lessons/03-probability-foundations.html#part3-title-01-11",
-    "href": "lessons/03-probability-foundations.html#part3-title-01-11",
-    "title": "Probability foundations",
-    "section": "3.3 Probability distributions",
-    "text": "3.3 Probability distributions\n\nDiscrete and Continuous Probability Distributions\nA distribution shows how the total probability of 1 is shared among the values of a random variable."
+    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-04",
+    "href": "lessons/04-statistical-inference-and-estimation.html#part3-04",
+    "title": "Statistical inference and estimation",
+    "section": "4.3 Regression",
+    "text": "4.3 Regression"
   },
   {
     "objectID": "extended-cases/superstore/index.html",
