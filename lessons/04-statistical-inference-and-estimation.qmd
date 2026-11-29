@@ -255,6 +255,43 @@ Choose a sample size, generate repeated samples and compare the population, indi
 
 :::::
 
+:::: {.try-in-r #r-example-02-12}
+
+#### Try this in R {.unlisted}
+
+- **Purpose:** Show that the size of each sample, $n$, controls how close the distribution of sample means is to a normal curve, starting from a strongly skewed population.
+- **Before running:** The simulation follows five steps: (1) start with a population of any shape; (2) draw a random sample of size $n$; (3) calculate its mean; (4) repeat many times, recording each mean; (5) plot a histogram of those means. `set.seed()` fixes the random sequence. `rexp(n, rate=1)` draws $n$ values from a right-skewed exponential population with mean 1 and SD 1. `replicate()` repeats the draw-and-average step. `lapply()` runs the simulation for each sample size. `curve(dnorm(...), add=TRUE)` overlays the normal curve $N(\mu,\sigma/\sqrt{n})$ that the CLT predicts.
+- **Two different quantities:** the **sample size** $n$ is how many observations go into each mean; the **repetitions** are how many means we record. Larger $n$ moves the sampling distribution towards normal. More repetitions only make the histogram smoother.
+
+```{r}
+#| label: inferential-2-12
+# set.seed() makes the simulation reproducible; the clt_ prefix keeps these objects separate from other examples.
+set.seed(307312)
+# One simulated sample mean: n draws from a skewed exponential population, then mean().
+clt_means <- function(n, reps) replicate(reps, mean(rexp(n, rate=1)))
+clt_sizes <- c(2, 10, 50)
+# 10,000 repetitions for each sample size; every one of those means uses n observations.
+clt_sim <- lapply(clt_sizes, clt_means, reps=10000)
+# For this population mu=1 and sigma=1, so the CLT predicts mean 1 and standard error 1/sqrt(n).
+data.frame(n=clt_sizes, mean_of_means=sapply(clt_sim, mean), SD_of_means=sapply(clt_sim, sd), theory_SE=1/sqrt(clt_sizes))
+# par(mfrow=c(2,2)) draws four panels: the population, then the sampling distribution for each n.
+clt_par <- par(mfrow=c(2,2))
+curve(dexp(x, rate=1), from=0, to=4, lwd=2, main="Population (skewed)", xlab="Value", ylab="Density")
+for (i in seq_along(clt_sizes)) {
+  hist(clt_sim[[i]], breaks=40, freq=FALSE, xlim=c(0,4), col="#D4D4D4", main=paste("Sample means, n =", clt_sizes[i]), xlab="Sample mean")
+  curve(dnorm(x, mean=1, sd=1/sqrt(clt_sizes[i])), add=TRUE, lwd=2)
+}
+par(clt_par)
+# Skewness measures asymmetry (0 = symmetric). For this population the mean's skewness is 2/sqrt(n).
+clt_skew <- function(x) mean((x - mean(x))^3) / sd(x)^3
+# Many repetitions with n=2 versus few repetitions with n=50: only the larger n removes the skew.
+c(n2_100000_reps=clt_skew(clt_means(2, 100000)), n50_1000_reps=clt_skew(clt_means(50, 1000)), theory_n2=2/sqrt(2), theory_n50=2/sqrt(50))
+```
+
+**Read the result:** The population is strongly skewed, yet the histograms of sample means become more symmetric and narrower as $n$ grows from 2 to 10 to 50, and the overlaid normal curve fits better each time. The spread of the means matches $\sigma/\sqrt{n}$. In the last line, 100,000 repetitions with $n=2$ still leave a clearly skewed distribution (skewness near 1.4), while only 1,000 repetitions with $n=50$ give a much more symmetric one (near 0.3). Increasing $n$, not the number of repetitions, drives the move towards normality. This is a simulation for illustration, not a proof, and heavier-tailed populations need larger $n$.
+
+::::
+
 ::::::
 
 :::::: {.source-slide #part3-02-slide-16}

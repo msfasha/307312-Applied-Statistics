@@ -32,7 +32,7 @@ def check():
         match=re.match(r'#\| label: inferential-([\d-]+)\n(.*)',cell,re.S)
         assert match,'Every executable example needs a stable slide label'
         actual[match[1]]=match[2].strip()
-    assert len(cells)==len(actual)==len(codes)==36
+    assert len(cells)==len(actual)==len(codes)==37
     assert actual=={k:v.strip() for k,v in codes.items()},'Canonical notebook R cells differ from the documented examples'
     manifest=json.loads((ROOT/'instructor/inferential-original-content-manifest.json').read_text())
     from course_sections import inferential_blocks, r_panel
@@ -86,7 +86,7 @@ stopifnot(abs(summary(simple)$r.squared-.89546108625675147)<1e-10)
         result=subprocess.run(['Rscript','--vanilla',str(script)],cwd=ROOT,capture_output=True,text=True)
         (BUILD/'r-checks.log').write_text(result.stdout+result.stderr)
         if result.returncode:raise RuntimeError(result.stderr)
-    report={'original_slide_positions':141,'explained_R_cells':36,'native_markdown_bodies_checked':len(manifest.get('native_markdown_bodies',{})),'unchanged_theory_bodies_checked':len(set(manifest['unchanged_slide_bodies_excluding_R'])-set(manifest.get('authorized_visual_updates',{}))),'authorized_slide_bodies_checked':len(manifest.get('authorized_visual_updates',{})),'numerical_checks':'passed'}
+    report={'original_slide_positions':141,'explained_R_cells':37,'native_markdown_bodies_checked':len(manifest.get('native_markdown_bodies',{})),'unchanged_theory_bodies_checked':len(set(manifest['unchanged_slide_bodies_excluding_R'])-set(manifest.get('authorized_visual_updates',{}))),'authorized_slide_bodies_checked':len(manifest.get('authorized_visual_updates',{})),'numerical_checks':'passed'}
     (BUILD/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2),flush=True)
 

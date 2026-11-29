@@ -99,13 +99,14 @@ Most of this lesson uses the *empirical* approach: probability $=\dfrac{X}{T}$, 
 
 ### Sample space and events
 
-A Consumer Electronics Company surveyed **1,000 households** about big-screen television sets.
+A Consumer Electronics Company surveyed **1,000 households** about big-screen television sets. Our **random experiment** is to select **one household at random** from these 1,000 households.
 
-- **Sample space:** the collection of all possible events. Here it is the whole set of 1,000 households, each classified by what it planned and what it did.
-- **Event:** each possible type of occurrence. How we define events depends on the question: purchase plans, or actual purchases.
-- **Simple event:** described by a single characteristic, such as “planned to purchase”.
+- **Outcome:** one possible result of the experiment. Here an outcome is one particular household.
+- **Sample space:** the set of all possible outcomes of a random experiment. Here it is the set of 1,000 surveyed households. The number 1,000 is the **sample size** of the survey; the sample space is the set of households, not the number.
+- **Event:** a subset of the sample space, that is, a group of outcomes. For example, “planned to purchase” is the event made up of the 250 households that planned to purchase.
+- **Simple event:** described by a single characteristic, such as “planned to purchase”. This is the textbook's meaning; some other books use “simple event” for a single outcome, such as one household.
 - **Joint event:** has two or more characteristics, such as “planned to purchase **and** actually purchased”.
-- **Complement** $A'$: everything that is *not* part of $A$.
+- **Complement** of $A$, written $\text{not }A$: everything that is *not* part of $A$. The textbook writes it as $A'$ (“A prime”).
 
 **Table 4.1.** Purchase behaviour for big-screen television sets (number of households)
 
@@ -115,7 +116,11 @@ A Consumer Electronics Company surveyed **1,000 households** about big-screen te
 | No | 100 | 650 | 750 |
 | **Total** | **300** | **700** | **1,000** |
 
-Define $A$ = planned to purchase, $A'$ = did not plan to purchase, $B$ = actually purchased and $B'$ = did not actually purchase.
+Define $A$ = planned to purchase, $\text{not }A$ = did not plan to purchase, $B$ = actually purchased and $\text{not }B$ = did not actually purchase.
+
+**Another way to write the sample space.** If the outcome we record is only the household's purchase plan and its actual purchase, every selected household falls into one of the four cells of Table 4.1. The sample space can then be written as four outcomes:
+$$\{(\text{planned, purchased}),\ (\text{planned, not purchased}),\ (\text{not planned, purchased}),\ (\text{not planned, not purchased})\}$$
+These four outcomes are not equally likely: they hold 200, 50, 100 and 650 households. The sample space depends on how we define the experiment and its outcomes.
 
 ::::::
 
@@ -129,7 +134,7 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 
 - **Planned to purchase:** $P(A)=\dfrac{250}{1{,}000}=0.25$. There is a 25% chance that a household planned to purchase.
 - **Actually purchased:** $P(B)=\dfrac{300}{1{,}000}=0.30$.
-- **Complement:** $P(A')=\dfrac{750}{1{,}000}=0.75$, which equals $1-P(A)$.
+- **Complement:** $P(\text{not }A)=\dfrac{750}{1{,}000}=0.75$, which equals $1-P(A)$.
 
 ::::::
 
@@ -142,7 +147,7 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 - **Planned and purchased:** only one cell, “Yes and Yes”, contains these households.
   $P(A\text{ and }B)=\dfrac{200}{1{,}000}=0.20$.
 - A marginal probability is the sum of its joint probabilities:
-  $P(A)=P(A\text{ and }B)+P(A\text{ and }B')=\dfrac{200}{1{,}000}+\dfrac{50}{1{,}000}=0.25$.
+  $P(A)=P(A\text{ and }B)+P(A\text{ and not }B)=\dfrac{200}{1{,}000}+\dfrac{50}{1{,}000}=0.25$.
 - This agrees with the margin of the table, $250/1{,}000$.
 
 ::::::
@@ -160,8 +165,8 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 
 **Two useful terms:**
 
-- **Mutually exclusive** events cannot both occur. “Planned” ($A$) and “did not plan” ($A'$) are mutually exclusive; $A$ and $B$ are not, because 200 households are in both.
-- **Collectively exhaustive** events cover every possibility, so one of them must occur. $A$ and $A'$ are collectively exhaustive. Being male and being female is the book's other example: nobody is both, and everyone is one or the other.
+- **Mutually exclusive** events cannot both occur. “Planned” ($A$) and “did not plan” ($\text{not }A$) are mutually exclusive; $A$ and $B$ are not, because 200 households are in both.
+- **Collectively exhaustive** events cover every possibility, so one of them must occur. $A$ and $\text{not }A$ are collectively exhaustive. Being male and being female is the book's other example: nobody is both, and everyone is one or the other.
 
 ::::::
 
@@ -220,7 +225,7 @@ A conditional probability is calculated inside a smaller group. The condition ch
 |:--|:--|--:|--:|--:|
 | $P(B)$ | all households | 1,000 | 300 | $300/1{,}000=0.30$ |
 | $P(B\mid A)$ | planned to purchase | 250 | 200 | $200/250=0.80$ |
-| $P(B\mid A')$ | did not plan to purchase | 750 | 100 | $100/750\approx0.13$ |
+| $P(B\mid \text{not }A)$ | did not plan to purchase | 750 | 100 | $100/750\approx0.13$ |
 
 - **Given $A$**, the reference group shrinks from 1,000 households to 250, and we count only buyers inside that group.
 - The same 200 households appear in two different probabilities:
@@ -458,6 +463,23 @@ Some random processes follow a pattern that a standard distribution describes we
 - Choosing a model means checking that the process really behaves this way.
 - If no standard distribution fits, a more flexible method such as machine learning may be needed.
 
+::::::
+
+:::::: {.source-slide #distribution-relationships-note .course-foundation}
+### Interesting fact: distributions are a family
+
+We meet these models one at a time, but they are related. The Poisson can approximate the binomial, and the normal appears as a limit of many others. Statisticians have drawn a map of these links.
+
+- **What it is:** the *Univariate Distribution Relationship Chart*, which shows 76 distributions (19 discrete, 57 continuous) and the arrows between them.
+- **Who made it:** Lawrence M. Leemis (College of William & Mary, USA) and Jacquelyn T. McQueston. The first version was a figure by Leemis in 1986. The updated chart was published in 2008 in *The American Statistician* (vol. 62, no. 1), in its "Teacher's Corner". An interactive web version was later built with William & Mary students.
+- **Why it was created:** introductory textbooks present distributions one by one and seldom show how they connect. The chart puts the properties of each distribution and the relationships between them in a single figure.
+- **How to read it:** solid arrows are special cases or transformations, dashed arrows are limiting cases, and dotted arrows are Bayesian relationships.
+
+You do not need to learn the chart. Look at where the five models above sit on it. It also previews later lessons, since the chi-square, *t* and *F* distributions used in inference all grow out of the normal.
+
+Chart: <https://www.math.wm.edu/~leemis/chart/UDR/UDR.html>
+
+*Reference: Leemis, L. M. and McQueston, J. T. (2008). Univariate distribution relationships. The American Statistician, 62(1). DOI: 10.1198/000313008X270448.*
 ::::::
 
 :::::: {.source-slide #part3-01-slide-14}
