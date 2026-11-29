@@ -50,7 +50,7 @@ This lesson mostly uses the **empirical** approach: $P=\dfrac{X}{T}=\dfrac{\text
 - **Outcome:** one possible result (one household).
 - **Sample space:** the set of all possible outcomes (the 1,000 households). 1,000 is the *sample size*.
 - **Event:** a subset of the sample space, e.g. the 250 households that planned to purchase.
-- **Complement**, $\text{not }A$: everything not in $A$ (the textbook writes $A'$).
+- **Complement:** “not planned” is everything not in “planned” (the textbook uses letters and a prime: $A'$).
 :::
 ::: {.column width="48%"}
 **Table 4.1** Big-screen TV survey
@@ -61,38 +61,40 @@ This lesson mostly uses the **empirical** approach: $P=\dfrac{X}{T}=\dfrac{\text
 | No | 100 | 650 | 750 |
 | **Total** | **300** | **700** | **1,000** |
 
-$A$ = planned to purchase, $B$ = actually purchased.
+Events: **planned** = planned to purchase, **purchased** = actually purchased.
 :::
 ::::
 
 ## Marginal, joint and "or"
 
 - **Marginal (simple):** one event, read from a table margin.
-  $P(A)=\dfrac{250}{1{,}000}=0.25$, $\quad P(B)=\dfrac{300}{1{,}000}=0.30$, $\quad P(\text{not }A)=1-0.25=0.75$
+  $P(\text{planned})=\dfrac{250}{1{,}000}=0.25$, $\quad P(\text{purchased})=\dfrac{300}{1{,}000}=0.30$, $\quad P(\text{not planned})=1-0.25=0.75$
 - **Joint:** both events together, one cell of the table.
-  $P(A\text{ and }B)=\dfrac{200}{1{,}000}=0.20$
+  $P(\text{planned and purchased})=\dfrac{200}{1{,}000}=0.20$
 - **Addition rule:** at least one of the events.
-  $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)=0.25+0.30-0.20=0.35$
+  $P(\text{planned or purchased})=P(\text{planned})+P(\text{purchased})-P(\text{planned and purchased})$\
+  $\qquad=0.25+0.30-0.20=0.35$
 
 . . .
 
-- **Mutually exclusive:** cannot both occur ($A$ and $\text{not }A$).
-- **Collectively exhaustive:** one of them must occur ($A$ and $\text{not }A$ again).
+- **Mutually exclusive:** cannot both occur (“planned” and “not planned”).
+- **Collectively exhaustive:** one of them must occur (“planned” and “not planned” again).
 
 ## Conditional probability and independence
 
-**Conditional probability:** the chance of $B$ *given that* $A$ occurred. Keep only the households in $A$.
+**Conditional probability:** the chance of *purchased* given *planned*. Keep only the 250 planners.
 
-$$P(B\mid A)=\frac{P(A\text{ and }B)}{P(A)}=\frac{0.20}{0.25}=0.80 \qquad\text{(200 of the 250 planners bought)}$$
+$$P(\text{purchased}\mid\text{planned})=\frac{P(\text{planned and purchased})}{P(\text{planned})}=\frac{0.20}{0.25}=0.80$$
 
 | Reference group | Households | Bought | Probability |
-|:--|--:|--:|--:|
-| all households, $P(B)$ | 1,000 | 300 | 0.30 |
-| planners, $P(B\mid A)$ | 250 | 200 | 0.80 |
-| non-planners, $P(B\mid \text{not }A)$ | 750 | 100 | 0.13 |
+|:------------------------------------------------|------:|------:|------:|
+| all households, $P(\text{purchased})$ | 1,000 | 300 | 0.30 |
+| planners, $P(\text{purchased}\mid\text{planned})$ | 250 | 200 | 0.80 |
+| non-planners, $P(\text{purchased}\mid\text{not planned})$ | 750 | 100 | 0.13 |
 
-- **Independent** events: $P(B\mid A)=P(B)$. Here $0.80\neq0.30$, so planning and buying are **dependent**.
-- **General rule:** $P(A\text{ and }B)=P(A)\,P(B\mid A)$. Only for independent events does it become $P(A)\,P(B)$.
+- **Independent** events: $P(\text{purchased}\mid\text{planned})=P(\text{purchased})$. Here $0.80\neq0.30$, so planning and buying are **dependent**.
+- **General rule:** $P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased}\mid\text{planned})$.
+- Only for independent events does it become $P(\text{planned})\,P(\text{purchased})$.
 
 ## Try it in R: the TV survey
 
@@ -101,10 +103,10 @@ survey <- matrix(c(200, 50, 100, 650), nrow = 2, byrow = TRUE,
                  dimnames = list(planned = c("yes", "no"), bought = c("yes", "no")))
 total <- sum(survey)
 
-c(P_A         = sum(survey["yes", ]) / total,
-  P_B         = sum(survey[, "yes"]) / total,
-  P_A_and_B   = survey["yes", "yes"] / total,
-  P_B_given_A = survey["yes", "yes"] / sum(survey["yes", ]))
+c(planned           = sum(survey["yes", ]) / total,
+  purchased         = sum(survey[, "yes"]) / total,
+  planned_and_purch = survey["yes", "yes"] / total,
+  purch_given_plan  = survey["yes", "yes"] / sum(survey["yes", ]))
 ```
 
 `matrix()` stores the table; `sum(survey["yes", ])` adds a row, `sum(survey[, "yes"])` adds a column.
@@ -173,9 +175,10 @@ c(total       = sum(p),
 | Binomial | discrete | successes in $n$ independent yes/no trials | defective cars in a batch | `dbinom`, `pbinom` |
 | Poisson | discrete | events in a fixed interval | calls per hour | `dpois`, `ppois` |
 | Continuous uniform | continuous | equally likely values in an interval | delivery arrival time | `punif` |
+| Exponential | continuous | waiting time until the next event | time between ATM customers | `pexp` |
 | Normal | continuous | bell-shaped measurements | exam scores, heights | `pnorm` |
 
-In R, functions starting with **`d`** give $P(X=x)$; functions starting with **`p`** give $P(X\le x)$. Add `lower.tail = FALSE` for $P(X>x)$.
+In R: **`d…`** gives $P(X=x)$ for discrete models (the density for continuous ones); **`p…`** gives $P(X\le x)$; add `lower.tail = FALSE` for $P(X>x)$.
 
 ## Discrete uniform distribution
 
@@ -292,6 +295,34 @@ $P(X>10.1)=1-P(X\le10.1)$, the complement rule.
 :::
 ::::
 
+## Exponential distribution
+
+:::: {.columns}
+::: {.column width="48%"}
+The **waiting time until the next event**, when events occur independently at a constant rate $\lambda$ (textbook Section 6.4).
+
+- Right-skewed, from 0 to $+\infty$: short waits are common.
+- $P(X\le x)=1-e^{-\lambda x}$
+- $E(X)=\sigma=1/\lambda$
+- Poisson counts the events; exponential measures the time between them.
+
+**ATM:** 20 customers per hour ($\lambda=20$). Next customer within 6 minutes ($x=0.1$ hour)?
+
+$1-e^{-20(0.1)}=1-0.1353=0.8647$
+:::
+::: {.column width="52%"}
+```{r}
+#| fig-width: 5.5
+#| fig-height: 2.8
+pexp(0.1, rate = 20)   # P(X <= 0.1 hour)
+curve(dexp(x, rate = 20), from = 0, to = 0.3,
+      lwd = 2, col = "#7a1f3d",
+      xlab = "Hours until next customer",
+      ylab = "Density")
+```
+:::
+::::
+
 ## The normal distribution
 
 :::: {.columns}
@@ -380,10 +411,10 @@ R gives the exact area; the table result differs slightly because $z$ is rounded
 ## Summary
 
 - **Probability** runs from 0 to 1; events are subsets of the sample space.
-- **Marginal, joint and conditional** probabilities come straight from a contingency table; independence means $P(B\mid A)=P(B)$.
+- **Marginal, joint and conditional** probabilities come straight from a contingency table; independence means $P(\text{purchased}\mid\text{planned})=P(\text{purchased})$.
 - A **random variable** is discrete (counting) or continuous (measuring).
 - A **distribution** gives the probability of every value; $E(X)$ and $\sigma$ summarise it.
-- **Binomial** and **Poisson** model counts; **uniform** and **normal** model measurements.
-- In R: `d…` for $P(X=x)$, `p…` for $P(X\le x)$, with `lower.tail = FALSE` for the upper tail.
+- **Binomial** and **Poisson** model counts; **uniform**, **exponential** and **normal** model measurements.
+- In R: `d…` for $P(X=x)$ (discrete) or the density (continuous), `p…` for $P(X\le x)$, `lower.tail = FALSE` for the upper tail.
 
 **Full explanations, more examples and all R code:** [Part 3 lecture notes](../lessons/03-probability-foundations.qmd)

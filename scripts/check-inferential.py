@@ -32,7 +32,7 @@ def check():
         match=re.match(r'#\| label: inferential-([\d-]+)\n(.*)',cell,re.S)
         assert match,'Every executable example needs a stable slide label'
         actual[match[1]]=match[2].strip()
-    assert len(cells)==len(actual)==len(codes)==37
+    assert len(cells)==len(actual)==len(codes)==38
     assert actual=={k:v.strip() for k,v in codes.items()},'Canonical notebook R cells differ from the documented examples'
     manifest=json.loads((ROOT/'instructor/inferential-original-content-manifest.json').read_text())
     from course_sections import inferential_blocks, r_panel
@@ -67,6 +67,7 @@ stopifnot(choose(3,2)==3, choose(10,2)==45, abs(dbinom(2,3,.5)-3/8)<1e-12)
 stopifnot(abs(dbinom(2,10,.5)-.0439453125)<1e-12)
 stopifnot(abs(dpois(x=15,lambda=20)-.0516488535317584)<1e-12)
 stopifnot(abs(punif(q=9,min=8,max=12)-.25)<1e-12)
+stopifnot(abs(pexp(0.1,rate=20)-(1-exp(-2)))<1e-12, abs(pexp(0.1,rate=20)-.8646647167633873)<1e-12)
 stopifnot(abs(punif(q=10.1,min=9.8,max=10.2,lower.tail=FALSE)-.25)<1e-12)
 stopifnot(abs(pnorm(90,70,6,lower.tail=FALSE)-.0004290603331968)<1e-12)
 stopifnot(nrow(paired)==30,nrow(salaries)==30,nrow(majors)==30)
@@ -86,7 +87,7 @@ stopifnot(abs(summary(simple)$r.squared-.89546108625675147)<1e-10)
         result=subprocess.run(['Rscript','--vanilla',str(script)],cwd=ROOT,capture_output=True,text=True)
         (BUILD/'r-checks.log').write_text(result.stdout+result.stderr)
         if result.returncode:raise RuntimeError(result.stderr)
-    report={'original_slide_positions':141,'explained_R_cells':37,'native_markdown_bodies_checked':len(manifest.get('native_markdown_bodies',{})),'unchanged_theory_bodies_checked':len(set(manifest['unchanged_slide_bodies_excluding_R'])-set(manifest.get('authorized_visual_updates',{}))),'authorized_slide_bodies_checked':len(manifest.get('authorized_visual_updates',{})),'numerical_checks':'passed'}
+    report={'original_slide_positions':141,'explained_R_cells':38,'native_markdown_bodies_checked':len(manifest.get('native_markdown_bodies',{})),'unchanged_theory_bodies_checked':len(set(manifest['unchanged_slide_bodies_excluding_R'])-set(manifest.get('authorized_visual_updates',{}))),'authorized_slide_bodies_checked':len(manifest.get('authorized_visual_updates',{})),'numerical_checks':'passed'}
     (BUILD/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2),flush=True)
 

@@ -16,7 +16,7 @@ copies independently or release a mixture of current and stale formats.
 - Six numbered extended cases and three Superstore applications remain separate.
 
 Parts 3–4 retain every one of the 141 historical teaching positions once and all
-36 explained R examples. The authorized reordered sequence lives in the instructor
+38 explained R examples (36 original, plus the added CLT and exponential examples). The authorized reordered sequence lives in the instructor
 manifest; sampling distributions, SE and CLT precede confidence intervals.
 
 `scripts/course_documents.py` lists thirteen canonical notebook/PDF pairs. Both
@@ -54,7 +54,7 @@ python3 scripts/jupyter_notebooks.py --check
 
 - `_build/website/` is the generated site.
 - `scripts/check-inferential.py` checks all 141 historical positions across Parts 3–4,
-  preserved non-software text and all 36 explained R cells/results.
+  preserved non-software text and all 38 explained R cells/results.
 - `scripts/sync-descriptive-r-references.py --check` checks the 20 executable
   examples in the combined Part 2 notebook.
 - `scripts/check-course.py` checks all thirteen notebooks, pinned data,
@@ -92,6 +92,20 @@ and the decks are not in the student ZIP or PDF bundle. When the lecture notes c
 a fact, number or notation that a deck also shows, update the deck by hand. Deck R
 chunks run during the website render and read data from `data/`. Check every slide
 for overflow after editing: print with `?print-pdf` in headless Chrome and inspect.
+
+## Student materials repository (when GitHub Pages is blocked)
+
+Some university networks block `msfasha.github.io` but not github.com.
+`scripts/publish-materials.py` copies the student-facing outputs of the verified
+build into <https://github.com/msfasha/307312-Applied-Statistics-Materials>: one
+folder per part (slides PDF, lecture-notes PDF, notebook, R script), the extended
+cases, both ZIPs, the published data and a README index whose links are checked.
+It exports each slide deck to PDF and rejects a deck whose page count differs
+from its slide count. `publish-course.py` runs it after publishing the website,
+so both stay in step; GitHub Pages remains the main site. The materials repository
+is a generated artifact: each run replaces its single commit (forced push) so
+regenerated PDFs do not accumulate history. Never edit it by hand. In GitHub
+Actions the step is skipped (no token for the second repository); run it locally.
 
 ## Downloads
 

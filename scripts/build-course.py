@@ -61,8 +61,8 @@ def validate(site):
     if any(f'id="part3-{k:02d}-slide-{i:02d}"' not in inferential
            for k, count in enumerate([37, 26, 57, 21], 1) for i in range(1, count+1)):
         raise RuntimeError('Incomplete original inferential slides: expected 141')
-    if len(re.findall(r'id="r-example-[\d-]+"',inferential)) != 37:
-        raise RuntimeError('Parts 3–4 must include the 37 executable R examples')
+    if len(re.findall(r'id="r-example-[\d-]+"',inferential)) != 38:
+        raise RuntimeError('Parts 3–4 must include the 38 executable R examples')
     if any(term in (site/'course/part-4.html').read_text() for term in ['original core slides','Revised 3.1','Open practical','coming soon','forthcoming']):
         raise RuntimeError('Part 4 must present one canonical resource')
 

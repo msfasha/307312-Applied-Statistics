@@ -106,7 +106,7 @@ A Consumer Electronics Company surveyed **1,000 households** about big-screen te
 - **Event:** a subset of the sample space, that is, a group of outcomes. For example, “planned to purchase” is the event made up of the 250 households that planned to purchase.
 - **Simple event:** described by a single characteristic, such as “planned to purchase”. This is the textbook's meaning; some other books use “simple event” for a single outcome, such as one household.
 - **Joint event:** has two or more characteristics, such as “planned to purchase **and** actually purchased”.
-- **Complement** of $A$, written $\text{not }A$: everything that is *not* part of $A$. The textbook writes it as $A'$ (“A prime”).
+- **Complement:** “not planned” is everything that is *not* in the event “planned”. The textbook names events with letters and writes a complement with a prime, $A'$; here we use the event names and the word “not”.
 
 **Table 4.1.** Purchase behaviour for big-screen television sets (number of households)
 
@@ -116,7 +116,7 @@ A Consumer Electronics Company surveyed **1,000 households** about big-screen te
 | No | 100 | 650 | 750 |
 | **Total** | **300** | **700** | **1,000** |
 
-Define $A$ = planned to purchase, $\text{not }A$ = did not plan to purchase, $B$ = actually purchased and $\text{not }B$ = did not actually purchase.
+We name each event by what it describes: **planned** = planned to purchase, **purchased** = actually purchased, and their complements **not planned** and **not purchased**.
 
 **Another way to write the sample space.** If the outcome we record is only the household's purchase plan and its actual purchase, every selected household falls into one of the four cells of Table 4.1. The sample space can then be written as four outcomes:
 $$\{(\text{planned, purchased}),\ (\text{planned, not purchased}),\ (\text{not planned, purchased}),\ (\text{not planned, not purchased})\}$$
@@ -130,11 +130,11 @@ These four outcomes are not equally likely: they hold 200, 50, 100 and 650 house
 
 **Simple probability** is the chance of a single event. It is also called **marginal probability** because the count comes from a margin (total) of the table.
 
-$$P(A)=\frac{\text{number of households in the event}}{\text{total number of households}}$$
+$$P(\text{event})=\frac{\text{number of households in the event}}{\text{total number of households}}$$
 
-- **Planned to purchase:** $P(A)=\dfrac{250}{1{,}000}=0.25$. There is a 25% chance that a household planned to purchase.
-- **Actually purchased:** $P(B)=\dfrac{300}{1{,}000}=0.30$.
-- **Complement:** $P(\text{not }A)=\dfrac{750}{1{,}000}=0.75$, which equals $1-P(A)$.
+- **Planned to purchase:** $P(\text{planned})=\dfrac{250}{1{,}000}=0.25$. There is a 25% chance that a household planned to purchase.
+- **Actually purchased:** $P(\text{purchased})=\dfrac{300}{1{,}000}=0.30$.
+- **Complement:** $P(\text{not planned})=\dfrac{750}{1{,}000}=0.75$, which equals $1-P(\text{planned})$.
 
 ::::::
 
@@ -145,9 +145,9 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 **Joint probability** is the chance that two or more events occur together, shown by one cell in the middle of the table.
 
 - **Planned and purchased:** only one cell, “Yes and Yes”, contains these households.
-  $P(A\text{ and }B)=\dfrac{200}{1{,}000}=0.20$.
+  $P(\text{planned and purchased})=\dfrac{200}{1{,}000}=0.20$.
 - A marginal probability is the sum of its joint probabilities:
-  $P(A)=P(A\text{ and }B)+P(A\text{ and not }B)=\dfrac{200}{1{,}000}+\dfrac{50}{1{,}000}=0.25$.
+  $P(\text{planned})=P(\text{planned and purchased})+P(\text{planned and not purchased})=\dfrac{200}{1{,}000}+\dfrac{50}{1{,}000}=0.25$.
 - This agrees with the margin of the table, $250/1{,}000$.
 
 ::::::
@@ -156,17 +156,17 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 
 ### “A or B”: the addition rule
 
-**“$A$ or $B$”** means at least one of the events occurs: planned to purchase, actually purchased, or both.
+**“Planned or purchased”** means at least one of the events occurs: planned to purchase, actually purchased, or both.
 
-- **Addition rule:** $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$.
-- Here $P(A\text{ or }B)=0.25+0.30-0.20=0.35$.
+- **Addition rule:** $P(\text{planned or purchased})=P(\text{planned})+P(\text{purchased})-P(\text{planned and purchased})$.
+- Here $P(\text{planned or purchased})=0.25+0.30-0.20=0.35$.
 - Subtract the joint probability because the 200 households in both events were counted twice.
 - Check from the table: $\dfrac{200+50+100}{1{,}000}=0.35$.
 
 **Two useful terms:**
 
-- **Mutually exclusive** events cannot both occur. “Planned” ($A$) and “did not plan” ($\text{not }A$) are mutually exclusive; $A$ and $B$ are not, because 200 households are in both.
-- **Collectively exhaustive** events cover every possibility, so one of them must occur. $A$ and $\text{not }A$ are collectively exhaustive. Being male and being female is the book's other example: nobody is both, and everyone is one or the other.
+- **Mutually exclusive** events cannot both occur. “Planned” and “not planned” are mutually exclusive; “planned” and “purchased” are not, because 200 households are in both.
+- **Collectively exhaustive** events cover every possibility, so one of them must occur. “Planned” and “not planned” are collectively exhaustive. Being male and being female is the book's other example: nobody is both, and everyone is one or the other.
 
 ::::::
 
@@ -177,10 +177,10 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 **Conditional probability** is the chance of one event *given that* another has occurred. We keep only the households in the given event and count within them.
 
 - **Given that a household planned to purchase,** what is the chance it actually purchased?
-  Use the 250 households in the “Yes” row: $P(B\mid A)=\dfrac{200}{250}=0.80$.
-- The formula gives the same answer: $P(B\mid A)=\dfrac{P(A\text{ and }B)}{P(A)}=\dfrac{0.20}{0.25}=0.80$.
-- The reverse question is different. Among the 300 buyers, 200 had planned to purchase: $P(A\mid B)=\dfrac{200}{300}\approx0.67$.
-- Read $P(B\mid A)$ as “the probability of $B$ given $A$”.
+  Use the 250 households in the “Yes” row: $P(\text{purchased}\mid\text{planned})=\dfrac{200}{250}=0.80$.
+- The formula gives the same answer: $P(\text{purchased}\mid\text{planned})=\dfrac{P(\text{planned and purchased})}{P(\text{planned})}=\dfrac{0.20}{0.25}=0.80$.
+- The reverse question is different. Among the 300 buyers, 200 had planned to purchase: $P(\text{planned}\mid \text{purchased})=\dfrac{200}{300}\approx0.67$.
+- Read $P(\text{purchased}\mid\text{planned})$ as “the probability of purchased, given planned”.
 
 ::::::
 
@@ -190,10 +190,10 @@ $$P(A)=\frac{\text{number of households in the event}}{\text{total number of hou
 
 Two events are **independent** if knowing that one occurred does not change the probability of the other.
 
-- **Test:** $A$ and $B$ are independent if $P(B\mid A)=P(B)$.
-- **Our survey:** $P(B\mid A)=0.80$ but $P(B)=0.30$. Knowing that a household planned to purchase raises the chance of purchase from 30% to 80%.
+- **Test:** planned and purchased are independent if $P(\text{purchased}\mid\text{planned})=P(\text{purchased})$.
+- **Our survey:** $P(\text{purchased}\mid\text{planned})=0.80$ but $P(\text{purchased})=0.30$. Knowing that a household planned to purchase raises the chance of purchase from 30% to 80%.
 - So *planning to purchase* and *actually purchasing* are **not independent**.
-- An equivalent test: independence means $P(A\text{ and }B)=P(A)\,P(B)$. Here $0.25\times0.30=0.075$, but the joint probability is $0.20$.
+- An equivalent test: independence means $P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased})$. Here $0.25\times0.30=0.075$, but the joint probability is $0.20$.
 
 ::::::
 
@@ -201,15 +201,15 @@ Two events are **independent** if knowing that one occurred does not change the 
 
 ### Joint probability: dependent and independent events
 
-A joint probability, $P(A\text{ and }B)$, exists for any two events. How we calculate it depends on whether the events are independent or dependent.
+A joint probability, $P(\text{planned and purchased})$, exists for any two events. How we calculate it depends on whether the events are independent or dependent.
 
-| Events | Rule | Survey: $A$ = planned, $B$ = purchased |
+| Events | Rule | Survey |
 |:--|:--|:--|
-| **Any events** (general rule) | $P(A\text{ and }B)=P(A)\times P(B\mid A)$ | $0.25\times0.80=0.20$ (matches the table) |
-| **Independent events only** | $P(A\text{ and }B)=P(A)\times P(B)$ | $0.25\times0.30=0.075$ (does **not** match) |
+| **Any events** (general rule) | $P(\text{planned and purchased})=P(\text{planned})\times P(\text{purchased}\mid\text{planned})$ | $0.25\times0.80=0.20$ (matches the table) |
+| **Independent events only** | $P(\text{planned and purchased})=P(\text{planned})\times P(\text{purchased})$ | $0.25\times0.30=0.075$ (does **not** match) |
 
-- The general rule is the conditional-probability formula rearranged: $P(B\mid A)=\dfrac{P(A\text{ and }B)}{P(A)}$ gives $P(A\text{ and }B)=P(A)\,P(B\mid A)$.
-- If the events are independent, $P(B\mid A)=P(B)$, so the general rule becomes the simpler product $P(A)\,P(B)$.
+- The general rule is the conditional-probability formula rearranged: $P(\text{purchased}\mid\text{planned})=\dfrac{P(\text{planned and purchased})}{P(\text{planned})}$ gives $P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased}\mid\text{planned})$.
+- If the events are independent, $P(\text{purchased}\mid\text{planned})=P(\text{purchased})$, so the general rule becomes the simpler product $P(\text{planned})\,P(\text{purchased})$.
 - If the events are dependent, use the conditional probability. Multiplying the two marginal probabilities would give 0.075 instead of 0.20.
 - Independence is a property of the **pair of events**. The joint probability is the quantity we calculate for that pair.
 
@@ -221,17 +221,17 @@ A joint probability, $P(A\text{ and }B)$, exists for any two events. How we calc
 
 A conditional probability is calculated inside a smaller group. The condition chooses a row (or column) of Table 4.1 as the new total.
 
-| Probability | Reference group (the total) | Households in group | Of those, bought ($B$) | Probability |
+| Probability | Reference group (the total) | Households in group | Of those, bought | Probability |
 |:--|:--|--:|--:|--:|
-| $P(B)$ | all households | 1,000 | 300 | $300/1{,}000=0.30$ |
-| $P(B\mid A)$ | planned to purchase | 250 | 200 | $200/250=0.80$ |
-| $P(B\mid \text{not }A)$ | did not plan to purchase | 750 | 100 | $100/750\approx0.13$ |
+| $P(\text{purchased})$ | all households | 1,000 | 300 | $300/1{,}000=0.30$ |
+| $P(\text{purchased}\mid\text{planned})$ | planned to purchase | 250 | 200 | $200/250=0.80$ |
+| $P(\text{purchased}\mid\text{not planned})$ | did not plan to purchase | 750 | 100 | $100/750\approx0.13$ |
 
-- **Given $A$**, the reference group shrinks from 1,000 households to 250, and we count only buyers inside that group.
+- **Given planned**, the reference group shrinks from 1,000 households to 250, and we count only buyers inside that group.
 - The same 200 households appear in two different probabilities:
-  - joint probability $P(A\text{ and }B)=200/1{,}000=0.20$, relative to **all** households;
-  - conditional probability $P(B\mid A)=200/250=0.80$, relative to the **planners** only.
-- The probability of buying changes with the reference group (0.30, 0.80 or 0.13), so $A$ and $B$ are dependent.
+  - joint probability $P(\text{planned and purchased})=200/1{,}000=0.20$, relative to **all** households;
+  - conditional probability $P(\text{purchased}\mid\text{planned})=200/250=0.80$, relative to the **planners** only.
+- The probability of buying changes with the reference group (0.30, 0.80 or 0.13), so planned and purchased are dependent.
 - **In real life:** a retailer that knows planners buy about 80% of the time, against about 13% for non-planners, can decide where to focus its promotion. Using the right reference group changes the decision.
 
 ::::::
@@ -458,6 +458,7 @@ Some random processes follow a pattern that a standard distribution describes we
 | Binomial | discrete | the number of successes in $n$ independent yes/no trials | defective items in a sample; customers who buy out of 20 visits |
 | Poisson | discrete | the number of events in a fixed interval | calls per hour; emails per day |
 | Continuous uniform | continuous | equally likely values across an interval | the waiting time when a shuttle arrives at a random moment within a fixed window |
+| Exponential | continuous | the waiting time until the next event, at a constant rate | the time between customers arriving at an ATM |
 | Normal | continuous | a bell-shaped model for measurements | heights, measurement errors, many exam scores |
 
 - Choosing a model means checking that the process really behaves this way.
@@ -914,6 +915,53 @@ par(old_par)
 **Read the result:** Both probabilities are 0.25. Uniformity means equal-length intervals have equal probability; the midpoint is not a peak.
 
 ::::
+::::::
+
+:::::: {.source-slide #probability-exponential .course-foundation}
+
+### The Exponential Distribution
+
+The **exponential distribution** models the **waiting time until the next event** when events happen independently at a constant average rate. It is continuous and **right-skewed**, with values from 0 to $+\infty$ (textbook Section 6.4).
+
+- **In real life:** the time between customers arriving at a bank's ATM, between patients entering an emergency room, between visits to a website, or until a machine part fails. It is widely used in waiting-line (queuing) problems.
+- **Parameter:** $\lambda$ (lambda), the **average number of events per unit of time**. The **mean time between events** is $1/\lambda$. For example, 4 arrivals per minute means an average gap of $1/4=0.25$ minutes, or 15 seconds.
+- **Notation:** $X\sim\operatorname{Exponential}(\lambda)$, where $X$ is the waiting time.
+- **Density:** $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$. It is highest at 0 and falls steadily: short waits are common and long waits are rare.
+- **Cumulative probability (textbook Equation 6.8):** $P(X\le x)=1-e^{-\lambda x}$, so $P(X>x)=e^{-\lambda x}$.
+- **Mean and standard deviation:** $E(X)=\sigma=1/\lambda$.
+- **Link to the Poisson:** if the *number* of events in an interval follows a Poisson distribution with mean $\lambda$, the *time* between events follows an exponential distribution with rate $\lambda$. The Poisson counts events; the exponential measures the waiting time between them.
+
+**Example — ATM arrivals (textbook):** customers arrive at a bank's ATM at a rate of 20 per hour, so $\lambda=20$. A customer has just arrived. What is the probability that the next customer arrives within 6 minutes, that is $x=0.1$ hour?
+
+$$P(X\le0.1)=1-e^{-20(0.1)}=1-e^{-2}=1-0.1353=0.8647$$
+
+There is an 86.47% chance that the next customer arrives within 6 minutes. On average, customers arrive $1/20$ hour, or 3 minutes, apart. The units of $\lambda$ and $x$ must match: here both use hours.
+
+:::: {.try-in-r #r-example-01-22-1}
+
+#### Try this in R {.unlisted}
+
+- **Purpose:** Reproduce the textbook's ATM probability and see the right-skewed shape of the exponential distribution.
+- **Before running:** `pexp(q, rate)` gives $P(X\le q)$ for an exponential distribution whose rate $\lambda$ is `rate`; `lower.tail = FALSE` gives $P(X>q)$. Time is in hours, so 6 minutes is `q = 0.1`. `curve(dexp(x, rate = 20), from = 0, to = 0.3)` draws the density; `seq()` creates the points for `polygon()`, which shades the area up to 0.1 hour.
+
+```{r}
+#| label: inferential-1-22-1
+# The rate is 20 arrivals per hour, so time is in hours: 6 minutes = 0.1 hour.
+c(within_6_minutes = pexp(0.1, rate = 20),
+  longer_than_6_minutes = pexp(0.1, rate = 20, lower.tail = FALSE),
+  mean_minutes_between_arrivals = 60 / 20)
+# Draw the density; the shaded area up to 0.1 hour is the probability above.
+curve(dexp(x, rate = 20), from = 0, to = 0.3, lwd = 2,
+      xlab = "Hours until the next customer", ylab = "Density")
+hours <- seq(0, 0.1, length.out = 100)
+polygon(c(0, hours, 0.1), c(0, dexp(hours, rate = 20), 0), col = "#D8D8D8", border = NA)
+curve(dexp(x, rate = 20), from = 0, to = 0.3, lwd = 2, add = TRUE)
+```
+
+**Read the result:** About 0.8647 (86.47%) of waits are shorter than 6 minutes, matching the textbook, and 13.53% are longer. The shaded area is that probability. The model assumes independent arrivals at a constant rate, which may not hold when busy and quiet times of day are mixed together.
+
+::::
+
 ::::::
 
 :::::: {.source-slide #part3-01-slide-23}

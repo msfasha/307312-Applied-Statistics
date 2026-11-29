@@ -14,7 +14,7 @@ versions built from that same source. The course has thirteen canonical document
 four parts and nine extended applications. Both bundles contain each document once.
 Each part page offers a plain `.R` script; the complete course ZIP includes all
 four scripts, the thirteen runnable Quarto notebooks and their required data.
-Parts 3–4 include all 141 retained teaching positions and the same 36 R examples,
+Parts 3–4 include all 141 retained teaching positions and 38 explained R examples,
 reordered so sampling distributions, SE and CLT precede confidence intervals.
 
 ## Work locally
