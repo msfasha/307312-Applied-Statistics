@@ -3,6 +3,29 @@
 # Download the complete course ZIP for the required CSV files.
 # Explanations and output interpretation are in the matching course notebook.
 
+# --- inferential-2-12 ---
+# set.seed() makes the simulation reproducible; the clt_ prefix keeps these objects separate from other examples.
+set.seed(307312)
+# One simulated sample mean: n draws from a skewed exponential population, then mean().
+clt_means <- function(n, reps) replicate(reps, mean(rexp(n, rate=1)))
+clt_sizes <- c(2, 10, 50)
+# 10,000 repetitions for each sample size; every one of those means uses n observations.
+clt_sim <- lapply(clt_sizes, clt_means, reps=10000)
+# For this population mu=1 and sigma=1, so the CLT predicts mean 1 and standard error 1/sqrt(n).
+data.frame(n=clt_sizes, mean_of_means=sapply(clt_sim, mean), SD_of_means=sapply(clt_sim, sd), theory_SE=1/sqrt(clt_sizes))
+# par(mfrow=c(2,2)) draws four panels: the population, then the sampling distribution for each n.
+clt_par <- par(mfrow=c(2,2))
+curve(dexp(x, rate=1), from=0, to=4, lwd=2, main="Population (skewed)", xlab="Value", ylab="Density")
+for (i in seq_along(clt_sizes)) {
+  hist(clt_sim[[i]], breaks=40, freq=FALSE, xlim=c(0,4), col="#D4D4D4", main=paste("Sample means, n =", clt_sizes[i]), xlab="Sample mean")
+  curve(dnorm(x, mean=1, sd=1/sqrt(clt_sizes[i])), add=TRUE, lwd=2)
+}
+par(clt_par)
+# Skewness measures asymmetry (0 = symmetric). For this population the mean's skewness is 2/sqrt(n).
+clt_skew <- function(x) mean((x - mean(x))^3) / sd(x)^3
+# Many repetitions with n=2 versus few repetitions with n=50: only the larger n removes the skew.
+c(n2_100000_reps=clt_skew(clt_means(2, 100000)), n50_1000_reps=clt_skew(clt_means(50, 1000)), theory_n2=2/sqrt(2), theory_n50=2/sqrt(50))
+
 # --- inferential-2-16 ---
 # set.seed() makes this simulation reproducible; rnorm() creates the source's artificial population.
 # replicate() repeats sampling with replacement; each column returns a mean and a sample-based SE.
