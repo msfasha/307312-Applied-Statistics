@@ -315,6 +315,447 @@
     "text": "8. Continue\n\nKeep your tables and briefing in your Positron workspace.\nContinue to Practical 2: Order size.\nSource definitions and extract limits: data/business/README.md."
   },
   {
+    "objectID": "slides/04-3-regression.html#what-is-regression",
+    "href": "slides/04-3-regression.html#what-is-regression",
+    "title": "Regression",
+    "section": "What is regression?",
+    "text": "What is regression?\nRegression analysis predicts a dependent variable \\(Y\\) from one or more independent variables \\(X\\), and shows how \\(Y\\) changes when one \\(X\\) changes while the others stay fixed.\n\n\n\n\n\n\n\n\nType\nPredictors\nExample\n\n\n\n\nSimple linear\none\nhouse price from size\n\n\nMultiple linear\nseveral\nhouse price from size, bedrooms, age and location\n\n\nOther types\n\nlogistic, polynomial, ridge, lasso\n\n\n\nExample used today: a real-estate company predicts the selling price of houses (thousands of dollars) from their size (square feet)."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#the-regression-line",
+    "href": "slides/04-3-regression.html#the-regression-line",
+    "title": "Regression",
+    "section": "The regression line",
+    "text": "The regression line\n\\[\\hat{Y}=b_0+b_1X\\]\n\n\\(b_0\\) = intercept: predicted \\(Y\\) when \\(X=0\\).\n\\(b_1\\) = slope: change in predicted \\(Y\\) for each one-unit increase in \\(X\\).\nResidual \\(e_i=Y_i-\\hat{Y}_i\\): the gap between an observed and a predicted value.\n\nLeast squares: the best-fit line is the one that makes the sum of squared residuals as small as possible:\n\\[\\text{minimise}\\quad\\sum_{i=1}^{n}\\left(Y_i-\\hat{Y}_i\\right)^2\\]"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#the-house-data",
+    "href": "slides/04-3-regression.html#the-house-data",
+    "title": "Regression",
+    "section": "The house data",
+    "text": "The house data\n\n\n\n\n\nHouse\nPrice\nSize\n\n\n\n\n1\n250\n1500\n\n\n2\n315\n1800\n\n\n3\n270\n1650\n\n\n4\n230\n1400\n\n\n5\n450\n2000\n\n\n6\n190\n1300\n\n\n7\n350\n1850\n\n\n8\n300\n1600\n\n\n9\n280\n1500\n\n\n10\n310\n1700\n\n\n\n\n\nhouses &lt;- read.csv(\"data/inferential-statistics/houses.csv\")\nsimple &lt;- lm(price ~ size, data = houses)\nplot(price ~ size, data = houses, pch = 16,\n     xlab = \"Size (sq ft)\", ylab = \"Price ($000)\")\nabline(simple, col = \"#7a1f3d\", lwd = 2)"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#fitting-the-model-in-r",
+    "href": "slides/04-3-regression.html#fitting-the-model-in-r",
+    "title": "Regression",
+    "section": "Fitting the model in R",
+    "text": "Fitting the model in R\n\nsummary(simple)\n\n\nCall:\nlm(formula = price ~ size, data = houses)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-32.891 -11.816  -2.266  13.125  39.297 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -217.42188   62.32294  -3.489  0.00821 ** \nsize           0.31406    0.03794   8.278 3.41e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.47 on 8 degrees of freedom\nMultiple R-squared:  0.8955,    Adjusted R-squared:  0.8824 \nF-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#reading-the-output",
+    "href": "slides/04-3-regression.html#reading-the-output",
+    "title": "Regression",
+    "section": "Reading the output",
+    "text": "Reading the output\n\n\n\n\n\n\n\n\nOutput\nValue\nMeaning\n\n\n\n\nIntercept \\(b_0\\)\n−217.42\npredicted price at size 0 (no real house has size 0)\n\n\nSlope \\(b_1\\)\n0.314\neach extra square foot adds about $314 to the price\n\n\np-value for size\n0.000034\nsize is a significant predictor\n\n\n\\(R^2\\)\n0.895\nsize explains about 90% of the variation in price\n\n\nAdjusted \\(R^2\\)\n0.882\n\\(R^2\\) adjusted for the number of predictors\n\n\nResidual standard error\n24.47\ntypical prediction error: about $24,470\n\n\nF-statistic\n68.5, \\(p=0.000034\\)\nthe model as a whole is significant\n\n\n\nFitted line: \\(\\widehat{\\text{price}}=-217.42+0.314\\times\\text{size}\\)"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#evaluating-the-model-and-predicting",
+    "href": "slides/04-3-regression.html#evaluating-the-model-and-predicting",
+    "title": "Regression",
+    "section": "Evaluating the model and predicting",
+    "text": "Evaluating the model and predicting\n\n\\(R^2\\) (goodness of fit): share of the variation in \\(Y\\) explained by the model, from 0 to 1.\nAdjusted \\(R^2\\): penalises extra predictors; use it to compare models of different size.\nF-test: \\(H_0\\): all slopes are 0. A small p-value means at least one predictor helps.\n\\(t\\) test for each coefficient: \\(H_0\\): that slope is 0.\n\n\n\nConfidence interval for the slope\n\nconfint(simple)[\"size\", ]\n\n    2.5 %    97.5 % \n0.2265748 0.4015502 \n\n\nEach extra square foot adds between about $227 and $402 to the mean price (95% confidence).\n\nPredict the price of a 1,750 sq ft house\n\npredict(simple, data.frame(size = 1750))\n\n       1 \n332.1875 \n\n\nAbout $332,000."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#multiple-regression",
+    "href": "slides/04-3-regression.html#multiple-regression",
+    "title": "Regression",
+    "section": "Multiple regression",
+    "text": "Multiple regression\nAdd more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).\n\nhouses$location &lt;- factor(houses$location)\nmultiple &lt;- lm(price ~ size + bedrooms + age + location, data = houses)\nround(summary(multiple)$coefficients, 3)\n\n            Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept) -398.661     94.742  -4.208    0.014\nsize           0.566      0.085   6.667    0.003\nbedrooms     -35.752     17.958  -1.991    0.117\nage           -1.315      1.218  -1.080    0.341\nlocation2    -69.423     29.565  -2.348    0.079\nlocation3   -142.360     39.276  -3.625    0.022\n\nc(R2 = summary(multiple)$r.squared, adj_R2 = summary(multiple)$adj.r.squared)\n\n       R2    adj_R2 \n0.9817747 0.9589930 \n\n\nEach slope is the effect of that variable holding the others fixed. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#assumptions-of-linear-regression",
+    "href": "slides/04-3-regression.html#assumptions-of-linear-regression",
+    "title": "Regression",
+    "section": "Assumptions of linear regression",
+    "text": "Assumptions of linear regression\n\n\n\n\n\n\n\n\nAssumption\nMeaning\nHow to check\n\n\n\n\nLinearity\nthe relationship between \\(X\\) and \\(Y\\) is a straight line\nresiduals vs fitted: no curve\n\n\nIndependence\nerrors are not related to each other (e.g. over time)\nstudy design; Durbin-Watson for time series\n\n\nConstant variance\nresidual spread is the same for all fitted values\nresiduals vs fitted: no funnel shape\n\n\nNormal errors\nresiduals are roughly normal\nnormal Q-Q plot: points near the line\n\n\nNo multicollinearity\npredictors are not highly correlated with each other\nvariance inflation factor (VIF) below 5 to 10"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#checking-the-assumptions-in-r",
+    "href": "slides/04-3-regression.html#checking-the-assumptions-in-r",
+    "title": "Regression",
+    "section": "Checking the assumptions in R",
+    "text": "Checking the assumptions in R\n\npar(mfrow = c(1, 2), mar = c(4, 4, 3, 1))\nplot(fitted(simple), resid(simple), pch = 16,\n     xlab = \"Fitted price\", ylab = \"Residual\", main = \"Residuals vs fitted\")\nabline(h = 0, lty = 2)\nqqnorm(resid(simple), pch = 16, main = \"Normal Q-Q plot\")\nqqline(resid(simple), col = \"#7a1f3d\", lwd = 2)\n\n\nLook for: a random cloud around 0 (left) and points close to the line (right). Curves, funnels or extreme points signal problems."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#summary",
+    "href": "slides/04-3-regression.html#summary",
+    "title": "Regression",
+    "section": "Summary",
+    "text": "Summary\n\nRegression predicts \\(Y\\) from \\(X\\): \\(\\hat{Y}=b_0+b_1X\\), fitted by least squares.\nThe slope is the change in predicted \\(Y\\) per one-unit change in \\(X\\).\n\\(R^2\\) is the share of variation explained; the residual standard error is the typical prediction error.\nF-test for the whole model; \\(t\\) test for each coefficient.\nCheck linearity, independence, constant variance, normal errors and multicollinearity.\nA strong fit shows association, not causation.\nR: lm(), summary(), confint(), predict(), plot(fitted, resid), qqnorm().\n\nFull explanations, more examples and all R code: Part 4 lecture notes"
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#statistical-inference",
+    "href": "slides/04-1-inference-and-estimation.html#statistical-inference",
+    "title": "Inference and estimation",
+    "section": "Statistical inference",
+    "text": "Statistical inference\nInferential statistics draws conclusions about a population from a sample.\n\n\n\n\n\n\n\n\n\n\nTerm\nMeaning\nExample\n\n\n\n\nPopulation\nthe whole group of interest\nall students at the university\n\n\nSample\nthe subset we measure\n50 randomly chosen students\n\n\nParameter\na population number\ntrue mean weight \\(\\mu\\)\n\n\nStatistic\na sample number\nsample mean weight \\(\\bar{x}\\)\n\n\n\nThree main tools: estimation, hypothesis testing and regression."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#sampling-distribution-and-standard-error",
+    "href": "slides/04-1-inference-and-estimation.html#sampling-distribution-and-standard-error",
+    "title": "Inference and estimation",
+    "section": "Sampling distribution and standard error",
+    "text": "Sampling distribution and standard error\nA statistic changes from sample to sample. Its sampling distribution is the distribution of its values over repeated random samples of the same size \\(n\\).\n\nThe standard error (SE) is the standard deviation of that sampling distribution.\nFor the sample mean: \\(\\quad E(\\bar{X})=\\mu, \\qquad SE(\\bar{X})=\\dfrac{\\sigma}{\\sqrt{n}}\\)\nIf \\(\\sigma\\) is unknown, estimate the SE with \\(s/\\sqrt{n}\\).\n\n\n\n\n\n\n\n\n\n\nStandard deviation (SD)\nStandard error (SE)\n\n\n\n\nDescribes the spread of\nindividual observations\nan estimate across repeated samples\n\n\nGets smaller with larger \\(n\\)?\nno\nyes, as \\(1/\\sqrt{n}\\)\n\n\n\nSample size vs repetitions: \\(n\\) is the number of observations in one sample. Repeating the sampling many times only shows the sampling distribution more clearly."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#the-central-limit-theorem",
+    "href": "slides/04-1-inference-and-estimation.html#the-central-limit-theorem",
+    "title": "Inference and estimation",
+    "section": "The Central Limit Theorem",
+    "text": "The Central Limit Theorem\nFor independent observations with mean \\(\\mu\\) and standard deviation \\(\\sigma\\):\n\nAs the sample size \\(n\\) grows, the sample mean \\(\\bar{X}\\) becomes approximately normal, with mean \\(\\mu\\) and standard error \\(\\sigma/\\sqrt{n}\\), whatever the shape of the population.\n\n\nIt is about the distribution of sample means, not individual observations.\nThere is no universal “large enough” \\(n\\). Strong skewness or extreme values need a larger \\(n\\).\nIf the population is already normal, \\(\\bar{X}\\) is exactly normal for every \\(n\\).\nThis is why the normal distribution appears in confidence intervals and tests for means."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#try-it-in-r-the-clt",
+    "href": "slides/04-1-inference-and-estimation.html#try-it-in-r-the-clt",
+    "title": "Inference and estimation",
+    "section": "Try it in R: the CLT",
+    "text": "Try it in R: the CLT\nStart with a strongly skewed population and look at sample means for \\(n = 2\\), \\(10\\) and \\(50\\).\n\nset.seed(307312)\npar(mfrow = c(1, 3), mar = c(4, 4, 3, 1))\nfor (n in c(2, 10, 50)) {\n  means &lt;- replicate(10000, mean(rexp(n, rate = 1)))   # 10,000 sample means\n  hist(means, breaks = 40, freq = FALSE, col = \"#D4D4D4\",\n       main = paste(\"n =\", n), xlab = \"Sample mean\")\n  curve(dnorm(x, mean = 1, sd = 1 / sqrt(n)), add = TRUE, lwd = 2, col = \"#7a1f3d\")\n}\n\n\nAs \\(n\\) grows, the histogram becomes symmetric and narrower, and the normal curve fits better."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#point-and-interval-estimates",
+    "href": "slides/04-1-inference-and-estimation.html#point-and-interval-estimates",
+    "title": "Inference and estimation",
+    "section": "Point and interval estimates",
+    "text": "Point and interval estimates\nQuestion: what is the mean weight of all students at the university? We weigh a random sample of 50.\n\nPoint estimate: one number, the sample mean, e.g. \\(\\bar{x}=73.16\\) kg.\nA different sample would give a different \\(\\bar{x}\\), so a single number hides the uncertainty.\nInterval estimate (confidence interval): a range of plausible values for \\(\\mu\\).\n\n\n\\[\\text{CI} = \\text{point estimate} \\pm \\text{margin of error} = \\bar{x} \\pm z\\,\\frac{\\sigma}{\\sqrt{n}}\\]"
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#confidence-level-and-significance-level",
+    "href": "slides/04-1-inference-and-estimation.html#confidence-level-and-significance-level",
+    "title": "Inference and estimation",
+    "section": "Confidence level and significance level",
+    "text": "Confidence level and significance level\n\\[\\text{confidence level} = 1-\\alpha\\]\n\n\n\nConfidence level\n90%\n95%\n99%\n\n\n\n\nSignificance level \\(\\alpha\\)\n10%\n5%\n1%\n\n\nCritical value \\(z\\)\n1.645\n1.96\n2.576\n\n\nR\nqnorm(0.95)\nqnorm(0.975)\nqnorm(0.995)\n\n\n\nMeaning of 95% confidence: if we took many samples and built an interval from each, about 95% of those intervals would contain the true \\(\\mu\\).\n\nIt describes the method in the long run, not a 95% chance for one particular interval.\nHigher confidence means a wider interval."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#example-confidence-interval-with-z",
+    "href": "slides/04-1-inference-and-estimation.html#example-confidence-interval-with-z",
+    "title": "Inference and estimation",
+    "section": "Example: confidence interval with \\(z\\)",
+    "text": "Example: confidence interval with \\(z\\)\nSample of \\(n=50\\) students, mean weight \\(\\bar{x}=73.16\\) kg, population SD \\(\\sigma=8.63\\) (treated as known). Find the 90% CI.\n\n\n\n90% leaves 5% in each tail: \\(z=1.645\\)\nMargin of error: \\(1.645\\times\\dfrac{8.63}{\\sqrt{50}}\\approx2.0\\)\nCI: \\(73.16\\pm2.0=[71.2,\\ 75.2]\\) kg\n\n\n\nn &lt;- 50; xbar &lt;- 73.16; sigma &lt;- 8.63\nz &lt;- qnorm(0.95)                 # 1.645\nxbar + c(-1, 1) * z * sigma / sqrt(n)\n\n[1] 71.15251 75.16749\n\n\n\nInterpretation: we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#the-t-distribution",
+    "href": "slides/04-1-inference-and-estimation.html#the-t-distribution",
+    "title": "Inference and estimation",
+    "section": "The t distribution",
+    "text": "The t distribution\nIn practice \\(\\sigma\\) is unknown, so we use the sample SD \\(s\\). This adds uncertainty, and the \\(t\\) distribution allows for it.\n\n\n\nBell-shaped and symmetric, like \\(z\\), but with heavier tails.\nIts shape depends on the degrees of freedom, \\(df=n-1\\).\nAs \\(n\\) grows, \\(t\\) approaches \\(z\\).\nUse \\(t\\) whenever \\(\\sigma\\) is estimated by \\(s\\):\n\n\\[\\bar{x} \\pm t_{df}\\,\\frac{s}{\\sqrt{n}}\\]\n\nR: qt(0.95, df = 19) gives the 90% critical value for \\(n=20\\): 1.729."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#example-confidence-interval-with-t",
+    "href": "slides/04-1-inference-and-estimation.html#example-confidence-interval-with-t",
+    "title": "Inference and estimation",
+    "section": "Example: confidence interval with \\(t\\)",
+    "text": "Example: confidence interval with \\(t\\)\nSample of \\(n=20\\) students, \\(\\bar{x}=72.94\\) kg, sample SD \\(s=8.3946\\). Find the 90% CI.\n\n\n\n\\(df=20-1=19\\), so \\(t=1.729\\)\nMargin of error: \\(1.729\\times\\dfrac{8.3946}{\\sqrt{20}}\\approx3.25\\)\nCI: \\(72.94\\pm3.25=[69.69,\\ 76.19]\\) kg\n\n\n\nn &lt;- 20; xbar &lt;- 72.94; s &lt;- 8.3946\nt &lt;- qt(0.95, df = n - 1)        # 1.729\nxbar + c(-1, 1) * t * s / sqrt(n)\n\n[1] 69.69426 76.18574\n\n\n\nThis interval is wider than the \\(z\\) example: a smaller sample, and an estimated SD, mean more uncertainty."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#how-large-a-sample-do-we-need",
+    "href": "slides/04-1-inference-and-estimation.html#how-large-a-sample-do-we-need",
+    "title": "Inference and estimation",
+    "section": "How large a sample do we need?",
+    "text": "How large a sample do we need?\nChoose the confidence level and the margin of error \\(E\\) you can accept, then solve for \\(n\\).\n\n\n\n\n\n\n\n\nEstimating\nSample size\nNotes\n\n\n\n\na mean\n\\(n=\\dfrac{z^2\\sigma^2}{E^2}\\)\nuse a past or pilot estimate of \\(\\sigma\\)\n\n\na proportion\n\\(n=\\dfrac{z^2\\,p(1-p)}{E^2}\\)\nuse \\(p=0.5\\) if unknown (largest \\(n\\))\n\n\n\nExample: estimate a proportion within \\(\\pm3\\) percentage points at 95% confidence.\n\nceiling(qnorm(0.975)^2 * 0.5 * 0.5 / 0.03^2)\n\n[1] 1068\n\n\nAlways round up, and allow extra for people who do not respond."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#summary",
+    "href": "slides/04-1-inference-and-estimation.html#summary",
+    "title": "Inference and estimation",
+    "section": "Summary",
+    "text": "Summary\n\nInference uses a sample statistic to learn about a population parameter.\nThe standard error \\(\\sigma/\\sqrt{n}\\) measures how much an estimate varies between samples.\nThe CLT: sample means are approximately normal for large \\(n\\), whatever the population shape.\nConfidence interval: \\(\\bar{x}\\pm z\\,\\sigma/\\sqrt{n}\\) when \\(\\sigma\\) is known; \\(\\bar{x}\\pm t\\,s/\\sqrt{n}\\) when it is estimated.\nHigher confidence or a smaller sample gives a wider interval.\nR: qnorm() and qt() give the critical values.\n\nFull explanations, more examples and all R code: Part 4 lecture notes"
+  },
+  {
+    "objectID": "lessons/04-statistical-inference-and-estimation.html",
+    "href": "lessons/04-statistical-inference-and-estimation.html",
+    "title": "Statistical inference and estimation",
+    "section": "",
+    "text": "Read each topic and run the Try this in R examples beside it."
+  },
+  {
+    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-02",
+    "href": "lessons/04-statistical-inference-and-estimation.html#part3-02",
+    "title": "Statistical inference and estimation",
+    "section": "4.1 Statistical inference and estimation",
+    "text": "4.1 Statistical inference and estimation"
+  },
+  {
+    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-03",
+    "href": "lessons/04-statistical-inference-and-estimation.html#part3-03",
+    "title": "Statistical inference and estimation",
+    "section": "4.2 Hypothesis testing",
+    "text": "4.2 Hypothesis testing"
+  },
+  {
+    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-04",
+    "href": "lessons/04-statistical-inference-and-estimation.html#part3-04",
+    "title": "Statistical inference and estimation",
+    "section": "4.3 Regression",
+    "text": "4.3 Regression"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html",
+    "href": "lessons/02-descriptive-statistics.html",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "",
+    "text": "This notebook combines the descriptive-statistics teaching material with all 20 executable R examples. Read each topic, then run its Try this in R example in Positron. Open the top-level course folder first and run Example 1 to load students; later examples reuse it."
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-01",
+    "href": "lessons/02-descriptive-statistics.html#source-title-01",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "307312 Applied Statistics — Masters Level",
+    "text": "307312 Applied Statistics — Masters Level"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-07",
+    "href": "lessons/02-descriptive-statistics.html#source-title-07",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Types of Data & Levels of Measurements",
+    "text": "Types of Data & Levels of Measurements"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
+    "href": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Data collection and survey quality",
+    "text": "Data collection and survey quality\nBefore summarizing data, ask how they were obtained.\n\nSource: Are suitable data already available, or must we collect them?\nSelection: Who or what should be included?\nMeasurement: How will we obtain comparable, trustworthy answers?\n\nBy the end of this section, you should be able to select a collection approach, justify a survey mode and sampling method, and identify likely survey errors."
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-13",
+    "href": "lessons/02-descriptive-statistics.html#source-title-13",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Descriptive Statistics Tools",
+    "text": "Descriptive Statistics Tools"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-20",
+    "href": "lessons/02-descriptive-statistics.html#source-title-20",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Data Visualization",
+    "text": "Data Visualization"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-35",
+    "href": "lessons/02-descriptive-statistics.html#source-title-35",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Numerical Measures in Descriptive Statistics",
+    "text": "Numerical Measures in Descriptive Statistics"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-57",
+    "href": "lessons/02-descriptive-statistics.html#source-title-57",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Measures of Association",
+    "text": "Measures of Association\n\nCovariance and Coefficient of Correlation"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-65",
+    "href": "lessons/02-descriptive-statistics.html#source-title-65",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Measures of Distribution",
+    "text": "Measures of Distribution\n\nSymmetry and Skewness"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-70",
+    "href": "lessons/02-descriptive-statistics.html#source-title-70",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Percentiles, Quartiles and Boxplots",
+    "text": "Percentiles, Quartiles and Boxplots"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#review-together",
+    "href": "lessons/02-descriptive-statistics.html#review-together",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Review together",
+    "text": "Review together\n\nWhich tables summarize a single variable, and which compare two variables?\nWhich charts suit categorical data, and which suit numerical data?\nWhen should observations be joined by a line? How does a dot plot differ from a histogram?\nHow do the mean and median describe different aspects of the same distribution?\nWhich dispersion measures retain the original units, and which do not?\nWhat do the 90th percentile and the quartiles tell us about the data?\nWhy does an outlier flag call for investigation rather than automatic deletion?"
+  },
+  {
+    "objectID": "extended-cases/index.html",
+    "href": "extended-cases/index.html",
+    "title": "Extended scenarios",
+    "section": "",
+    "text": "Apply the course methods to another business setting after the relevant course topics.\nEach case stays together as one notebook, with a worked analysis and independent business tasks.\nYour instructor may assign selected cases or sections; the extended cases are optional.\nANOVA, forecasting and process control include introductions and are marked as extensions.\nCases 1–6 draw on Berenson, Levine and Krehbiel’s Basic Business Statistics: Concepts and Applications, ninth edition. Each identifies its source, observational unit and limits; Oxford uses reported summary inputs rather than raw box weights."
+  },
+  {
+    "objectID": "extended-cases/index.html#downloads",
+    "href": "extended-cases/index.html#downloads",
+    "title": "Extended scenarios",
+    "section": "Downloads",
+    "text": "Downloads\n\nPositron files (.zip) — editable notebooks and data for running the code.\nPDF collection (.zip) — all lessons and scenarios for reading.\n\nHome"
+  },
+  {
+    "objectID": "course/part-3.html",
+    "href": "course/part-3.html",
+    "title": "Probability foundations",
+    "section": "",
+    "text": "Start with random experiments, outcomes and events, then study random variables and probability distributions with explained R examples.\n\nSlides (for presenting in class): Open slides\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "course/part-1.html",
+    "href": "course/part-1.html",
+    "title": "Part 1: Introduction to R",
+    "section": "",
+    "text": "One concise, runnable notebook covers R and Positron, basic programming, data frames, dplyr, conventional plots and ggplot2 pipelines.\n\nIntroduction to R: HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "307312 Applied Statistics",
+    "section": "",
+    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
+  },
+  {
+    "objectID": "index.html#course-material",
+    "href": "index.html#course-material",
+    "title": "307312 Applied Statistics",
+    "section": "",
+    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
+  },
+  {
+    "objectID": "index.html#other-downloads",
+    "href": "index.html#other-downloads",
+    "title": "307312 Applied Statistics",
+    "section": "Other Downloads",
+    "text": "Other Downloads\n\nDownload R code files\nPDF collection (.zip)\nExtended scenarios"
+  },
+  {
+    "objectID": "course/part-2.html",
+    "href": "course/part-2.html",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "",
+    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nDescriptive Statistics — explanations and R examples: HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "course/part-4.html",
+    "href": "course/part-4.html",
+    "title": "Statistical inference and estimation",
+    "section": "",
+    "text": "Study inference, sampling distributions, standard error and the CLT before confidence intervals. Continue with hypothesis testing and regression, with explained R examples throughout.\n\nSlides (for presenting in class):\n\n4.1 Inference and estimation\n4.2 Hypothesis testing\n4.3 Regression\n\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html",
+    "href": "lessons/01-introduction-to-r.html",
+    "title": "Introduction to R",
+    "section": "",
+    "text": "R is a free language and environment for statistical computing and graphics.\nRoss Ihaka and Robert Gentleman began developing R at the University of Auckland in the early 1990s. It is now maintained by the R Core team and contributors.\nThis introduction covers the essentials: storing values, selecting data, making decisions, repeating instructions, preparing tables and drawing plots.\n\n\n\n\nR runs your calculations. Positron provides a source editor, R Console, Variables pane and Plots pane.\nInstall R from CRAN, Positron and Quarto.\nExtract the complete course ZIP. In Positron, use File &gt; Open Folder and choose the top-level folder containing _quarto.yml and data/.\nSelect your installed R interpreter to start an R Console. Keep its working directory at the course root so the supplied data/... paths work.\nIn Positron, the Console runs a command immediately. A script saves commands in a .R file. A Quarto notebook saves explanations and executable R cells together in a .qmd file.\nThe supplied workspace sends code cells to the R Console. Run cells in order; the Variables and Plots panes let you inspect the results.\nUse Preview to render the notebook as a reading copy with its explanations, code, results and plots.\n\n\n\n\nPositron workspace overview. This schematic identifies the main areas; your layout may differ.\n\n\n\n\n\nprint() displays its argument, the value inside its parentheses. Quotation marks identify text.\n\nprint(\"Hello, World!\")\n\n[1] \"Hello, World!\"\n\n\nThe output prefix [1] marks the position of the first value on that output line; it is not part of your text."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#getting-started",
+    "href": "lessons/01-introduction-to-r.html#getting-started",
+    "title": "Introduction to R",
+    "section": "",
+    "text": "R is a free language and environment for statistical computing and graphics.\nRoss Ihaka and Robert Gentleman began developing R at the University of Auckland in the early 1990s. It is now maintained by the R Core team and contributors.\nThis introduction covers the essentials: storing values, selecting data, making decisions, repeating instructions, preparing tables and drawing plots.\n\n\n\n\nR runs your calculations. Positron provides a source editor, R Console, Variables pane and Plots pane.\nInstall R from CRAN, Positron and Quarto.\nExtract the complete course ZIP. In Positron, use File &gt; Open Folder and choose the top-level folder containing _quarto.yml and data/.\nSelect your installed R interpreter to start an R Console. Keep its working directory at the course root so the supplied data/... paths work.\nIn Positron, the Console runs a command immediately. A script saves commands in a .R file. A Quarto notebook saves explanations and executable R cells together in a .qmd file.\nThe supplied workspace sends code cells to the R Console. Run cells in order; the Variables and Plots panes let you inspect the results.\nUse Preview to render the notebook as a reading copy with its explanations, code, results and plots.\n\n\n\n\nPositron workspace overview. This schematic identifies the main areas; your layout may differ.\n\n\n\n\n\nprint() displays its argument, the value inside its parentheses. Quotation marks identify text.\n\nprint(\"Hello, World!\")\n\n[1] \"Hello, World!\"\n\n\nThe output prefix [1] marks the position of the first value on that output line; it is not part of your text."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#variables-and-atomic-data-types",
+    "href": "lessons/01-introduction-to-r.html#variables-and-atomic-data-types",
+    "title": "Introduction to R",
+    "section": "Variables and atomic data types",
+    "text": "Variables and atomic data types\n\nA variable is a name that refers to a stored object. &lt;- assigns the value on the right to the name on the left.\nR is case sensitive: age and Age are different names.\n# starts a comment; R ignores the rest of that line.\n\n\nage &lt;- 25          # Store a number\nname &lt;- \"Alice\"    # Store text\nis_registered &lt;- TRUE\nage\n\n[1] 25\n\n\n\nThe types you will use most\nAn atomic vector holds values of one underlying type. A single value is a vector of length one.\n\n\n\nType\nExample\nMeaning\n\n\n\n\nDouble\n72.5 or 25\nNumbers, including decimal values\n\n\nInteger\n25L\nWhole numbers stored as integers\n\n\nCharacter\n\"Alice\"\nText inside quotation marks\n\n\nLogical\nTRUE, FALSE\nTruth values used in conditions\n\n\n\nThese are the main types needed here. R also supports complex and raw atomic types.\n\n\nFinding the type\n\ntypeof(x) reports the underlying storage type of object x.\nclass(x) reports the object’s class, which helps determine how R handles it.\nstr(object) displays a compact overview of an object’s structure.\n\n\ntypeof(age)\n\n[1] \"double\"\n\nclass(age)\n\n[1] \"numeric\"\n\ntypeof(25L)\n\n[1] \"integer\"\n\ntypeof(name)\n\n[1] \"character\"\n\ntypeof(is_registered)\n\n[1] \"logical\"\n\n\nFor age, typeof() returns \"double\" and class() returns \"numeric\". These describe the same object in different ways.\n\n\nCalling a function\nIn round(x = 12.345, digits = 2), round is the function, x is the number and digits specifies decimal places. Named arguments make each input’s role explicit.\n\nround(x = 12.345, digits = 2)\n\n[1] 12.35\n\n\nThe result is 12.35. Use ?round in the Console to open the function’s help page."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#vectors-sequences-and-selection",
+    "href": "lessons/01-introduction-to-r.html#vectors-sequences-and-selection",
+    "title": "Introduction to R",
+    "section": "Vectors sequences and selection",
+    "text": "Vectors sequences and selection\n\nCombining values\nc() combines its comma-separated arguments into a vector. length(x) counts the elements of vector x.\n\nages &lt;- c(20, 22, 25, 28, 30)\nlength(ages)\n\n[1] 5\n\n\n\nThe result is 5: five ages are stored.\nAtomic vectors have one type. c(20, \"Alice\") converts the number to text so both elements can be character values.\nArithmetic works element by element: ages + 1 adds one to every age; ages * 2 doubles every age. ^ raises values to a power.\n\n\n\nCreating sequences\n\n: makes a sequence in steps of one, upwards or downwards.\nseq() allows another step size: from is the start, to is the limit and by is the step.\nrep() repeats values: x supplies the value and times gives the number of repetitions.\n\n\n1:5\n\n[1] 1 2 3 4 5\n\nseq(from = 2, to = 10, by = 2)\n\n[1]  2  4  6  8 10\n\nrep(x = 0, times = 3)\n\n[1] 0 0 0\n\n\n\n\nSelecting elements\nSquare brackets [] select positions. R starts counting at 1.\n\nages[3]           # Third value: 25\n\n[1] 25\n\nages[2:4]         # Positions 2, 3 and 4: 22, 25, 28\n\n[1] 22 25 28\n\nages[c(1, 5)]     # First and fifth values: 20, 30\n\n[1] 20 30\n\n\n2:4 creates the position vector; ages[2:4] uses it to select values. The colon itself does not perform selection.\n\n\nSelecting with a condition\n&gt;= means greater than or equal to. The comparison produces one logical result for each age. Inside [], R retains the positions marked TRUE.\n\nages &gt;= 25\n\n[1] FALSE FALSE  TRUE  TRUE  TRUE\n\nages[ages &gt;= 25]\n\n[1] 25 28 30\n\n\nThe selected ages are 25, 28 and 30."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#logic-decisions-and-repetition",
+    "href": "lessons/01-introduction-to-r.html#logic-decisions-and-repetition",
+    "title": "Introduction to R",
+    "section": "Logic decisions and repetition",
+    "text": "Logic decisions and repetition\n\nComparing values\n\n\n\nOperator\nMeaning\nOperator\nMeaning\n\n\n\n\n&gt;\nGreater than\n&lt;\nLess than\n\n\n&gt;=\nAt least\n&lt;=\nAt most\n\n\n==\nEqual to\n!=\nNot equal to\n\n\n&\nElementwise AND\n|\nElementwise OR\n\n\n!\nNOT\n\n\n\n\n\n\nUse &lt;- to assign a value and == to compare values.\nAND requires both conditions; OR requires at least one; NOT reverses a logical value.\nUse full TRUE and FALSE, rather than their reassignable shortcuts T and F.\n\n\nages[(ages &gt;= 22) & (ages &lt;= 28)]\n\n[1] 22 25 28\n\n\nThis keeps the ages between 22 and 28 inclusive: 22, 25 and 28.\n\n\nConditional branching\nif evaluates one condition. When it is TRUE, the first block runs; otherwise the else block runs. Braces {} group instructions. The condition must be a single, nonmissing logical value.\n\nscore &lt;- 65\nif (score &gt;= 50) {\n  print(\"Pass\")\n} else {\n  print(\"Below the pass mark\")\n}\n\n[1] \"Pass\"\n\n\nThe output is \"Pass\". Add else if (another_condition) before else when you need a further branch. For two single-value conditions in an if, use && for AND or || for OR.\n\n\nRepetition with a for loop\nfor takes each value from a vector in turn. Here, number becomes 1, then 2, then 3. Each time, the block squares it and prints the result.\n\nfor (number in 1:3) {\n  print(number^2)\n}\n\n[1] 1\n[1] 4\n[1] 9\n\n\nThe results are 1, 4 and 9. For this calculation, (1:3)^2 also works directly on the vector. A loop is useful when each repetition requires several instructions."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#working-with-a-classical-data-frame",
+    "href": "lessons/01-introduction-to-r.html#working-with-a-classical-data-frame",
+    "title": "Introduction to R",
+    "section": "Working with a classical data frame",
+    "text": "Working with a classical data frame\nA data frame is R’s standard table object: rows are observations, columns are variables, and each column has the same number of entries. Different columns can have different types. A data frame exists in base R; dplyr is a separate package that operates on it.\n\nCreate a small data frame\ndata.frame() combines named columns into a table. Here, each row represents one person; the values are illustrative.\n\npeople &lt;- data.frame(\n  name = c(\"Alice\", \"Bob\", \"Eva\"),\n  age = c(25, 30, 22)\n)\npeople\n\n   name age\n1 Alice  25\n2   Bob  30\n3   Eva  22\n\n\n\n\nInspect an existing data frame\nFor numerical plots we use mtcars, the built-in data from the 1974 Motor Trend magazine: 32 car models from 1973–1974. It was also used in the original R introduction. Each row represents a car model, not a driver or journey.\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit or coding\n\n\n\n\nmpg\nFuel economy\nMiles per US gallon; a higher value means more distance per gallon\n\n\nwt\nVehicle weight\nThousands of pounds\n\n\ncyl\nRecorded cylinder group\n4, 6 or 8; a grouping variable\n\n\n\ncar_data &lt;- mtcars creates our working object, leaving the supplied dataset unchanged. No package or CSV import is needed for this built-in dataset.\n\ncar_data &lt;- mtcars\n\nThese base R functions help us understand a table before analysing it:\n\n\n\nFunction\nWhat it tells us\n\n\n\n\nclass(x)\nThe kind of object; here, \"data.frame\"\n\n\ndim(x)\nNumber of rows followed by number of columns\n\n\nnrow(x) and ncol(x)\nRow count and column count separately\n\n\nnames(x)\nColumn names\n\n\nhead(x, n = 3) and tail(x, n = 2)\nFirst three or last two rows\n\n\nstr(object)\nColumn types and a compact preview\n\n\nsummary(object)\nSummaries for each selected column\n\n\n\n\nclass(car_data)\n\n[1] \"data.frame\"\n\ndim(car_data)\n\n[1] 32 11\n\nnrow(car_data)\n\n[1] 32\n\nncol(car_data)\n\n[1] 11\n\nnames(car_data)\n\n [1] \"mpg\"  \"cyl\"  \"disp\" \"hp\"   \"drat\" \"wt\"   \"qsec\" \"vs\"   \"am\"   \"gear\"\n[11] \"carb\"\n\n\nThe table has 32 rows and 11 columns. dim() reports these in that order. The row names identify the car models.\n\n\nExtract columns and select rows\n\n$ extracts a named column as a vector, such as car_data$mpg.\ncar_data[\"mpg\"] keeps a one-column data frame; car_data[[\"mpg\"]] extracts the column as a vector. The double brackets matter when a function expects a vector.\nIn car_data[rows, columns], the comma separates row selection from column selection. Leaving one side blank means all rows or all columns on that side.\nUse : for consecutive positions and c() for a chosen set of column names or positions.\n\n\ncar_data[1:3, c(\"mpg\", \"wt\", \"cyl\")]\n\n               mpg    wt cyl\nMazda RX4     21.0 2.620   6\nMazda RX4 Wag 21.0 2.875   6\nDatsun 710    22.8 2.320   4\n\nclass(car_data[\"mpg\"])\n\n[1] \"data.frame\"\n\nclass(car_data[[\"mpg\"]])\n\n[1] \"numeric\"\n\n\nThe two classes are \"data.frame\" and \"numeric\". A table and one of its columns are different objects.\nBefore running the next cell, note that head() and tail() receive the table first and n gives the number of rows to display.\n\nhead(x = car_data[c(\"mpg\", \"wt\", \"cyl\")], n = 3)\n\n               mpg    wt cyl\nMazda RX4     21.0 2.620   6\nMazda RX4 Wag 21.0 2.875   6\nDatsun 710    22.8 2.320   4\n\ntail(x = car_data[c(\"mpg\", \"wt\", \"cyl\")], n = 2)\n\n               mpg   wt cyl\nMaserati Bora 15.0 3.57   8\nVolvo 142E    21.4 2.78   4\n\n\nstr() identifies the selected columns’ types. summary() reports their minimum, quartiles, median, mean and maximum; it does not print the individual observations.\n\nstr(object = car_data[c(\"mpg\", \"wt\", \"cyl\")])\n\n'data.frame':   32 obs. of  3 variables:\n $ mpg: num  21 21 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 ...\n $ wt : num  2.62 2.88 2.32 3.21 3.44 ...\n $ cyl: num  6 6 4 6 8 6 8 4 4 6 ...\n\nsummary(object = car_data[c(\"mpg\", \"wt\")])\n\n      mpg              wt       \n Min.   :10.40   Min.   :1.513  \n 1st Qu.:15.43   1st Qu.:2.581  \n Median :19.20   Median :3.325  \n Mean   :20.09   Mean   :3.217  \n 3rd Qu.:22.80   3rd Qu.:3.610  \n Max.   :33.90   Max.   :5.424  \n\n\n\n\nAdd a column and filter with base R\nWe can assign a calculated vector directly to a new column with $. Since wt is in thousands of pounds, multiplying it by 453.59237 converts it to kilograms.\n\ncar_data$weight_kg &lt;- car_data$wt * 453.59237\nhead(x = car_data[c(\"wt\", \"weight_kg\")], n = 3)\n\n                 wt weight_kg\nMazda RX4     2.620  1188.412\nMazda RX4 Wag 2.875  1304.078\nDatsun 710    2.320  1052.334\n\n\nA logical condition can select whole rows. Here, mpg &gt;= 25 identifies cars that travel at least 25 miles per US gallon. The column-name vector keeps just the variables needed to inspect them.\n\nefficient_cars &lt;- car_data[\n  car_data$mpg &gt;= 25, c(\"mpg\", \"weight_kg\", \"cyl\")\n]\nefficient_cars\n\n                mpg weight_kg cyl\nFiat 128       32.4  997.9032   4\nHonda Civic    30.4  732.5517   4\nToyota Corolla 33.9  832.3420   4\nFiat X1-9      27.3  877.7012   4\nPorsche 914-2  26.0  970.6877   4\nLotus Europa   30.4  686.2853   4\n\n\norder(x) returns the positions that would sort x, ascending by default. Using those positions as row indices sorts our selected table by weight.\n\nefficient_cars[order(efficient_cars$weight_kg), ]\n\n                mpg weight_kg cyl\nLotus Europa   30.4  686.2853   4\nHonda Civic    30.4  732.5517   4\nToyota Corolla 33.9  832.3420   4\nFiat X1-9      27.3  877.7012   4\nPorsche 914-2  26.0  970.6877   4\nFiat 128       32.4  997.9032   4\n\n\nWe have selected and sorted rows using base R alone. Later, filter(), select() and arrange() express these table operations with dplyr verbs.\n\n\nRead the supplied business CSV\nread.csv() imports a comma-separated file into a classical data frame. Its file argument is a path relative to the opened course root. We use Superstore for the business-data preparation examples below.\n\nsuperstore &lt;- read.csv(file = \"data/r-introduction/superstore.csv\")\nhead(x = superstore[c(\"Category\", \"Sales\", \"Profit\")], n = 3)\n\n   Category  Sales   Profit\n1 Furniture 261.96  41.9136\n2 Furniture 731.94 219.5820\n3 Furniture 731.94 219.5820\n\n\n\nThis is the original fictitious Superstore tutorial data with 2014–2017 order dates, separate from the 2023–2025 practical data.\nEach row is an order line, not necessarily a distinct order or customer. Sales and Profit are recorded in US dollars.\nread.csv() converts spaces in column names to dots; for example, Order ID becomes Order.ID. The three names used here are unchanged.\n\n\n\nRecognise missing values\n\nNA represents a missing value. Test it with is.na(x), not x == NA.\nmean(x, na.rm = TRUE) calculates the arithmetic mean after omitting missing values. Omitting values changes which observations enter the calculation.\n\n\nvalues &lt;- c(10, NA, 20)\nis.na(values)\n\n[1] FALSE  TRUE FALSE\n\nmean(x = values, na.rm = TRUE)\n\n[1] 15\n\n\nThe check returns FALSE TRUE FALSE; the mean of the two observed values is 15. For a table column, use the same pattern, such as is.na(superstore$Sales)."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#preparing-data-with-dplyr",
+    "href": "lessons/01-introduction-to-r.html#preparing-data-with-dplyr",
+    "title": "Introduction to R",
+    "section": "Preparing data with dplyr",
+    "text": "Preparing data with dplyr\ndplyr is a toolkit for working with tables. It does not replace the data frame: its functions take a data frame or tibble as input and return a new table. A tibble is a data-frame subclass with compact printing; it is not an atomic data type.\n\nInstall once and load each session\ninstall.packages() downloads packages named in its pkgs argument. Run this cell once in an internet-connected session. Installation is excluded when rendering this document.\n\ninstall.packages(pkgs = c(\"dplyr\", \"ggplot2\"))\n\nlibrary() makes an installed package available in the current session.\n\nlibrary(dplyr)\n\n\n\nChoose the verb that answers your question\nEach function below receives the table as its first argument. Within these functions, use column names directly; quote a text value such as \"Technology\" when comparing values.\n\n\n\n\n\n\n\n\nVerb\nTask\nMeaning in this example\n\n\n\n\nselect()\nChoose columns\nKeep Category, Sales and Profit\n\n\nfilter()\nChoose rows\nKeep Technology order lines\n\n\narrange()\nSort rows\nPut the largest line sales first\n\n\nmutate()\nAdd or change a column\nExpress each line’s sales in thousands of dollars\n\n\nrename()\nRename a column\nGive Sales an explicit unit label\n\n\ngroup_by()\nDefine groups\nPrepare a separate calculation for each category\n\n\nsummarise()\nCalculate group results\nReturn counts or totals, rather than the original lines\n\n\n\n\n\nSelect filter and sort\n\nselect(superstore, Category, Sales, Profit) keeps three columns and all rows.\nfilter(..., Category == \"Technology\") keeps the rows satisfying the condition.\narrange(..., desc(Sales)) sorts rows by Sales, largest first; desc() requests descending order.\nhead(..., n = 3) lets us inspect the first three resulting rows.\n\n\nsales_columns &lt;- select(superstore, Category, Sales, Profit)\ntechnology &lt;- filter(sales_columns, Category == \"Technology\")\nlargest_first &lt;- arrange(technology, desc(Sales))\nhead(x = largest_first, n = 3)\n\n    Category    Sales    Profit\n1 Technology 22638.48 -1811.078\n2 Technology 17499.95  8399.976\n3 Technology 13999.96  6719.981\n\n\nThe result contains the three Technology order lines with the largest recorded sales. These are individual lines, not totals by product or order.\n\n\nCalculate and rename columns\nmutate() uses new_name = calculation. Dividing by 1000 changes the reporting unit; it does not change the recorded transaction.\n\nsales_units &lt;- mutate(largest_first, Sales_thousands = Sales / 1000)\nhead(x = sales_units, n = 3)\n\n    Category    Sales    Profit Sales_thousands\n1 Technology 22638.48 -1811.078        22.63848\n2 Technology 17499.95  8399.976        17.49995\n3 Technology 13999.96  6719.981        13.99996\n\n\nrename() uses new name = existing name. It changes the heading, not the values.\n\nlabelled_sales &lt;- rename(sales_columns, Sales_USD = Sales)\nhead(x = labelled_sales, n = 3)\n\n   Category Sales_USD   Profit\n1 Furniture    261.96  41.9136\n2 Furniture    731.94 219.5820\n3 Furniture    731.94 219.5820\n\n\nThe original superstore object is unchanged because we assigned each result to another name.\n\n\nMake instructions flow through a pipe\n%&gt;% takes the result on its left and supplies it as the first argument of the function on its right. Read it as then. dplyr makes this operator available when loaded.\n\n\n\nOriginal pipe illustration retained from the supplied R material. Follow the data through filter, mutate, group_by and summarise.\n\n\nA pipe passes the resulting object onward; it does not automatically save or print every intermediate table. Save the final result with &lt;-, or write its name to inspect it.\nThese three forms express the same instruction: keep Technology rows, then choose three columns. Each saves its result, so printing the full table does not overwhelm the notebook. identical(x, y) checks whether two objects agree exactly; the two comparisons should both return TRUE.\n\n# Nested calls: read the innermost operation first\nnested_technology &lt;- select(\n  filter(superstore, Category == \"Technology\"), Category, Sales, Profit\n)\n\n# Intermediate table: store each step\ntechnology &lt;- filter(superstore, Category == \"Technology\")\nstep_technology &lt;- select(technology, Category, Sales, Profit)\n\n# Pipeline: read the operations from top to bottom\npiped_technology &lt;- superstore %&gt;%\n  filter(Category == \"Technology\") %&gt;%\n  select(Category, Sales, Profit)\n\nidentical(x = nested_technology, y = piped_technology)\n\n[1] TRUE\n\nidentical(x = step_technology, y = piped_technology)\n\n[1] TRUE\n\nhead(x = piped_technology, n = 3)\n\n    Category   Sales  Profit\n1 Technology 907.152 90.7152\n2 Technology 911.424 68.3568\n3 Technology 213.480 16.0110\n\n\n\n\nBuild a meaningful business pipeline\nQuestion: Among order lines with at least two units, which categories account for the greatest recorded sales?\nFollow the diagram’s sequence:\n\nFilter: Quantity &gt;= 2 selects the order lines specified by the question.\nMutate: Sales / 1000 creates a column measured in thousands of US dollars.\nGroup: group_by(Category) defines separate category calculations.\nSummarise: n() counts lines; sum() totals their sales. .groups = \"drop\" removes grouping from the result.\nArrange: sort the category totals from largest to smallest.\n\n\nmulti_unit_totals &lt;- superstore %&gt;%\n  filter(Quantity &gt;= 2) %&gt;%\n  mutate(Sales_thousands = Sales / 1000) %&gt;%\n  group_by(Category) %&gt;%\n  summarise(lines = n(),\n            sales_thousands = sum(Sales_thousands),\n            .groups = \"drop\") %&gt;%\n  arrange(desc(sales_thousands))\nmulti_unit_totals\n\n# A tibble: 3 × 3\n  Category        lines sales_thousands\n  &lt;chr&gt;           &lt;int&gt;           &lt;dbl&gt;\n1 Technology       1678            819.\n2 Furniture        1929            724.\n3 Office Supplies  5490            702.\n\n\n\nRead the output as one row per category, with a line count and a sales total in thousands of dollars.\nThese totals describe the selected lines only. They are not the full company’s sales totals or counts of distinct orders.\nThe tibble headings &lt;int&gt; and &lt;dbl&gt; identify integer and double columns. They describe storage types, not additional observations.\nThe order of operations matters: filtering first decides which records enter the calculation; summarising first would discard the individual Quantity values needed for that filter.\nInvestigate missing values before summarising a new file; sum() without na.rm = TRUE returns NA when a group contains missing values."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#conventional-plots-in-base-r",
+    "href": "lessons/01-introduction-to-r.html#conventional-plots-in-base-r",
+    "title": "Introduction to R",
+    "section": "Conventional plots in base R",
+    "text": "Conventional plots in base R\nBase R includes plotting functions without an additional package. Choose variables that match a clear question, and read the axes before interpreting the pattern.\n\nHistogram of fuel economy\nQuestion: What fuel-economy values occur among the 32 car models?\nhist() groups numerical values into intervals and plots their frequencies. x supplies the observations; breaks suggests a number of intervals; main sets the title and xlab labels the horizontal axis. Actual interval boundaries can differ from the suggested count. col sets the fill colour.\n\nhist(x = car_data$mpg, breaks = 6,\n     main = \"Fuel economy of 32 car models\",\n     xlab = \"Miles per US gallon\", col = \"gray75\")\n\n\n\n\n\n\n\n\nThe values extend from 10.4 to 33.9 miles per US gallon. Each bar counts car models in a numerical interval; it does not represent a category such as cylinder group.\n\n\nBar plot of category counts\nQuestion: How many Superstore order lines fall in each product category?\ntable() counts observations in each category. barplot() uses those counts as bar heights; height supplies the counts, and ylab labels the vertical axis.\n\ncategory_counts &lt;- table(superstore$Category)\nbarplot(height = category_counts, main = \"Order lines by category\",\n        ylab = \"Number of order lines\", col = \"gray75\")\n\n\n\n\n\n\n\n\nOffice Supplies has the most lines in this file. This is a comparison of categories; the histogram above describes numerical intervals. Neither chart counts distinct customers or distinct orders."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#boxplots-and-scatter-plots",
+    "href": "lessons/01-introduction-to-r.html#boxplots-and-scatter-plots",
+    "title": "Introduction to R",
+    "section": "Boxplots and scatter plots",
+    "text": "Boxplots and scatter plots\n\nCompare fuel economy across cylinder groups\nQuestion: How do the centres and spreads of fuel economy differ between the recorded 4-, 6- and 8-cylinder groups?\n\nfactor(x) marks values as categories. The numeric codes 4, 6 and 8 identify groups here, rather than positions on a continuous measurement axis.\nboxplot() can use a formula: mpg ~ cylinders means “compare mpg across cylinder groups”. data supplies the table containing those columns.\nxlab and ylab give the axis labels; col sets the box fill.\n\n\ncar_data$cylinders &lt;- factor(x = car_data$cyl)\n\n\nboxplot(mpg ~ cylinders, data = car_data,\n        main = \"Fuel economy by cylinder group\",\n        xlab = \"Recorded cylinder group\", ylab = \"Miles per US gallon\",\n        col = \"gray80\")\n\n\n\n\n\n\n\n\n\nThe median lines are 26.0, 19.7 and 15.2 miles per US gallon for the 4-, 6- and 8-cylinder groups respectively.\nEach box spans the middle half of its group’s observations. Default whiskers extend to the most extreme values within 1.5 box lengths of its edges; more distant values appear separately.\nThe group sizes are 11, 7 and 14 car models. These small, unequal groups describe this historical dataset, not all cars.\nThe pattern shows a group association. It does not establish that changing a car’s cylinder count would cause the observed change in fuel economy.\n\n\n\nRelate vehicle weight to fuel economy\nQuestion: Do heavier car models tend to travel fewer miles per gallon?\nplot(x, y) places weight on the horizontal axis and fuel economy on the vertical axis. pch = 16 selects filled circles; cex = 1 uses their standard size; col sets their colour.\n\nplot(x = car_data$weight_kg, y = car_data$mpg,\n     main = \"Vehicle weight and fuel economy\",\n     xlab = \"Vehicle weight in kilograms\", ylab = \"Miles per US gallon\",\n     pch = 16, cex = 1, col = \"gray35\")\n\n\n\n\n\n\n\n\nEach point is one car model; all 32 are included. The downward pattern indicates that heavier models generally have lower fuel economy in this dataset. Other design characteristics also differ between models, so this is an association rather than a causal experiment."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#understanding-ggplot2",
+    "href": "lessons/01-introduction-to-r.html#understanding-ggplot2",
+    "title": "Introduction to R",
+    "section": "Understanding ggplot2",
+    "text": "Understanding ggplot2\nggplot2 describes how data become a graph. Choose a table, map its columns to visual properties, and add layers that draw marks or calculate summaries. The same data can support different graphs depending on the question.\n\n\n\nOriginal Grammar of Graphics diagram retained from the supplied R material. Read the stack from data upward.\n\n\n\nRead the layers in the diagram\n\n\n\n\n\n\n\n\nComponent\nWhat it controls\nExample in this introduction\n\n\n\n\nData\nWhich observations enter the plot\nThe 32 rows of car_data\n\n\nAesthetic mappings\nWhich variables control positions, colours or symbols\nWeight on x; mpg on y; cylinder group as colour\n\n\nGeometries\nWhich marks represent observations or summaries\nPoints, boxes, bars\n\n\nStatistics\nWhat is calculated before drawing\nCounts for a histogram; quartiles for a boxplot\n\n\nScales\nHow values become axis positions, colours or symbols\nNumerical axis ticks and category legends\n\n\nCoordinates\nHow the plotting space is arranged\nOrdinary horizontal and vertical axes\n\n\nFacets\nHow data are split into separate panels\nOne panel per group, when comparisons need separate views\n\n\nTheme\nHow non-data elements look\nFonts, grid lines and background\n\n\n\n\nAn aesthetic is a visual property, such as x position, y position, colour, size or shape. aes() specifies which variable controls that property.\nScales then translate variable values into displayed positions, colours or symbols. Mapping and scales are related but distinct ideas.\nA drawing layer normally combines a geometry and a statistical operation. geom_point() uses observations directly; geom_boxplot() calculates a summary before drawing.\nLayers inherit the data and mappings specified in ggplot() unless a layer supplies its own.\n\n\n\nBuild a scatter plot in three steps\nlibrary(ggplot2) loads the package installed earlier. We will construct the same weight–fuel-economy plot as in base R.\n\nlibrary(ggplot2)\n\nStep 1 — declare the data and mappings. data = car_data supplies the table. mapping = aes(x = weight_kg, y = mpg) connects the two columns to axes. Store the plot definition in p; without a drawing layer, this definition has no points.\n\np &lt;- ggplot(data = car_data,\n            mapping = aes(x = weight_kg, y = mpg))\n\nStep 2 — add the marks. geom_point() adds one point per row. size = 2 sets a fixed point size and colour = \"gray35\" sets a fixed colour. Here, + combines plot components; it is not numerical addition. Assign the updated plot back to p.\n\np &lt;- p + geom_point(size = 2, colour = \"gray35\")\n\nStep 3 — label and display it. labs() supplies the title and axis labels. theme_minimal() simplifies the background without changing the data. This final expression displays the completed plot.\n\np +\n  labs(title = \"Vehicle weight and fuel economy\",\n       x = \"Vehicle weight in kilograms\", y = \"Miles per US gallon\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nRead the downward relationship exactly as in the base R plot. A different plotting system changes how we specify the graph, not the observations or their meaning.\n\n\nMap a group to colour and shape\nQuestion: Where do the cylinder groups lie within the weight–fuel-economy relationship?\n\nPut colour = cylinders and shape = cylinders inside aes() so each group controls those visual properties.\nggplot2 assigns a colour and symbol to each factor level and supplies a legend. Colour and shape together make groups easier to distinguish.\nsize = 2.5 remains outside aes() because every point uses the same size.\nlabs(colour = ..., shape = ...) labels the two mappings; matching titles allow their legends to be combined.\n\n\nggplot(data = car_data,\n       mapping = aes(x = weight_kg, y = mpg,\n                     colour = cylinders, shape = cylinders)) +\n  geom_point(size = 2.5) +\n  labs(title = \"Weight and fuel economy by cylinder group\",\n       x = \"Vehicle weight in kilograms\", y = \"Miles per US gallon\",\n       colour = \"Cylinders\", shape = \"Cylinders\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nThe recorded 8-cylinder models are generally heavier and have lower mpg; 4-cylinder models generally occupy the lighter, higher-mpg end. There is overlap between groups. These joint differences help explain why the first scatter plot cannot isolate a causal effect of weight.\nMapping versus setting: aes(colour = cylinders) means colour varies by a data column. geom_point(colour = \"gray35\") means use one fixed colour. Putting the text \"gray35\" inside aes() would instead treat it as a mapped label and can produce an unwanted legend.\n\n\nCombine a boxplot layer with the individual observations\nWe can show both the group summaries and all 32 observations on one plot.\n\naes(x = cylinders, y = mpg) puts the categories on x and the measured fuel economy on y.\ngeom_boxplot() draws the group summaries; fill sets their fixed interior colour.\noutlier.shape = NA hides only the boxplot layer’s separate outlier symbols, so those observations are not drawn twice. All observations remain in the point layer.\nposition_jitter(width = 0.12, height = 0, seed = 312) spreads overlapping points horizontally within their group. It leaves measured mpg unchanged because the vertical offset is zero. The seed makes these display offsets reproducible.\ngeom_point() draws the actual observations using that position rule, a fixed size and a fixed colour.\n\n\nggplot(data = car_data, mapping = aes(x = cylinders, y = mpg)) +\n  geom_boxplot(fill = \"gray85\", outlier.shape = NA) +\n  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 312),\n             size = 1.6, colour = \"gray30\") +\n  labs(title = \"Fuel economy by group with all 32 observations\",\n       x = \"Recorded cylinder group\", y = \"Miles per US gallon\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nCompare the medians, the middle-half spread and the amount of overlap. The visible points also reveal the unequal group sizes. For small samples, base R and ggplot2 may use slightly different conventions for box edges; the observations and group medians here are the same.\n\n\nConnect dplyr to ggplot2\n\n%&gt;% passes a prepared table into the first argument of ggplot(), which is data.\n+ then adds components to the plot. Do not substitute a pipe for the plus between drawing layers.\ndplyr decides which data or summaries enter the graph; ggplot2 decides how they are represented.\n\nThe next examples use the same business table as the dplyr section, first at order-line level and then at category-summary level."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#filter-data-then-draw-a-histogram",
+    "href": "lessons/01-introduction-to-r.html#filter-data-then-draw-a-histogram",
+    "title": "Introduction to R",
+    "section": "Filter data then draw a histogram",
+    "text": "Filter data then draw a histogram\nQuestion: How does quantity per order line vary within Technology?\n\nfilter(Category == \"Technology\") keeps only Technology lines. The incoming table is supplied by %&gt;%.\nggplot(mapping = aes(x = Quantity)) receives that filtered table and maps Quantity to the horizontal axis.\ngeom_histogram() counts observations within numerical intervals. binwidth = 1 sets intervals one unit wide; boundary = 0.5 places their edges at half units so each integer quantity has its own interval.\nfill sets one fixed bar colour; colour sets the bar outlines. These settings sit outside aes() because they do not depend on a variable.\n\n\nsuperstore %&gt;%\n  filter(Category == \"Technology\") %&gt;%\n  ggplot(mapping = aes(x = Quantity)) +\n  geom_histogram(binwidth = 1, boundary = 0.5,\n                 fill = \"gray75\", colour = \"white\") +\n  labs(title = \"Quantity on Technology order lines\",\n       x = \"Quantity\", y = \"Number of order lines\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nEach bar counts Technology order lines with that quantity; it does not count distinct orders.\nThe original superstore table is unchanged: the pipeline passes its filtered result directly to the plot.\nlabs() and theme_minimal() work just as in the earlier scatter plot. The change is in the data preparation and drawing layer.\n\n\nRead the pipeline aloud\n“Take Superstore, keep Technology lines, use Quantity on the horizontal axis, draw a histogram, then add labels and a simple theme.”"
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#summarise-data-then-draw-a-bar-chart",
+    "href": "lessons/01-introduction-to-r.html#summarise-data-then-draw-a-bar-chart",
+    "title": "Introduction to R",
+    "section": "Summarise data then draw a bar chart",
+    "text": "Summarise data then draw a bar chart\nQuestion: What is the total sales value for each product category?\n\ngroup_by(Category) and summarise() produce one row per category. sum(Sales) / 1000 expresses each total in thousands of US dollars, stored in the new column sales_thousands.\nThe next pipe sends this summary table to ggplot(). Map Category to x and sales_thousands to y.\ngeom_col() uses the supplied y values as bar heights. In contrast, geom_bar() counts rows by default; on this three-row summary table, that would count one row per category instead of showing sales totals.\n\n\nsuperstore %&gt;%\n  group_by(Category) %&gt;%\n  summarise(sales_thousands = sum(Sales) / 1000, .groups = \"drop\") %&gt;%\n  ggplot(mapping = aes(x = Category, y = sales_thousands)) +\n  geom_col(fill = \"gray65\") +\n  labs(title = \"Total sales by category\",\n       x = \"Product category\", y = \"Sales in US$ thousands\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nThe bars show sales totals across all tutorial order lines in each category; a height of 800 means US$800,000. This differs from the earlier bar plot of category line counts. fill sets the same grey for every bar."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#check-your-understanding",
+    "href": "lessons/01-introduction-to-r.html#check-your-understanding",
+    "title": "Introduction to R",
+    "section": "Check your understanding",
+    "text": "Check your understanding\n\nCreate a numeric vector with c(). Check its type and select positions 2 to 4.\nUse a logical condition to keep values above a threshold. Write an if and else for one value, then a for loop that prints the squares of 1 to 5.\nUse dim(), names() and str() to inspect car_data. Explain the difference between car_data[\"mpg\"] and car_data[[\"mpg\"]].\nWith base R, select car models with at least 25 mpg and display only mpg and weight in kilograms.\nAdapt the business pipeline to lines with at least three units. Explain why its totals change.\nExplain what each point and each box represents in the car plots. Describe one association and one limit on its interpretation.\nChange the ggplot scatter plot to gross horsepower (hp) on x and mpg on y. Update the labels; describe what you see without claiming causation.\nAdapt the piped histogram to Furniture lines and the grouped bar chart to total Profit by Category. Update the titles, labels and units."
+  },
+  {
+    "objectID": "lessons/01-introduction-to-r.html#sources",
+    "href": "lessons/01-introduction-to-r.html#sources",
+    "title": "Introduction to R",
+    "section": "Sources",
+    "text": "Sources\nCondensed and adapted from the four supplied 307307 R introduction notebooks and their images, retained in the course reference history. The Superstore CSV is unchanged tutorial data supplied with those materials. The original pipe and Grammar of Graphics illustrations are retained unchanged from the supplied 307307 material. The car examples use the built-in R datasets::mtcars data and the units/provenance documented in ?mtcars.\nOfficial references: R project contributors, Introduction to R, dplyr, ggplot2, Quarto with R, and Positron workspace layout."
+  },
+  {
+    "objectID": "lessons/03-probability-foundations.html",
+    "href": "lessons/03-probability-foundations.html",
+    "title": "Probability foundations",
+    "section": "",
+    "text": "Read each topic and run the Try this in R examples beside it."
+  },
+  {
+    "objectID": "lessons/03-probability-foundations.html#part3-01",
+    "href": "lessons/03-probability-foundations.html#part3-01",
+    "title": "Probability foundations",
+    "section": "3.1 Random events and probability",
+    "text": "3.1 Random events and probability\nProbability is the chance that something happens. This lesson follows the approach and examples of Berenson, Levine et al., Basic Business Statistics: Concepts and Applications, 9th ed., Chapters 4 and 5.\n\nExample 1 (3.1): a survey of 1,000 households asked whether they planned to buy a big-screen television and whether they actually bought one.\nExample 2 (3.2–3.3): the number of home mortgages a bank branch approves in a week."
+  },
+  {
+    "objectID": "lessons/03-probability-foundations.html#part3-title-01-07",
+    "href": "lessons/03-probability-foundations.html#part3-title-01-07",
+    "title": "Probability foundations",
+    "section": "3.2 Random variables",
+    "text": "3.2 Random variables\nUnderstanding the Basics of Probability in Statistics"
+  },
+  {
+    "objectID": "lessons/03-probability-foundations.html#part3-title-01-11",
+    "href": "lessons/03-probability-foundations.html#part3-title-01-11",
+    "title": "Probability foundations",
+    "section": "3.3 Probability distributions",
+    "text": "3.3 Probability distributions\n\nDiscrete and Continuous Probability Distributions\nA distribution shows how the total probability of 1 is shared among the values of a random variable."
+  },
+  {
     "objectID": "slides/03-probability-foundations.html#what-is-probability",
     "href": "slides/03-probability-foundations.html#what-is-probability",
     "title": "Probability foundations",
@@ -462,298 +903,151 @@
     "text": "Summary\n\nProbability runs from 0 to 1; events are subsets of the sample space.\nMarginal, joint and conditional probabilities come straight from a contingency table; independence means \\(P(B\\mid A)=P(B)\\).\nA random variable is discrete (counting) or continuous (measuring).\nA distribution gives the probability of every value; \\(E(X)\\) and \\(\\sigma\\) summarise it.\nBinomial and Poisson model counts; uniform and normal model measurements.\nIn R: d… for \\(P(X=x)\\), p… for \\(P(X\\le x)\\), with lower.tail = FALSE for the upper tail.\n\nFull explanations, more examples and all R code: Part 3 lecture notes"
   },
   {
-    "objectID": "lessons/03-probability-foundations.html",
-    "href": "lessons/03-probability-foundations.html",
-    "title": "Probability foundations",
-    "section": "",
-    "text": "Read each topic and run the Try this in R examples beside it."
+    "objectID": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",
+    "href": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",
+    "title": "Hypothesis testing",
+    "section": "What is hypothesis testing?",
+    "text": "What is hypothesis testing?\nA method that uses sample data to decide whether there is enough evidence for a claim about a population.\nBusiness questions it answers:\n\nDoes a new marketing campaign increase customer engagement?\nDoes a redesigned website improve conversion rates?\nDoes a new supplier lead to fewer defective products?\nDoes training improve sales team performance?\nIs customer satisfaction different between two branches?\n\nThe answer is never “proven”; it is “the data give enough evidence” or “they do not”."
   },
   {
-    "objectID": "lessons/03-probability-foundations.html#part3-01",
-    "href": "lessons/03-probability-foundations.html#part3-01",
-    "title": "Probability foundations",
-    "section": "3.1 Random events and probability",
-    "text": "3.1 Random events and probability\nProbability is the chance that something happens. This lesson follows the approach and examples of Berenson, Levine et al., Basic Business Statistics: Concepts and Applications, 9th ed., Chapters 4 and 5.\n\nExample 1 (3.1): a survey of 1,000 households asked whether they planned to buy a big-screen television and whether they actually bought one.\nExample 2 (3.2–3.3): the number of home mortgages a bank branch approves in a week."
+    "objectID": "slides/04-2-hypothesis-testing.html#null-and-alternative-hypotheses",
+    "href": "slides/04-2-hypothesis-testing.html#null-and-alternative-hypotheses",
+    "title": "Hypothesis testing",
+    "section": "Null and alternative hypotheses",
+    "text": "Null and alternative hypotheses\nA company claims its average delivery time is 3 days.\n\n\n\n\n\n\n\n\n\nStatement\nSymbols\n\n\n\n\nNull hypothesis \\(H_0\\)\nno difference: the mean is 3 days\n\\(H_0:\\ \\mu=3\\)\n\n\nAlternative hypothesis \\(H_a\\)\nthere is a difference: the mean is not 3 days\n\\(H_a:\\ \\mu\\neq3\\)\n\n\n\n\n\\(H_0\\) is the baseline. The burden of proof is on \\(H_a\\).\nWe either reject \\(H_0\\) or fail to reject it. We never “accept” \\(H_0\\).\nWhy? To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it."
   },
   {
-    "objectID": "lessons/03-probability-foundations.html#part3-title-01-07",
-    "href": "lessons/03-probability-foundations.html#part3-title-01-07",
-    "title": "Probability foundations",
-    "section": "3.2 Random variables",
-    "text": "3.2 Random variables\nUnderstanding the Basics of Probability in Statistics"
+    "objectID": "slides/04-2-hypothesis-testing.html#key-concepts",
+    "href": "slides/04-2-hypothesis-testing.html#key-concepts",
+    "title": "Hypothesis testing",
+    "section": "Key concepts",
+    "text": "Key concepts\n\nSignificance level \\(\\alpha\\): the risk we accept of rejecting a true \\(H_0\\). Usually 0.05 or 0.01, chosen before collecting data.\nTest statistic: how far the sample result is from \\(H_0\\), in standard-error units, e.g. \\[t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\]\np-value: the probability of a result at least as extreme as ours, if \\(H_0\\) were true. A small p-value is strong evidence against \\(H_0\\).\n\nThe process in brief\n\n\n\nState \\(H_0\\) and \\(H_a\\).\nChoose \\(\\alpha\\).\nCollect data and compute the test statistic.\n\n\n\nFind the p-value.\nIf \\(p\\le\\alpha\\), reject \\(H_0\\); otherwise fail to reject.\nInterpret the result in context."
   },
   {
-    "objectID": "lessons/03-probability-foundations.html#part3-title-01-11",
-    "href": "lessons/03-probability-foundations.html#part3-title-01-11",
-    "title": "Probability foundations",
-    "section": "3.3 Probability distributions",
-    "text": "3.3 Probability distributions\n\nDiscrete and Continuous Probability Distributions\nA distribution shows how the total probability of 1 is shared among the values of a random variable."
+    "objectID": "slides/04-2-hypothesis-testing.html#critical-value-or-p-value",
+    "href": "slides/04-2-hypothesis-testing.html#critical-value-or-p-value",
+    "title": "Hypothesis testing",
+    "section": "Critical value or p-value?",
+    "text": "Critical value or p-value?\nBoth approaches always give the same decision.\n\n\n\n\n\n\n\n\n\nCritical value approach\np-value approach\n\n\n\n\nCompare\ntest statistic with a cutoff from \\(\\alpha\\)\np-value with \\(\\alpha\\)\n\n\nReject \\(H_0\\) when\nthe statistic is in the rejection region\n\\(p\\le\\alpha\\)\n\n\nTwo-tailed, \\(\\alpha=0.05\\), \\(df=39\\)\nreject if \\(\\lvert t\\rvert &gt; 2.02\\)\nreject if \\(p\\le0.05\\)\n\n\n\n\nqt(0.975, df = 39)    # two-tailed critical value at alpha = 0.05\n\n[1] 2.022691\n\n\nOne-tailed or two-tailed? Use \\(\\neq\\) in \\(H_a\\) for “different” (two tails); use \\(&gt;\\) or \\(&lt;\\) for a stated direction (one tail)."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html",
-    "href": "lessons/01-introduction-to-r.html",
-    "title": "Introduction to R",
-    "section": "",
-    "text": "R is a free language and environment for statistical computing and graphics.\nRoss Ihaka and Robert Gentleman began developing R at the University of Auckland in the early 1990s. It is now maintained by the R Core team and contributors.\nThis introduction covers the essentials: storing values, selecting data, making decisions, repeating instructions, preparing tables and drawing plots.\n\n\n\n\nR runs your calculations. Positron provides a source editor, R Console, Variables pane and Plots pane.\nInstall R from CRAN, Positron and Quarto.\nExtract the complete course ZIP. In Positron, use File &gt; Open Folder and choose the top-level folder containing _quarto.yml and data/.\nSelect your installed R interpreter to start an R Console. Keep its working directory at the course root so the supplied data/... paths work.\nIn Positron, the Console runs a command immediately. A script saves commands in a .R file. A Quarto notebook saves explanations and executable R cells together in a .qmd file.\nThe supplied workspace sends code cells to the R Console. Run cells in order; the Variables and Plots panes let you inspect the results.\nUse Preview to render the notebook as a reading copy with its explanations, code, results and plots.\n\n\n\n\nPositron workspace overview. This schematic identifies the main areas; your layout may differ.\n\n\n\n\n\nprint() displays its argument, the value inside its parentheses. Quotation marks identify text.\n\nprint(\"Hello, World!\")\n\n[1] \"Hello, World!\"\n\n\nThe output prefix [1] marks the position of the first value on that output line; it is not part of your text."
+    "objectID": "slides/04-2-hypothesis-testing.html#type-i-and-type-ii-errors",
+    "href": "slides/04-2-hypothesis-testing.html#type-i-and-type-ii-errors",
+    "title": "Hypothesis testing",
+    "section": "Type I and Type II errors",
+    "text": "Type I and Type II errors\n\n\n\n\n\n\n\n\n\n\\(H_0\\) is true\n\\(H_0\\) is false\n\n\n\n\nReject \\(H_0\\)\nType I error (false alarm), probability \\(\\alpha\\)\ncorrect decision\n\n\nFail to reject \\(H_0\\)\ncorrect decision\nType II error (missed effect)\n\n\n\nExample: a company tests whether a new drug works.\n\nType I: it concludes the drug works when it does not, leading to recalls and damaged reputation.\nType II: it misses a drug that really works, losing revenue and a useful product.\n\nLowering \\(\\alpha\\) reduces Type I errors but makes Type II errors more likely, unless the sample is larger."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#getting-started",
-    "href": "lessons/01-introduction-to-r.html#getting-started",
-    "title": "Introduction to R",
-    "section": "",
-    "text": "R is a free language and environment for statistical computing and graphics.\nRoss Ihaka and Robert Gentleman began developing R at the University of Auckland in the early 1990s. It is now maintained by the R Core team and contributors.\nThis introduction covers the essentials: storing values, selecting data, making decisions, repeating instructions, preparing tables and drawing plots.\n\n\n\n\nR runs your calculations. Positron provides a source editor, R Console, Variables pane and Plots pane.\nInstall R from CRAN, Positron and Quarto.\nExtract the complete course ZIP. In Positron, use File &gt; Open Folder and choose the top-level folder containing _quarto.yml and data/.\nSelect your installed R interpreter to start an R Console. Keep its working directory at the course root so the supplied data/... paths work.\nIn Positron, the Console runs a command immediately. A script saves commands in a .R file. A Quarto notebook saves explanations and executable R cells together in a .qmd file.\nThe supplied workspace sends code cells to the R Console. Run cells in order; the Variables and Plots panes let you inspect the results.\nUse Preview to render the notebook as a reading copy with its explanations, code, results and plots.\n\n\n\n\nPositron workspace overview. This schematic identifies the main areas; your layout may differ.\n\n\n\n\n\nprint() displays its argument, the value inside its parentheses. Quotation marks identify text.\n\nprint(\"Hello, World!\")\n\n[1] \"Hello, World!\"\n\n\nThe output prefix [1] marks the position of the first value on that output line; it is not part of your text."
+    "objectID": "slides/04-2-hypothesis-testing.html#choosing-the-right-test",
+    "href": "slides/04-2-hypothesis-testing.html#choosing-the-right-test",
+    "title": "Hypothesis testing",
+    "section": "Choosing the right test",
+    "text": "Choosing the right test\n\n\n\n\n\n\n\n\n\nQuestion\nData\nTest\nR\n\n\n\n\nIs a mean equal to a target value?\none numerical sample\none-sample \\(t\\)\nt.test(x, mu = )\n\n\nDid the same people change?\nbefore/after pairs\npaired \\(t\\)\nt.test(x, y, paired = TRUE)\n\n\nDo two groups differ in mean?\ntwo independent samples\ntwo-sample \\(t\\)\nt.test(x, y)\n\n\nIs a proportion equal to a target?\nsuccesses out of \\(n\\)\none-sample proportion\nprop.test(x, n, p = )\n\n\nDo two proportions differ?\ntwo groups of successes\ntwo-sample proportion\nprop.test(c(x1, x2), c(n1, n2))\n\n\nAre two categorical variables related?\ncontingency table\nchi-square\nchisq.test(table)\n\n\nDo three or more groups differ in mean?\none numerical, one grouping variable\nANOVA\naov(y ~ group)\n\n\n\nWe use \\(t\\) tests because the population SD is almost never known."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#variables-and-atomic-data-types",
-    "href": "lessons/01-introduction-to-r.html#variables-and-atomic-data-types",
-    "title": "Introduction to R",
-    "section": "Variables and atomic data types",
-    "text": "Variables and atomic data types\n\nA variable is a name that refers to a stored object. &lt;- assigns the value on the right to the name on the left.\nR is case sensitive: age and Age are different names.\n# starts a comment; R ignores the rest of that line.\n\n\nage &lt;- 25          # Store a number\nname &lt;- \"Alice\"    # Store text\nis_registered &lt;- TRUE\nage\n\n[1] 25\n\n\n\nThe types you will use most\nAn atomic vector holds values of one underlying type. A single value is a vector of length one.\n\n\n\nType\nExample\nMeaning\n\n\n\n\nDouble\n72.5 or 25\nNumbers, including decimal values\n\n\nInteger\n25L\nWhole numbers stored as integers\n\n\nCharacter\n\"Alice\"\nText inside quotation marks\n\n\nLogical\nTRUE, FALSE\nTruth values used in conditions\n\n\n\nThese are the main types needed here. R also supports complex and raw atomic types.\n\n\nFinding the type\n\ntypeof(x) reports the underlying storage type of object x.\nclass(x) reports the object’s class, which helps determine how R handles it.\nstr(object) displays a compact overview of an object’s structure.\n\n\ntypeof(age)\n\n[1] \"double\"\n\nclass(age)\n\n[1] \"numeric\"\n\ntypeof(25L)\n\n[1] \"integer\"\n\ntypeof(name)\n\n[1] \"character\"\n\ntypeof(is_registered)\n\n[1] \"logical\"\n\n\nFor age, typeof() returns \"double\" and class() returns \"numeric\". These describe the same object in different ways.\n\n\nCalling a function\nIn round(x = 12.345, digits = 2), round is the function, x is the number and digits specifies decimal places. Named arguments make each input’s role explicit.\n\nround(x = 12.345, digits = 2)\n\n[1] 12.35\n\n\nThe result is 12.35. Use ?round in the Console to open the function’s help page."
+    "objectID": "slides/04-2-hypothesis-testing.html#one-sample-t-test-two-tails",
+    "href": "slides/04-2-hypothesis-testing.html#one-sample-t-test-two-tails",
+    "title": "Hypothesis testing",
+    "section": "One-sample \\(t\\) test, two tails",
+    "text": "One-sample \\(t\\) test, two tails\nA logistics company believes its mean delivery time is 3 days. A sample of 40 deliveries gives \\(\\bar{x}=3.4\\) days, \\(s=1.37\\). Test at \\(\\alpha=0.05\\).\n\n\n\\(H_0:\\ \\mu=3 \\qquad H_a:\\ \\mu\\neq3\\)\n\\[t=\\frac{3.4-3}{1.37/\\sqrt{40}}\\approx1.84\\]\n\\(p=0.073&gt;0.05\\), so we fail to reject \\(H_0\\).\nThe data do not give enough evidence that the mean differs from 3 days.\n\n\nn &lt;- 40; xbar &lt;- 3.4; s &lt;- 1.37375\nt_stat &lt;- (xbar - 3) / (s / sqrt(n))\np_value &lt;- 2 * pt(abs(t_stat), df = n - 1,\n                  lower.tail = FALSE)\nc(t = t_stat, p_value = p_value)\n\n         t    p_value \n1.84154477 0.07315655 \n\n\nWith the raw data: t.test(times, mu = 3)."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#vectors-sequences-and-selection",
-    "href": "lessons/01-introduction-to-r.html#vectors-sequences-and-selection",
-    "title": "Introduction to R",
-    "section": "Vectors sequences and selection",
-    "text": "Vectors sequences and selection\n\nCombining values\nc() combines its comma-separated arguments into a vector. length(x) counts the elements of vector x.\n\nages &lt;- c(20, 22, 25, 28, 30)\nlength(ages)\n\n[1] 5\n\n\n\nThe result is 5: five ages are stored.\nAtomic vectors have one type. c(20, \"Alice\") converts the number to text so both elements can be character values.\nArithmetic works element by element: ages + 1 adds one to every age; ages * 2 doubles every age. ^ raises values to a power.\n\n\n\nCreating sequences\n\n: makes a sequence in steps of one, upwards or downwards.\nseq() allows another step size: from is the start, to is the limit and by is the step.\nrep() repeats values: x supplies the value and times gives the number of repetitions.\n\n\n1:5\n\n[1] 1 2 3 4 5\n\nseq(from = 2, to = 10, by = 2)\n\n[1]  2  4  6  8 10\n\nrep(x = 0, times = 3)\n\n[1] 0 0 0\n\n\n\n\nSelecting elements\nSquare brackets [] select positions. R starts counting at 1.\n\nages[3]           # Third value: 25\n\n[1] 25\n\nages[2:4]         # Positions 2, 3 and 4: 22, 25, 28\n\n[1] 22 25 28\n\nages[c(1, 5)]     # First and fifth values: 20, 30\n\n[1] 20 30\n\n\n2:4 creates the position vector; ages[2:4] uses it to select values. The colon itself does not perform selection.\n\n\nSelecting with a condition\n&gt;= means greater than or equal to. The comparison produces one logical result for each age. Inside [], R retains the positions marked TRUE.\n\nages &gt;= 25\n\n[1] FALSE FALSE  TRUE  TRUE  TRUE\n\nages[ages &gt;= 25]\n\n[1] 25 28 30\n\n\nThe selected ages are 25, 28 and 30."
+    "objectID": "slides/04-2-hypothesis-testing.html#one-sample-t-test-one-tail",
+    "href": "slides/04-2-hypothesis-testing.html#one-sample-t-test-one-tail",
+    "title": "Hypothesis testing",
+    "section": "One-sample \\(t\\) test, one tail",
+    "text": "One-sample \\(t\\) test, one tail\nA factory believes its daily output is more than 500 units. Over 30 days: \\(\\bar{x}=520\\), \\(s^2=340.07\\). Test at \\(\\alpha=0.05\\).\n\n\n\\(H_0:\\ \\mu\\le500 \\qquad H_a:\\ \\mu&gt;500\\) (upper tail)\n\\[t=\\frac{520-500}{\\sqrt{340.07/30}}\\approx5.94\\]\n\\(p&lt;0.001\\), so we reject \\(H_0\\): mean output is above 500 units.\n\n\nt_stat &lt;- (520 - 500) / sqrt(340.07 / 30)\nc(t = t_stat, critical = qt(0.95, df = 29))\n\n       t critical \n5.940274 1.699127 \n\npt(t_stat, df = 29, lower.tail = FALSE)   # p-value\n\n[1] 9.383092e-07"
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#logic-decisions-and-repetition",
-    "href": "lessons/01-introduction-to-r.html#logic-decisions-and-repetition",
-    "title": "Introduction to R",
-    "section": "Logic decisions and repetition",
-    "text": "Logic decisions and repetition\n\nComparing values\n\n\n\nOperator\nMeaning\nOperator\nMeaning\n\n\n\n\n&gt;\nGreater than\n&lt;\nLess than\n\n\n&gt;=\nAt least\n&lt;=\nAt most\n\n\n==\nEqual to\n!=\nNot equal to\n\n\n&\nElementwise AND\n|\nElementwise OR\n\n\n!\nNOT\n\n\n\n\n\n\nUse &lt;- to assign a value and == to compare values.\nAND requires both conditions; OR requires at least one; NOT reverses a logical value.\nUse full TRUE and FALSE, rather than their reassignable shortcuts T and F.\n\n\nages[(ages &gt;= 22) & (ages &lt;= 28)]\n\n[1] 22 25 28\n\n\nThis keeps the ages between 22 and 28 inclusive: 22, 25 and 28.\n\n\nConditional branching\nif evaluates one condition. When it is TRUE, the first block runs; otherwise the else block runs. Braces {} group instructions. The condition must be a single, nonmissing logical value.\n\nscore &lt;- 65\nif (score &gt;= 50) {\n  print(\"Pass\")\n} else {\n  print(\"Below the pass mark\")\n}\n\n[1] \"Pass\"\n\n\nThe output is \"Pass\". Add else if (another_condition) before else when you need a further branch. For two single-value conditions in an if, use && for AND or || for OR.\n\n\nRepetition with a for loop\nfor takes each value from a vector in turn. Here, number becomes 1, then 2, then 3. Each time, the block squares it and prints the result.\n\nfor (number in 1:3) {\n  print(number^2)\n}\n\n[1] 1\n[1] 4\n[1] 9\n\n\nThe results are 1, 4 and 9. For this calculation, (1:3)^2 also works directly on the vector. A loop is useful when each repetition requires several instructions."
+    "objectID": "slides/04-2-hypothesis-testing.html#two-sample-t-tests",
+    "href": "slides/04-2-hypothesis-testing.html#two-sample-t-tests",
+    "title": "Hypothesis testing",
+    "section": "Two-sample \\(t\\) tests",
+    "text": "Two-sample \\(t\\) tests\n\n\n\n\n\n\n\n\nDesign\nExample\nR\n\n\n\n\nPaired (dependent): same people measured twice\nexam scores before and after a tutorial\nt.test(after, before, paired = TRUE)\n\n\nIndependent, equal variances (pooled)\nsalaries of male and female graduates\nt.test(x, y, var.equal = TRUE)\n\n\nIndependent, unequal variances (Welch)\nsalaries in two majors\nt.test(x, y) (Welch is R’s default)\n\n\n\n\\(H_0\\): the two population means are equal (or the mean difference is 0)."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#working-with-a-classical-data-frame",
-    "href": "lessons/01-introduction-to-r.html#working-with-a-classical-data-frame",
-    "title": "Introduction to R",
-    "section": "Working with a classical data frame",
-    "text": "Working with a classical data frame\nA data frame is R’s standard table object: rows are observations, columns are variables, and each column has the same number of entries. Different columns can have different types. A data frame exists in base R; dplyr is a separate package that operates on it.\n\nCreate a small data frame\ndata.frame() combines named columns into a table. Here, each row represents one person; the values are illustrative.\n\npeople &lt;- data.frame(\n  name = c(\"Alice\", \"Bob\", \"Eva\"),\n  age = c(25, 30, 22)\n)\npeople\n\n   name age\n1 Alice  25\n2   Bob  30\n3   Eva  22\n\n\n\n\nInspect an existing data frame\nFor numerical plots we use mtcars, the built-in data from the 1974 Motor Trend magazine: 32 car models from 1973–1974. It was also used in the original R introduction. Each row represents a car model, not a driver or journey.\n\n\n\n\n\n\n\n\nColumn\nMeaning\nUnit or coding\n\n\n\n\nmpg\nFuel economy\nMiles per US gallon; a higher value means more distance per gallon\n\n\nwt\nVehicle weight\nThousands of pounds\n\n\ncyl\nRecorded cylinder group\n4, 6 or 8; a grouping variable\n\n\n\ncar_data &lt;- mtcars creates our working object, leaving the supplied dataset unchanged. No package or CSV import is needed for this built-in dataset.\n\ncar_data &lt;- mtcars\n\nThese base R functions help us understand a table before analysing it:\n\n\n\nFunction\nWhat it tells us\n\n\n\n\nclass(x)\nThe kind of object; here, \"data.frame\"\n\n\ndim(x)\nNumber of rows followed by number of columns\n\n\nnrow(x) and ncol(x)\nRow count and column count separately\n\n\nnames(x)\nColumn names\n\n\nhead(x, n = 3) and tail(x, n = 2)\nFirst three or last two rows\n\n\nstr(object)\nColumn types and a compact preview\n\n\nsummary(object)\nSummaries for each selected column\n\n\n\n\nclass(car_data)\n\n[1] \"data.frame\"\n\ndim(car_data)\n\n[1] 32 11\n\nnrow(car_data)\n\n[1] 32\n\nncol(car_data)\n\n[1] 11\n\nnames(car_data)\n\n [1] \"mpg\"  \"cyl\"  \"disp\" \"hp\"   \"drat\" \"wt\"   \"qsec\" \"vs\"   \"am\"   \"gear\"\n[11] \"carb\"\n\n\nThe table has 32 rows and 11 columns. dim() reports these in that order. The row names identify the car models.\n\n\nExtract columns and select rows\n\n$ extracts a named column as a vector, such as car_data$mpg.\ncar_data[\"mpg\"] keeps a one-column data frame; car_data[[\"mpg\"]] extracts the column as a vector. The double brackets matter when a function expects a vector.\nIn car_data[rows, columns], the comma separates row selection from column selection. Leaving one side blank means all rows or all columns on that side.\nUse : for consecutive positions and c() for a chosen set of column names or positions.\n\n\ncar_data[1:3, c(\"mpg\", \"wt\", \"cyl\")]\n\n               mpg    wt cyl\nMazda RX4     21.0 2.620   6\nMazda RX4 Wag 21.0 2.875   6\nDatsun 710    22.8 2.320   4\n\nclass(car_data[\"mpg\"])\n\n[1] \"data.frame\"\n\nclass(car_data[[\"mpg\"]])\n\n[1] \"numeric\"\n\n\nThe two classes are \"data.frame\" and \"numeric\". A table and one of its columns are different objects.\nBefore running the next cell, note that head() and tail() receive the table first and n gives the number of rows to display.\n\nhead(x = car_data[c(\"mpg\", \"wt\", \"cyl\")], n = 3)\n\n               mpg    wt cyl\nMazda RX4     21.0 2.620   6\nMazda RX4 Wag 21.0 2.875   6\nDatsun 710    22.8 2.320   4\n\ntail(x = car_data[c(\"mpg\", \"wt\", \"cyl\")], n = 2)\n\n               mpg   wt cyl\nMaserati Bora 15.0 3.57   8\nVolvo 142E    21.4 2.78   4\n\n\nstr() identifies the selected columns’ types. summary() reports their minimum, quartiles, median, mean and maximum; it does not print the individual observations.\n\nstr(object = car_data[c(\"mpg\", \"wt\", \"cyl\")])\n\n'data.frame':   32 obs. of  3 variables:\n $ mpg: num  21 21 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 ...\n $ wt : num  2.62 2.88 2.32 3.21 3.44 ...\n $ cyl: num  6 6 4 6 8 6 8 4 4 6 ...\n\nsummary(object = car_data[c(\"mpg\", \"wt\")])\n\n      mpg              wt       \n Min.   :10.40   Min.   :1.513  \n 1st Qu.:15.43   1st Qu.:2.581  \n Median :19.20   Median :3.325  \n Mean   :20.09   Mean   :3.217  \n 3rd Qu.:22.80   3rd Qu.:3.610  \n Max.   :33.90   Max.   :5.424  \n\n\n\n\nAdd a column and filter with base R\nWe can assign a calculated vector directly to a new column with $. Since wt is in thousands of pounds, multiplying it by 453.59237 converts it to kilograms.\n\ncar_data$weight_kg &lt;- car_data$wt * 453.59237\nhead(x = car_data[c(\"wt\", \"weight_kg\")], n = 3)\n\n                 wt weight_kg\nMazda RX4     2.620  1188.412\nMazda RX4 Wag 2.875  1304.078\nDatsun 710    2.320  1052.334\n\n\nA logical condition can select whole rows. Here, mpg &gt;= 25 identifies cars that travel at least 25 miles per US gallon. The column-name vector keeps just the variables needed to inspect them.\n\nefficient_cars &lt;- car_data[\n  car_data$mpg &gt;= 25, c(\"mpg\", \"weight_kg\", \"cyl\")\n]\nefficient_cars\n\n                mpg weight_kg cyl\nFiat 128       32.4  997.9032   4\nHonda Civic    30.4  732.5517   4\nToyota Corolla 33.9  832.3420   4\nFiat X1-9      27.3  877.7012   4\nPorsche 914-2  26.0  970.6877   4\nLotus Europa   30.4  686.2853   4\n\n\norder(x) returns the positions that would sort x, ascending by default. Using those positions as row indices sorts our selected table by weight.\n\nefficient_cars[order(efficient_cars$weight_kg), ]\n\n                mpg weight_kg cyl\nLotus Europa   30.4  686.2853   4\nHonda Civic    30.4  732.5517   4\nToyota Corolla 33.9  832.3420   4\nFiat X1-9      27.3  877.7012   4\nPorsche 914-2  26.0  970.6877   4\nFiat 128       32.4  997.9032   4\n\n\nWe have selected and sorted rows using base R alone. Later, filter(), select() and arrange() express these table operations with dplyr verbs.\n\n\nRead the supplied business CSV\nread.csv() imports a comma-separated file into a classical data frame. Its file argument is a path relative to the opened course root. We use Superstore for the business-data preparation examples below.\n\nsuperstore &lt;- read.csv(file = \"data/r-introduction/superstore.csv\")\nhead(x = superstore[c(\"Category\", \"Sales\", \"Profit\")], n = 3)\n\n   Category  Sales   Profit\n1 Furniture 261.96  41.9136\n2 Furniture 731.94 219.5820\n3 Furniture 731.94 219.5820\n\n\n\nThis is the original fictitious Superstore tutorial data with 2014–2017 order dates, separate from the 2023–2025 practical data.\nEach row is an order line, not necessarily a distinct order or customer. Sales and Profit are recorded in US dollars.\nread.csv() converts spaces in column names to dots; for example, Order ID becomes Order.ID. The three names used here are unchanged.\n\n\n\nRecognise missing values\n\nNA represents a missing value. Test it with is.na(x), not x == NA.\nmean(x, na.rm = TRUE) calculates the arithmetic mean after omitting missing values. Omitting values changes which observations enter the calculation.\n\n\nvalues &lt;- c(10, NA, 20)\nis.na(values)\n\n[1] FALSE  TRUE FALSE\n\nmean(x = values, na.rm = TRUE)\n\n[1] 15\n\n\nThe check returns FALSE TRUE FALSE; the mean of the two observed values is 15. For a table column, use the same pattern, such as is.na(superstore$Sales)."
+    "objectID": "slides/04-2-hypothesis-testing.html#paired-t-test-online-tutorial",
+    "href": "slides/04-2-hypothesis-testing.html#paired-t-test-online-tutorial",
+    "title": "Hypothesis testing",
+    "section": "Paired \\(t\\) test: online tutorial",
+    "text": "Paired \\(t\\) test: online tutorial\nDid students who took an online tutorial score higher on the second exam than the first? \\(H_a\\): mean of (score2 − score1) \\(&gt;0\\).\n\npaired &lt;- read.csv(\"data/inferential-statistics/paired_scores.csv\")\nt.test(paired$score2, paired$score1, paired = TRUE, alternative = \"greater\")\n\n\n    Paired t-test\n\ndata:  paired$score2 and paired$score1\nt = 3.188, df = 29, p-value = 0.001711\nalternative hypothesis: true mean difference is greater than 0\n95 percent confidence interval:\n 1.338791      Inf\nsample estimates:\nmean difference \n       2.866667 \n\n\n\\(p=0.0017\\): reject \\(H_0\\); scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it caused the rise."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#preparing-data-with-dplyr",
-    "href": "lessons/01-introduction-to-r.html#preparing-data-with-dplyr",
-    "title": "Introduction to R",
-    "section": "Preparing data with dplyr",
-    "text": "Preparing data with dplyr\ndplyr is a toolkit for working with tables. It does not replace the data frame: its functions take a data frame or tibble as input and return a new table. A tibble is a data-frame subclass with compact printing; it is not an atomic data type.\n\nInstall once and load each session\ninstall.packages() downloads packages named in its pkgs argument. Run this cell once in an internet-connected session. Installation is excluded when rendering this document.\n\ninstall.packages(pkgs = c(\"dplyr\", \"ggplot2\"))\n\nlibrary() makes an installed package available in the current session.\n\nlibrary(dplyr)\n\n\n\nChoose the verb that answers your question\nEach function below receives the table as its first argument. Within these functions, use column names directly; quote a text value such as \"Technology\" when comparing values.\n\n\n\n\n\n\n\n\nVerb\nTask\nMeaning in this example\n\n\n\n\nselect()\nChoose columns\nKeep Category, Sales and Profit\n\n\nfilter()\nChoose rows\nKeep Technology order lines\n\n\narrange()\nSort rows\nPut the largest line sales first\n\n\nmutate()\nAdd or change a column\nExpress each line’s sales in thousands of dollars\n\n\nrename()\nRename a column\nGive Sales an explicit unit label\n\n\ngroup_by()\nDefine groups\nPrepare a separate calculation for each category\n\n\nsummarise()\nCalculate group results\nReturn counts or totals, rather than the original lines\n\n\n\n\n\nSelect filter and sort\n\nselect(superstore, Category, Sales, Profit) keeps three columns and all rows.\nfilter(..., Category == \"Technology\") keeps the rows satisfying the condition.\narrange(..., desc(Sales)) sorts rows by Sales, largest first; desc() requests descending order.\nhead(..., n = 3) lets us inspect the first three resulting rows.\n\n\nsales_columns &lt;- select(superstore, Category, Sales, Profit)\ntechnology &lt;- filter(sales_columns, Category == \"Technology\")\nlargest_first &lt;- arrange(technology, desc(Sales))\nhead(x = largest_first, n = 3)\n\n    Category    Sales    Profit\n1 Technology 22638.48 -1811.078\n2 Technology 17499.95  8399.976\n3 Technology 13999.96  6719.981\n\n\nThe result contains the three Technology order lines with the largest recorded sales. These are individual lines, not totals by product or order.\n\n\nCalculate and rename columns\nmutate() uses new_name = calculation. Dividing by 1000 changes the reporting unit; it does not change the recorded transaction.\n\nsales_units &lt;- mutate(largest_first, Sales_thousands = Sales / 1000)\nhead(x = sales_units, n = 3)\n\n    Category    Sales    Profit Sales_thousands\n1 Technology 22638.48 -1811.078        22.63848\n2 Technology 17499.95  8399.976        17.49995\n3 Technology 13999.96  6719.981        13.99996\n\n\nrename() uses new name = existing name. It changes the heading, not the values.\n\nlabelled_sales &lt;- rename(sales_columns, Sales_USD = Sales)\nhead(x = labelled_sales, n = 3)\n\n   Category Sales_USD   Profit\n1 Furniture    261.96  41.9136\n2 Furniture    731.94 219.5820\n3 Furniture    731.94 219.5820\n\n\nThe original superstore object is unchanged because we assigned each result to another name.\n\n\nMake instructions flow through a pipe\n%&gt;% takes the result on its left and supplies it as the first argument of the function on its right. Read it as then. dplyr makes this operator available when loaded.\n\n\n\nOriginal pipe illustration retained from the supplied R material. Follow the data through filter, mutate, group_by and summarise.\n\n\nA pipe passes the resulting object onward; it does not automatically save or print every intermediate table. Save the final result with &lt;-, or write its name to inspect it.\nThese three forms express the same instruction: keep Technology rows, then choose three columns. Each saves its result, so printing the full table does not overwhelm the notebook. identical(x, y) checks whether two objects agree exactly; the two comparisons should both return TRUE.\n\n# Nested calls: read the innermost operation first\nnested_technology &lt;- select(\n  filter(superstore, Category == \"Technology\"), Category, Sales, Profit\n)\n\n# Intermediate table: store each step\ntechnology &lt;- filter(superstore, Category == \"Technology\")\nstep_technology &lt;- select(technology, Category, Sales, Profit)\n\n# Pipeline: read the operations from top to bottom\npiped_technology &lt;- superstore %&gt;%\n  filter(Category == \"Technology\") %&gt;%\n  select(Category, Sales, Profit)\n\nidentical(x = nested_technology, y = piped_technology)\n\n[1] TRUE\n\nidentical(x = step_technology, y = piped_technology)\n\n[1] TRUE\n\nhead(x = piped_technology, n = 3)\n\n    Category   Sales  Profit\n1 Technology 907.152 90.7152\n2 Technology 911.424 68.3568\n3 Technology 213.480 16.0110\n\n\n\n\nBuild a meaningful business pipeline\nQuestion: Among order lines with at least two units, which categories account for the greatest recorded sales?\nFollow the diagram’s sequence:\n\nFilter: Quantity &gt;= 2 selects the order lines specified by the question.\nMutate: Sales / 1000 creates a column measured in thousands of US dollars.\nGroup: group_by(Category) defines separate category calculations.\nSummarise: n() counts lines; sum() totals their sales. .groups = \"drop\" removes grouping from the result.\nArrange: sort the category totals from largest to smallest.\n\n\nmulti_unit_totals &lt;- superstore %&gt;%\n  filter(Quantity &gt;= 2) %&gt;%\n  mutate(Sales_thousands = Sales / 1000) %&gt;%\n  group_by(Category) %&gt;%\n  summarise(lines = n(),\n            sales_thousands = sum(Sales_thousands),\n            .groups = \"drop\") %&gt;%\n  arrange(desc(sales_thousands))\nmulti_unit_totals\n\n# A tibble: 3 × 3\n  Category        lines sales_thousands\n  &lt;chr&gt;           &lt;int&gt;           &lt;dbl&gt;\n1 Technology       1678            819.\n2 Furniture        1929            724.\n3 Office Supplies  5490            702.\n\n\n\nRead the output as one row per category, with a line count and a sales total in thousands of dollars.\nThese totals describe the selected lines only. They are not the full company’s sales totals or counts of distinct orders.\nThe tibble headings &lt;int&gt; and &lt;dbl&gt; identify integer and double columns. They describe storage types, not additional observations.\nThe order of operations matters: filtering first decides which records enter the calculation; summarising first would discard the individual Quantity values needed for that filter.\nInvestigate missing values before summarising a new file; sum() without na.rm = TRUE returns NA when a group contains missing values."
+    "objectID": "slides/04-2-hypothesis-testing.html#independent-t-test-graduate-salaries",
+    "href": "slides/04-2-hypothesis-testing.html#independent-t-test-graduate-salaries",
+    "title": "Hypothesis testing",
+    "section": "Independent \\(t\\) test: graduate salaries",
+    "text": "Independent \\(t\\) test: graduate salaries\nIs the mean annual salary of male and female graduates different? Two-tailed, \\(\\alpha=0.05\\), variances assumed equal.\n\nsalaries &lt;- read.csv(\"data/inferential-statistics/graduate_salaries.csv\")\nt.test(salaries$male, salaries$female, var.equal = TRUE)\n\n\n    Two Sample t-test\n\ndata:  salaries$male and salaries$female\nt = 4.3077, df = 58, p-value = 6.453e-05\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n  5429.062 14854.493\nsample estimates:\nmean of x mean of y \n 46465.25  36323.47 \n\n\n\\(p&lt;0.001\\): reject \\(H_0\\). Mean salaries of male and female graduates differ."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#conventional-plots-in-base-r",
-    "href": "lessons/01-introduction-to-r.html#conventional-plots-in-base-r",
-    "title": "Introduction to R",
-    "section": "Conventional plots in base R",
-    "text": "Conventional plots in base R\nBase R includes plotting functions without an additional package. Choose variables that match a clear question, and read the axes before interpreting the pattern.\n\nHistogram of fuel economy\nQuestion: What fuel-economy values occur among the 32 car models?\nhist() groups numerical values into intervals and plots their frequencies. x supplies the observations; breaks suggests a number of intervals; main sets the title and xlab labels the horizontal axis. Actual interval boundaries can differ from the suggested count. col sets the fill colour.\n\nhist(x = car_data$mpg, breaks = 6,\n     main = \"Fuel economy of 32 car models\",\n     xlab = \"Miles per US gallon\", col = \"gray75\")\n\n\n\n\n\n\n\n\nThe values extend from 10.4 to 33.9 miles per US gallon. Each bar counts car models in a numerical interval; it does not represent a category such as cylinder group.\n\n\nBar plot of category counts\nQuestion: How many Superstore order lines fall in each product category?\ntable() counts observations in each category. barplot() uses those counts as bar heights; height supplies the counts, and ylab labels the vertical axis.\n\ncategory_counts &lt;- table(superstore$Category)\nbarplot(height = category_counts, main = \"Order lines by category\",\n        ylab = \"Number of order lines\", col = \"gray75\")\n\n\n\n\n\n\n\n\nOffice Supplies has the most lines in this file. This is a comparison of categories; the histogram above describes numerical intervals. Neither chart counts distinct customers or distinct orders."
+    "objectID": "slides/04-2-hypothesis-testing.html#welch-t-test-two-majors",
+    "href": "slides/04-2-hypothesis-testing.html#welch-t-test-two-majors",
+    "title": "Hypothesis testing",
+    "section": "Welch \\(t\\) test: two majors",
+    "text": "Welch \\(t\\) test: two majors\nDo female political science graduates earn more than social science graduates? One-tailed, \\(\\alpha=0.01\\), unequal variances.\n\nmajors &lt;- read.csv(\"data/inferential-statistics/female_major_salaries.csv\")\nt.test(majors$political_science, majors$social_science,\n       alternative = \"greater\", conf.level = 0.99)\n\n\n    Welch Two Sample t-test\n\ndata:  majors$political_science and majors$social_science\nt = 2.1512, df = 50.421, p-value = 0.01814\nalternative hypothesis: true difference in means is greater than 0\n99 percent confidence interval:\n -324.1923       Inf\nsample estimates:\nmean of x mean of y \n 34882.24  32108.72 \n\n\n\\(p=0.018&gt;0.01\\): fail to reject \\(H_0\\). Not enough evidence at the 1% level that political science salaries are higher."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#boxplots-and-scatter-plots",
-    "href": "lessons/01-introduction-to-r.html#boxplots-and-scatter-plots",
-    "title": "Introduction to R",
-    "section": "Boxplots and scatter plots",
-    "text": "Boxplots and scatter plots\n\nCompare fuel economy across cylinder groups\nQuestion: How do the centres and spreads of fuel economy differ between the recorded 4-, 6- and 8-cylinder groups?\n\nfactor(x) marks values as categories. The numeric codes 4, 6 and 8 identify groups here, rather than positions on a continuous measurement axis.\nboxplot() can use a formula: mpg ~ cylinders means “compare mpg across cylinder groups”. data supplies the table containing those columns.\nxlab and ylab give the axis labels; col sets the box fill.\n\n\ncar_data$cylinders &lt;- factor(x = car_data$cyl)\n\n\nboxplot(mpg ~ cylinders, data = car_data,\n        main = \"Fuel economy by cylinder group\",\n        xlab = \"Recorded cylinder group\", ylab = \"Miles per US gallon\",\n        col = \"gray80\")\n\n\n\n\n\n\n\n\n\nThe median lines are 26.0, 19.7 and 15.2 miles per US gallon for the 4-, 6- and 8-cylinder groups respectively.\nEach box spans the middle half of its group’s observations. Default whiskers extend to the most extreme values within 1.5 box lengths of its edges; more distant values appear separately.\nThe group sizes are 11, 7 and 14 car models. These small, unequal groups describe this historical dataset, not all cars.\nThe pattern shows a group association. It does not establish that changing a car’s cylinder count would cause the observed change in fuel economy.\n\n\n\nRelate vehicle weight to fuel economy\nQuestion: Do heavier car models tend to travel fewer miles per gallon?\nplot(x, y) places weight on the horizontal axis and fuel economy on the vertical axis. pch = 16 selects filled circles; cex = 1 uses their standard size; col sets their colour.\n\nplot(x = car_data$weight_kg, y = car_data$mpg,\n     main = \"Vehicle weight and fuel economy\",\n     xlab = \"Vehicle weight in kilograms\", ylab = \"Miles per US gallon\",\n     pch = 16, cex = 1, col = \"gray35\")\n\n\n\n\n\n\n\n\nEach point is one car model; all 32 are included. The downward pattern indicates that heavier models generally have lower fuel economy in this dataset. Other design characteristics also differ between models, so this is an association rather than a causal experiment."
+    "objectID": "slides/04-2-hypothesis-testing.html#testing-proportions",
+    "href": "slides/04-2-hypothesis-testing.html#testing-proportions",
+    "title": "Hypothesis testing",
+    "section": "Testing proportions",
+    "text": "Testing proportions\nA proportion is the share of a population with a trait: satisfied customers, defective items, conversions.\n\nThe data are categorical (success/failure), not continuous.\nFor large samples the binomial is approximately normal, so we use a \\(z\\) test.\nCondition: \\(np\\ge10\\) and \\(n(1-p)\\ge10\\), using the hypothesised \\(p\\).\n\n\\[z=\\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}\\]\nwhere \\(\\hat{p}\\) is the sample proportion and \\(p_0\\) the value in \\(H_0\\)."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#understanding-ggplot2",
-    "href": "lessons/01-introduction-to-r.html#understanding-ggplot2",
-    "title": "Introduction to R",
-    "section": "Understanding ggplot2",
-    "text": "Understanding ggplot2\nggplot2 describes how data become a graph. Choose a table, map its columns to visual properties, and add layers that draw marks or calculate summaries. The same data can support different graphs depending on the question.\n\n\n\nOriginal Grammar of Graphics diagram retained from the supplied R material. Read the stack from data upward.\n\n\n\nRead the layers in the diagram\n\n\n\n\n\n\n\n\nComponent\nWhat it controls\nExample in this introduction\n\n\n\n\nData\nWhich observations enter the plot\nThe 32 rows of car_data\n\n\nAesthetic mappings\nWhich variables control positions, colours or symbols\nWeight on x; mpg on y; cylinder group as colour\n\n\nGeometries\nWhich marks represent observations or summaries\nPoints, boxes, bars\n\n\nStatistics\nWhat is calculated before drawing\nCounts for a histogram; quartiles for a boxplot\n\n\nScales\nHow values become axis positions, colours or symbols\nNumerical axis ticks and category legends\n\n\nCoordinates\nHow the plotting space is arranged\nOrdinary horizontal and vertical axes\n\n\nFacets\nHow data are split into separate panels\nOne panel per group, when comparisons need separate views\n\n\nTheme\nHow non-data elements look\nFonts, grid lines and background\n\n\n\n\nAn aesthetic is a visual property, such as x position, y position, colour, size or shape. aes() specifies which variable controls that property.\nScales then translate variable values into displayed positions, colours or symbols. Mapping and scales are related but distinct ideas.\nA drawing layer normally combines a geometry and a statistical operation. geom_point() uses observations directly; geom_boxplot() calculates a summary before drawing.\nLayers inherit the data and mappings specified in ggplot() unless a layer supplies its own.\n\n\n\nBuild a scatter plot in three steps\nlibrary(ggplot2) loads the package installed earlier. We will construct the same weight–fuel-economy plot as in base R.\n\nlibrary(ggplot2)\n\nStep 1 — declare the data and mappings. data = car_data supplies the table. mapping = aes(x = weight_kg, y = mpg) connects the two columns to axes. Store the plot definition in p; without a drawing layer, this definition has no points.\n\np &lt;- ggplot(data = car_data,\n            mapping = aes(x = weight_kg, y = mpg))\n\nStep 2 — add the marks. geom_point() adds one point per row. size = 2 sets a fixed point size and colour = \"gray35\" sets a fixed colour. Here, + combines plot components; it is not numerical addition. Assign the updated plot back to p.\n\np &lt;- p + geom_point(size = 2, colour = \"gray35\")\n\nStep 3 — label and display it. labs() supplies the title and axis labels. theme_minimal() simplifies the background without changing the data. This final expression displays the completed plot.\n\np +\n  labs(title = \"Vehicle weight and fuel economy\",\n       x = \"Vehicle weight in kilograms\", y = \"Miles per US gallon\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nRead the downward relationship exactly as in the base R plot. A different plotting system changes how we specify the graph, not the observations or their meaning.\n\n\nMap a group to colour and shape\nQuestion: Where do the cylinder groups lie within the weight–fuel-economy relationship?\n\nPut colour = cylinders and shape = cylinders inside aes() so each group controls those visual properties.\nggplot2 assigns a colour and symbol to each factor level and supplies a legend. Colour and shape together make groups easier to distinguish.\nsize = 2.5 remains outside aes() because every point uses the same size.\nlabs(colour = ..., shape = ...) labels the two mappings; matching titles allow their legends to be combined.\n\n\nggplot(data = car_data,\n       mapping = aes(x = weight_kg, y = mpg,\n                     colour = cylinders, shape = cylinders)) +\n  geom_point(size = 2.5) +\n  labs(title = \"Weight and fuel economy by cylinder group\",\n       x = \"Vehicle weight in kilograms\", y = \"Miles per US gallon\",\n       colour = \"Cylinders\", shape = \"Cylinders\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nThe recorded 8-cylinder models are generally heavier and have lower mpg; 4-cylinder models generally occupy the lighter, higher-mpg end. There is overlap between groups. These joint differences help explain why the first scatter plot cannot isolate a causal effect of weight.\nMapping versus setting: aes(colour = cylinders) means colour varies by a data column. geom_point(colour = \"gray35\") means use one fixed colour. Putting the text \"gray35\" inside aes() would instead treat it as a mapped label and can produce an unwanted legend.\n\n\nCombine a boxplot layer with the individual observations\nWe can show both the group summaries and all 32 observations on one plot.\n\naes(x = cylinders, y = mpg) puts the categories on x and the measured fuel economy on y.\ngeom_boxplot() draws the group summaries; fill sets their fixed interior colour.\noutlier.shape = NA hides only the boxplot layer’s separate outlier symbols, so those observations are not drawn twice. All observations remain in the point layer.\nposition_jitter(width = 0.12, height = 0, seed = 312) spreads overlapping points horizontally within their group. It leaves measured mpg unchanged because the vertical offset is zero. The seed makes these display offsets reproducible.\ngeom_point() draws the actual observations using that position rule, a fixed size and a fixed colour.\n\n\nggplot(data = car_data, mapping = aes(x = cylinders, y = mpg)) +\n  geom_boxplot(fill = \"gray85\", outlier.shape = NA) +\n  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 312),\n             size = 1.6, colour = \"gray30\") +\n  labs(title = \"Fuel economy by group with all 32 observations\",\n       x = \"Recorded cylinder group\", y = \"Miles per US gallon\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nCompare the medians, the middle-half spread and the amount of overlap. The visible points also reveal the unequal group sizes. For small samples, base R and ggplot2 may use slightly different conventions for box edges; the observations and group medians here are the same.\n\n\nConnect dplyr to ggplot2\n\n%&gt;% passes a prepared table into the first argument of ggplot(), which is data.\n+ then adds components to the plot. Do not substitute a pipe for the plus between drawing layers.\ndplyr decides which data or summaries enter the graph; ggplot2 decides how they are represented.\n\nThe next examples use the same business table as the dplyr section, first at order-line level and then at category-summary level."
+    "objectID": "slides/04-2-hypothesis-testing.html#one-sample-proportion-test",
+    "href": "slides/04-2-hypothesis-testing.html#one-sample-proportion-test",
+    "title": "Hypothesis testing",
+    "section": "One-sample proportion test",
+    "text": "One-sample proportion test\nA company claims 75% of customers are satisfied. In a sample of 200, 140 are satisfied (\\(\\hat{p}=0.70\\)).\n\\(H_0:\\ p=0.75 \\qquad H_a:\\ p\\neq0.75\\)\n\nprop.test(140, 200, p = 0.75, correct = FALSE)\n\n\n    1-sample proportions test without continuity correction\n\ndata:  140 out of 200, null probability 0.75\nX-squared = 2.6667, df = 1, p-value = 0.1025\nalternative hypothesis: true p is not equal to 0.75\n95 percent confidence interval:\n 0.6332093 0.7592526\nsample estimates:\n  p \n0.7 \n\n\n\\(p\\approx0.10&gt;0.05\\): fail to reject \\(H_0\\). The sample does not give enough evidence that satisfaction differs from 75%."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#filter-data-then-draw-a-histogram",
-    "href": "lessons/01-introduction-to-r.html#filter-data-then-draw-a-histogram",
-    "title": "Introduction to R",
-    "section": "Filter data then draw a histogram",
-    "text": "Filter data then draw a histogram\nQuestion: How does quantity per order line vary within Technology?\n\nfilter(Category == \"Technology\") keeps only Technology lines. The incoming table is supplied by %&gt;%.\nggplot(mapping = aes(x = Quantity)) receives that filtered table and maps Quantity to the horizontal axis.\ngeom_histogram() counts observations within numerical intervals. binwidth = 1 sets intervals one unit wide; boundary = 0.5 places their edges at half units so each integer quantity has its own interval.\nfill sets one fixed bar colour; colour sets the bar outlines. These settings sit outside aes() because they do not depend on a variable.\n\n\nsuperstore %&gt;%\n  filter(Category == \"Technology\") %&gt;%\n  ggplot(mapping = aes(x = Quantity)) +\n  geom_histogram(binwidth = 1, boundary = 0.5,\n                 fill = \"gray75\", colour = \"white\") +\n  labs(title = \"Quantity on Technology order lines\",\n       x = \"Quantity\", y = \"Number of order lines\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nEach bar counts Technology order lines with that quantity; it does not count distinct orders.\nThe original superstore table is unchanged: the pipeline passes its filtered result directly to the plot.\nlabs() and theme_minimal() work just as in the earlier scatter plot. The change is in the data preparation and drawing layer.\n\n\nRead the pipeline aloud\n“Take Superstore, keep Technology lines, use Quantity on the horizontal axis, draw a histogram, then add labels and a simple theme.”"
+    "objectID": "slides/04-2-hypothesis-testing.html#two-sample-proportion-test",
+    "href": "slides/04-2-hypothesis-testing.html#two-sample-proportion-test",
+    "title": "Hypothesis testing",
+    "section": "Two-sample proportion test",
+    "text": "Two-sample proportion test\nA new treatment helped 65 of 100 patients; the standard treatment helped 50 of 100.\n\\(H_0:\\ p_1=p_2 \\qquad H_a:\\ p_1&gt;p_2\\)\n\nprop.test(c(65, 50), c(100, 100), alternative = \"greater\", correct = FALSE)\n\n\n    2-sample test for equality of proportions without continuity correction\n\ndata:  c(65, 50) out of c(100, 100)\nX-squared = 4.6036, df = 1, p-value = 0.01595\nalternative hypothesis: greater\n95 percent confidence interval:\n 0.03633835 1.00000000\nsample estimates:\nprop 1 prop 2 \n  0.65   0.50 \n\n\n\\(p\\approx0.016&lt;0.05\\): reject \\(H_0\\). The new treatment has a higher success rate."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#summarise-data-then-draw-a-bar-chart",
-    "href": "lessons/01-introduction-to-r.html#summarise-data-then-draw-a-bar-chart",
-    "title": "Introduction to R",
-    "section": "Summarise data then draw a bar chart",
-    "text": "Summarise data then draw a bar chart\nQuestion: What is the total sales value for each product category?\n\ngroup_by(Category) and summarise() produce one row per category. sum(Sales) / 1000 expresses each total in thousands of US dollars, stored in the new column sales_thousands.\nThe next pipe sends this summary table to ggplot(). Map Category to x and sales_thousands to y.\ngeom_col() uses the supplied y values as bar heights. In contrast, geom_bar() counts rows by default; on this three-row summary table, that would count one row per category instead of showing sales totals.\n\n\nsuperstore %&gt;%\n  group_by(Category) %&gt;%\n  summarise(sales_thousands = sum(Sales) / 1000, .groups = \"drop\") %&gt;%\n  ggplot(mapping = aes(x = Category, y = sales_thousands)) +\n  geom_col(fill = \"gray65\") +\n  labs(title = \"Total sales by category\",\n       x = \"Product category\", y = \"Sales in US$ thousands\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nThe bars show sales totals across all tutorial order lines in each category; a height of 800 means US$800,000. This differs from the earlier bar plot of category line counts. fill sets the same grey for every bar."
+    "objectID": "slides/04-2-hypothesis-testing.html#chi-square-test-of-independence",
+    "href": "slides/04-2-hypothesis-testing.html#chi-square-test-of-independence",
+    "title": "Hypothesis testing",
+    "section": "Chi-square test of independence",
+    "text": "Chi-square test of independence\nAre two categorical variables related? Example: is product preference linked to age group?\n\nPut the observed counts \\(O\\) in a contingency table.\nFind the expected count for each cell if the variables were independent: \\[E=\\frac{\\text{row total}\\times\\text{column total}}{\\text{grand total}}\\]\nCompute \\(\\displaystyle\\chi^2=\\sum\\frac{(O-E)^2}{E}\\), with \\(df=(\\text{rows}-1)(\\text{columns}-1)\\).\nA large \\(\\chi^2\\) (small p-value) means the observed counts are far from independence.\n\n\\(H_0\\): the variables are independent (no association). \\(\\quad H_a\\): they are associated."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#check-your-understanding",
-    "href": "lessons/01-introduction-to-r.html#check-your-understanding",
-    "title": "Introduction to R",
-    "section": "Check your understanding",
-    "text": "Check your understanding\n\nCreate a numeric vector with c(). Check its type and select positions 2 to 4.\nUse a logical condition to keep values above a threshold. Write an if and else for one value, then a for loop that prints the squares of 1 to 5.\nUse dim(), names() and str() to inspect car_data. Explain the difference between car_data[\"mpg\"] and car_data[[\"mpg\"]].\nWith base R, select car models with at least 25 mpg and display only mpg and weight in kilograms.\nAdapt the business pipeline to lines with at least three units. Explain why its totals change.\nExplain what each point and each box represents in the car plots. Describe one association and one limit on its interpretation.\nChange the ggplot scatter plot to gross horsepower (hp) on x and mpg on y. Update the labels; describe what you see without claiming causation.\nAdapt the piped histogram to Furniture lines and the grouped bar chart to total Profit by Category. Update the titles, labels and units."
+    "objectID": "slides/04-2-hypothesis-testing.html#chi-square-example-beverages-and-age",
+    "href": "slides/04-2-hypothesis-testing.html#chi-square-example-beverages-and-age",
+    "title": "Hypothesis testing",
+    "section": "Chi-square example: beverages and age",
+    "text": "Chi-square example: beverages and age\n\n\nObserved counts (200 customers)\n\n\n\nAge\nProduct A\nProduct B\nTotal\n\n\n\n\nUnder 30\n30\n40\n70\n\n\n30 to 50\n50\n30\n80\n\n\nOver 50\n20\n30\n50\n\n\nTotal\n100\n100\n200\n\n\n\nExpected for “Under 30, A”: \\(70\\times100/200=35\\).\n\n\nbeverages &lt;- matrix(c(30, 40, 50, 30, 20, 30),\n                    nrow = 3, byrow = TRUE)\ntest &lt;- chisq.test(beverages, correct = FALSE)\ntest$expected\n\n     [,1] [,2]\n[1,]   35   35\n[2,]   40   40\n[3,]   25   25\n\ntest\n\n\n    Pearson's Chi-squared test\n\ndata:  beverages\nX-squared = 8.4286, df = 2, p-value = 0.01478\n\n\n\n\\(\\chi^2\\approx8.43\\), \\(df=2\\), \\(p\\approx0.015&lt;0.05\\): reject \\(H_0\\). Product preference is associated with age group."
   },
   {
-    "objectID": "lessons/01-introduction-to-r.html#sources",
-    "href": "lessons/01-introduction-to-r.html#sources",
-    "title": "Introduction to R",
-    "section": "Sources",
-    "text": "Sources\nCondensed and adapted from the four supplied 307307 R introduction notebooks and their images, retained in the course reference history. The Superstore CSV is unchanged tutorial data supplied with those materials. The original pipe and Grammar of Graphics illustrations are retained unchanged from the supplied 307307 material. The car examples use the built-in R datasets::mtcars data and the units/provenance documented in ?mtcars.\nOfficial references: R project contributors, Introduction to R, dplyr, ggplot2, Quarto with R, and Positron workspace layout."
+    "objectID": "slides/04-2-hypothesis-testing.html#one-way-anova",
+    "href": "slides/04-2-hypothesis-testing.html#one-way-anova",
+    "title": "Hypothesis testing",
+    "section": "One-way ANOVA",
+    "text": "One-way ANOVA\nCompares the means of three or more independent groups.\n\\(H_0\\): all group means are equal. \\(\\quad H_a\\): at least one mean is different.\n\nBetween-group variation (SSB): how far the group means are from the overall mean.\nWithin-group variation (SSW): how spread out the values are inside each group.\n\\[F=\\frac{MSB}{MSW}=\\frac{SSB/(k-1)}{SSW/(N-k)}\\] where \\(k\\) = number of groups and \\(N\\) = total observations.\nA large \\(F\\) (small p-value) means the groups differ more than chance would explain.\nIf significant, a post hoc test (e.g. Tukey’s HSD, TukeyHSD()) shows which groups differ."
   },
   {
-    "objectID": "course/part-4.html",
-    "href": "course/part-4.html",
-    "title": "Statistical inference and estimation",
-    "section": "",
-    "text": "Study inference, sampling distributions, standard error and the CLT before confidence intervals. Continue with hypothesis testing and regression, with explained R examples throughout.\n\nStatistical inference and estimation: HTML · PDF · R code (.R)\n\nHome"
+    "objectID": "slides/04-2-hypothesis-testing.html#anova-example-teaching-methods",
+    "href": "slides/04-2-hypothesis-testing.html#anova-example-teaching-methods",
+    "title": "Hypothesis testing",
+    "section": "ANOVA example: teaching methods",
+    "text": "ANOVA example: teaching methods\nStudents were randomly assigned to teaching method A, B or C. Do mean test scores differ?\n\nmethods &lt;- read.csv(\"data/inferential-statistics/teaching_methods.csv\")\naggregate(score ~ group, data = methods, FUN = mean)\n\n  group score\n1     A  85.8\n2     B  78.4\n3     C  92.4\n\nsummary(aov(score ~ group, data = methods))\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ngroup        2  490.5  245.27   33.75 1.18e-05 ***\nResiduals   12   87.2    7.27                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\\(p&lt;0.05\\): reject \\(H_0\\). At least one teaching method gives a different mean score."
   },
   {
-    "objectID": "course/part-2.html",
-    "href": "course/part-2.html",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "",
-    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nDescriptive Statistics — explanations and R examples: HTML · PDF · R code (.R)\n\nHome"
+    "objectID": "slides/04-2-hypothesis-testing.html#two-way-anova",
+    "href": "slides/04-2-hypothesis-testing.html#two-way-anova",
+    "title": "Hypothesis testing",
+    "section": "Two-way ANOVA",
+    "text": "Two-way ANOVA\nTwo grouping factors at once. Does exam score depend on teaching method (traditional vs online), gender, or their interaction?\n\nteaching &lt;- read.csv(\"data/inferential-statistics/teaching_gender.csv\")\nsummary(aov(score ~ gender * method, data = teaching))\n\n              Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngender         1 190.12  190.12  49.065 0.00219 **\nmethod         1  45.13   45.13  11.645 0.02697 * \ngender:method  1  15.13   15.13   3.903 0.11939   \nResiduals      4  15.50    3.87                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nEach row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "307312 Applied Statistics",
-    "section": "",
-    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
-  },
-  {
-    "objectID": "index.html#course-material",
-    "href": "index.html#course-material",
-    "title": "307312 Applied Statistics",
-    "section": "",
-    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability foundations\nPart 4 - Statistical inference and estimation"
-  },
-  {
-    "objectID": "index.html#other-downloads",
-    "href": "index.html#other-downloads",
-    "title": "307312 Applied Statistics",
-    "section": "Other Downloads",
-    "text": "Other Downloads\n\nDownload R code files\nPDF collection (.zip)\nExtended scenarios"
-  },
-  {
-    "objectID": "course/part-1.html",
-    "href": "course/part-1.html",
-    "title": "Part 1: Introduction to R",
-    "section": "",
-    "text": "One concise, runnable notebook covers R and Positron, basic programming, data frames, dplyr, conventional plots and ggplot2 pipelines.\n\nIntroduction to R: HTML · PDF · R code (.R)\n\nHome"
-  },
-  {
-    "objectID": "course/part-3.html",
-    "href": "course/part-3.html",
-    "title": "Probability foundations",
-    "section": "",
-    "text": "Start with random experiments, outcomes and events, then study random variables and probability distributions with explained R examples.\n\nSlides (for presenting in class): Open slides\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
-  },
-  {
-    "objectID": "extended-cases/index.html",
-    "href": "extended-cases/index.html",
-    "title": "Extended scenarios",
-    "section": "",
-    "text": "Apply the course methods to another business setting after the relevant course topics.\nEach case stays together as one notebook, with a worked analysis and independent business tasks.\nYour instructor may assign selected cases or sections; the extended cases are optional.\nANOVA, forecasting and process control include introductions and are marked as extensions.\nCases 1–6 draw on Berenson, Levine and Krehbiel’s Basic Business Statistics: Concepts and Applications, ninth edition. Each identifies its source, observational unit and limits; Oxford uses reported summary inputs rather than raw box weights."
-  },
-  {
-    "objectID": "extended-cases/index.html#downloads",
-    "href": "extended-cases/index.html#downloads",
-    "title": "Extended scenarios",
-    "section": "Downloads",
-    "text": "Downloads\n\nPositron files (.zip) — editable notebooks and data for running the code.\nPDF collection (.zip) — all lessons and scenarios for reading.\n\nHome"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html",
-    "href": "lessons/02-descriptive-statistics.html",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "",
-    "text": "This notebook combines the descriptive-statistics teaching material with all 20 executable R examples. Read each topic, then run its Try this in R example in Positron. Open the top-level course folder first and run Example 1 to load students; later examples reuse it."
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-01",
-    "href": "lessons/02-descriptive-statistics.html#source-title-01",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "307312 Applied Statistics — Masters Level",
-    "text": "307312 Applied Statistics — Masters Level"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-07",
-    "href": "lessons/02-descriptive-statistics.html#source-title-07",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Types of Data & Levels of Measurements",
-    "text": "Types of Data & Levels of Measurements"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
-    "href": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Data collection and survey quality",
-    "text": "Data collection and survey quality\nBefore summarizing data, ask how they were obtained.\n\nSource: Are suitable data already available, or must we collect them?\nSelection: Who or what should be included?\nMeasurement: How will we obtain comparable, trustworthy answers?\n\nBy the end of this section, you should be able to select a collection approach, justify a survey mode and sampling method, and identify likely survey errors."
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-13",
-    "href": "lessons/02-descriptive-statistics.html#source-title-13",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Descriptive Statistics Tools",
-    "text": "Descriptive Statistics Tools"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-20",
-    "href": "lessons/02-descriptive-statistics.html#source-title-20",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Data Visualization",
-    "text": "Data Visualization"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-35",
-    "href": "lessons/02-descriptive-statistics.html#source-title-35",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Numerical Measures in Descriptive Statistics",
-    "text": "Numerical Measures in Descriptive Statistics"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-57",
-    "href": "lessons/02-descriptive-statistics.html#source-title-57",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Measures of Association",
-    "text": "Measures of Association\n\nCovariance and Coefficient of Correlation"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-65",
-    "href": "lessons/02-descriptive-statistics.html#source-title-65",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Measures of Distribution",
-    "text": "Measures of Distribution\n\nSymmetry and Skewness"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-70",
-    "href": "lessons/02-descriptive-statistics.html#source-title-70",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Percentiles, Quartiles and Boxplots",
-    "text": "Percentiles, Quartiles and Boxplots"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#review-together",
-    "href": "lessons/02-descriptive-statistics.html#review-together",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Review together",
-    "text": "Review together\n\nWhich tables summarize a single variable, and which compare two variables?\nWhich charts suit categorical data, and which suit numerical data?\nWhen should observations be joined by a line? How does a dot plot differ from a histogram?\nHow do the mean and median describe different aspects of the same distribution?\nWhich dispersion measures retain the original units, and which do not?\nWhat do the 90th percentile and the quartiles tell us about the data?\nWhy does an outlier flag call for investigation rather than automatic deletion?"
-  },
-  {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html",
-    "href": "lessons/04-statistical-inference-and-estimation.html",
-    "title": "Statistical inference and estimation",
-    "section": "",
-    "text": "Read each topic and run the Try this in R examples beside it."
-  },
-  {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-02",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-02",
-    "title": "Statistical inference and estimation",
-    "section": "4.1 Statistical inference and estimation",
-    "text": "4.1 Statistical inference and estimation"
-  },
-  {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-03",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-03",
-    "title": "Statistical inference and estimation",
-    "section": "4.2 Hypothesis testing",
-    "text": "4.2 Hypothesis testing"
-  },
-  {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-04",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-04",
-    "title": "Statistical inference and estimation",
-    "section": "4.3 Regression",
-    "text": "4.3 Regression"
+    "objectID": "slides/04-2-hypothesis-testing.html#summary",
+    "href": "slides/04-2-hypothesis-testing.html#summary",
+    "title": "Hypothesis testing",
+    "section": "Summary",
+    "text": "Summary\n\nState \\(H_0\\) (no effect) and \\(H_a\\); choose \\(\\alpha\\) before looking at the data.\nReject \\(H_0\\) when \\(p\\le\\alpha\\); otherwise fail to reject. Never “accept” \\(H_0\\).\nType I error: false alarm (probability \\(\\alpha\\)). Type II error: missed effect.\nMeans: one-sample, paired and two-sample \\(t\\) tests; three or more groups: ANOVA.\nProportions: prop.test(); two categorical variables: chi-square.\nStatistical significance is not the same as practical importance, and association is not causation.\n\nFull explanations, more examples and all R code: Part 4 lecture notes"
   },
   {
     "objectID": "extended-cases/superstore/index.html",
