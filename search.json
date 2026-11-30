@@ -340,7 +340,7 @@
     "href": "slides/04-3-regression.html#fitting-the-model-in-r",
     "title": "Regression",
     "section": "Fitting the model in R",
-    "text": "Fitting the model in R\n\nsummary(simple)\n\n\nCall:\nlm(formula = price ~ size, data = houses)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-32.891 -11.816  -2.266  13.125  39.297 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -217.42187   62.32294  -3.489  0.00821 ** \nsize           0.31406    0.03794   8.278 3.41e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.47 on 8 degrees of freedom\nMultiple R-squared:  0.8955,    Adjusted R-squared:  0.8824 \nF-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05"
+    "text": "Fitting the model in R\n\nsummary(simple)\n\n\nCall:\nlm(formula = price ~ size, data = houses)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-32.891 -11.816  -2.266  13.125  39.297 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -217.42188   62.32294  -3.489  0.00821 ** \nsize           0.31406    0.03794   8.278 3.41e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.47 on 8 degrees of freedom\nMultiple R-squared:  0.8955,    Adjusted R-squared:  0.8824 \nF-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05"
   },
   {
     "objectID": "slides/04-3-regression.html#reading-the-output",
@@ -1278,7 +1278,7 @@
     "href": "slides/04-2-hypothesis-testing.html#two-way-anova",
     "title": "Hypothesis testing",
     "section": "Two-way ANOVA",
-    "text": "Two-way ANOVA\nTwo grouping factors at once. Does exam score depend on teaching method (traditional vs online), gender, or their interaction?\n\nteaching &lt;- read.csv(\"data/inferential-statistics/teaching_gender.csv\")\nsummary(aov(score ~ gender * method, data = teaching))\n\n              Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngender         1 190.13  190.13  49.065 0.00219 **\nmethod         1  45.12   45.12  11.645 0.02697 * \ngender:method  1  15.12   15.12   3.903 0.11939   \nResiduals      4  15.50    3.88                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nEach row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration."
+    "text": "Two-way ANOVA\nTwo grouping factors at once. Does exam score depend on teaching method (traditional vs online), gender, or their interaction?\n\nteaching &lt;- read.csv(\"data/inferential-statistics/teaching_gender.csv\")\nsummary(aov(score ~ gender * method, data = teaching))\n\n              Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngender         1 190.12  190.12  49.065 0.00219 **\nmethod         1  45.13   45.13  11.645 0.02697 * \ngender:method  1  15.13   15.13   3.903 0.11939   \nResiduals      4  15.50    3.87                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\nEach row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#summary",
