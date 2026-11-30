@@ -44,6 +44,8 @@ project:
     - lessons/02-descriptive-statistics.qmd
     - lessons/03-probability-foundations.qmd
     - lessons/04-statistical-inference-and-estimation.qmd
+    - slides/02-1-data-tables-and-charts.qmd
+    - slides/02-2-numerical-measures.qmd
     - slides/03-probability-foundations.qmd
     - slides/04-1-inference-and-estimation.qmd
     - slides/04-2-hypothesis-testing.qmd

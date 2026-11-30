@@ -5,6 +5,9 @@ toc: false
 
 Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.
 
-- [Descriptive Statistics — explanations and R examples]{#practical}: [HTML](../lessons/02-descriptive-statistics.qmd) · [PDF](../pdf/02-descriptive-statistics.pdf) · [R code (.R)](../downloads/02-descriptive-statistics.R){download="02-descriptive-statistics.R"}
+- Slides (for presenting in class):
+  - [2.1 Data, tables and charts](../slides/02-1-data-tables-and-charts.qmd)
+  - [2.2 Numerical measures](../slides/02-2-numerical-measures.qmd)
+- [Lecture notes (full explanations and all R examples)]{#practical}: [HTML](../lessons/02-descriptive-statistics.qmd) · [PDF](../pdf/02-descriptive-statistics.pdf) · [R code (.R)](../downloads/02-descriptive-statistics.R){download="02-descriptive-statistics.R"}
 
 [Home](../index.qmd)

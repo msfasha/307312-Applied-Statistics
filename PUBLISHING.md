@@ -84,7 +84,8 @@ surfaces, centred figures and consistent meaningful analytical colours.
 
 ## Presentation slides
 
-`slides/` holds short Reveal.js decks for presenting in class: Part 3
+`slides/` holds short Reveal.js decks for presenting in class: Part 2 in two decks
+(`02-1-data-tables-and-charts.qmd`, `02-2-numerical-measures.qmd`), Part 3
 (`03-probability-foundations.qmd`) and Part 4 in three decks (`04-1-inference-and-estimation.qmd`,
 `04-2-hypothesis-testing.qmd`, `04-3-regression.qmd`). Each is a hand-written
 companion to its lecture notes, not a generated copy, so it is exempt from the QMD/HTML/PDF/R/IPYNB synchronization rule
