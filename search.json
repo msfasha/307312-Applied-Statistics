@@ -462,6 +462,118 @@
     "text": "Summary\n\nInference uses a sample statistic to learn about a population parameter.\nThe standard error \\(\\sigma/\\sqrt{n}\\) measures how much an estimate varies between samples.\nThe CLT: sample means are approximately normal for large \\(n\\), whatever the population shape.\nConfidence interval: \\(\\bar{x}\\pm z\\,\\sigma/\\sqrt{n}\\) when \\(\\sigma\\) is known; \\(\\bar{x}\\pm t\\,s/\\sqrt{n}\\) when it is estimated.\nHigher confidence or a smaller sample gives a wider interval.\nR: qnorm() and qt() give the critical values.\n\nFull explanations, more examples and all R code: Part 4 lecture notes"
   },
   {
+    "objectID": "slides/02-2-numerical-measures.html#numerical-measures",
+    "href": "slides/02-2-numerical-measures.html#numerical-measures",
+    "title": "Numerical measures",
+    "section": "Numerical measures",
+    "text": "Numerical measures\nNumbers that summarise the main features of a dataset.\n\n\n\n\n\n\n\n\nMeasure of…\nAnswers\nExamples\n\n\n\n\nCentral location\nWhat is a typical value?\nmean, median, mode\n\n\nDispersion\nHow spread out are the values?\nrange, MAD, variance, standard deviation, CV\n\n\nAssociation\nDo two variables move together?\ncovariance, correlation\n\n\nShape\nIs the distribution symmetric?\nskewness\n\n\nPosition\nWhere does a value stand among the others?\npercentiles, quartiles, IQR\n\n\n\nRunning example: the student dataset (8,239 records).\n\nstudents &lt;- read.csv(\"data/descriptive-statistics/students.csv\")"
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#mean-median-and-mode",
+    "href": "slides/02-2-numerical-measures.html#mean-median-and-mode",
+    "title": "Numerical measures",
+    "section": "Mean, median and mode",
+    "text": "Mean, median and mode\n\n\n\n\n\n\n\n\nMeasure\nDefinition\nSensitive to outliers?\n\n\n\n\nMean \\(\\bar{x}=\\dfrac{\\sum x_i}{n}\\)\nadd all values, divide by how many\nyes\n\n\nMedian\nthe middle value of the sorted data (the average of the two middle values if \\(n\\) is even)\nno\n\n\nMode\nthe most frequent value; there can be more than one\nno\n\n\n\nExample: data = $1, $2, $3, $3, $3, $1, $100\n\nMean = 113 / 7 = $16.14, although most values are about $3.\nSorted: 1, 1, 2, 3, 3, 3, 100, so the median = $3. Mode = $3.\nOne extreme value pulls the mean; the median stays put."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#central-location-in-r",
+    "href": "slides/02-2-numerical-measures.html#central-location-in-r",
+    "title": "Numerical measures",
+    "section": "Central location in R",
+    "text": "Central location in R\n\nmean(students$age)\n\n[1] 22.54157\n\nmedian(students$age)\n\n[1] 21\n\nage_counts &lt;- table(students$age)\nnames(age_counts)[age_counts == max(age_counts)]    # mode(s): the most frequent age\n\n[1] \"21\"\n\n\n\nMean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a right-skewed distribution).\nReport the median when the data are skewed or have outliers.\nExcel: AVERAGE, MEDIAN, MODE.SNGL (or MODE.MULT for ties)."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#why-we-also-need-spread",
+    "href": "slides/02-2-numerical-measures.html#why-we-also-need-spread",
+    "title": "Numerical measures",
+    "section": "Why we also need spread",
+    "text": "Why we also need spread\nFive datasets with the same mean but very different values:\n\n\n\n\nS1\nS2\nS3\nS4\nS5\n\n\n\n\n\n100\n200\n0\n−600\n−2000\n\n\n\n200\n200\n600\n600\n2500\n\n\n\n300\n200\n0\n600\n100\n\n\nMean\n200\n200\n200\n200\n200\n\n\nRange\n200\n0\n600\n1200\n4500\n\n\n\n\nRange = maximum − minimum: the simplest measure of dispersion.\nIt uses only two values, so one outlier changes it: for $1, $2, $3, $3, $3, $1, $100 the range is $99."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#mad-variance-and-standard-deviation",
+    "href": "slides/02-2-numerical-measures.html#mad-variance-and-standard-deviation",
+    "title": "Numerical measures",
+    "section": "MAD, variance and standard deviation",
+    "text": "MAD, variance and standard deviation\nMeasure how far all observations are from the mean. Plain deviations \\(x_i-\\bar{x}\\) always sum to 0, so we remove the signs:\n\n\nMean absolute deviation (MAD)\n\\[\\text{MAD}=\\frac{\\sum |x_i-\\bar{x}|}{n}\\]\nAverage absolute distance from the mean; all distances count equally.\n\nSample variance and standard deviation\n\\[s^2=\\frac{\\sum (x_i-\\bar{x})^2}{n-1}, \\qquad s=\\sqrt{s^2}\\]\nSquaring gives large distances more weight.\n\n\nThe variance is in squared units; the standard deviation is back in the original units.\nPopulation versions divide by \\(N\\) and use \\(\\mu\\) and \\(\\sigma\\). The sample uses \\(n-1\\) so that \\(s^2\\) is an unbiased estimate of \\(\\sigma^2\\)."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#dispersion-in-r",
+    "href": "slides/02-2-numerical-measures.html#dispersion-in-r",
+    "title": "Numerical measures",
+    "section": "Dispersion in R",
+    "text": "Dispersion in R\n\nage &lt;- students$age\nc(range = diff(range(age)),\n  MAD = mean(abs(age - mean(age))),\n  variance = var(age),\n  sd = sd(age))\n\n    range       MAD  variance        sd \n46.000000  2.902923 36.785568  6.065111 \n\n\n\nAges span 46 years; a typical student is about 6 years from the mean.\nRange, MAD and SD are in years; the variance is in years².\nR’s mad() is the median absolute deviation, a different measure, so we compute MAD directly.\nExcel: MAX − MIN, AVEDEV, VAR.S, STDEV.S (VAR.P, STDEV.P for a population)."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#coefficient-of-variation-cv",
+    "href": "slides/02-2-numerical-measures.html#coefficient-of-variation-cv",
+    "title": "Numerical measures",
+    "section": "Coefficient of variation (CV)",
+    "text": "Coefficient of variation (CV)\nTo compare spread between datasets with different means or units, use the spread relative to the mean:\n\\[CV=\\frac{s}{\\bar{x}} \\quad(\\times 100\\%)\\]\n\n\n\nDS1 &lt;- c(10, 20, 30, 40, 50)\nDS2 &lt;- c(1010, 1020, 1030, 1040, 1050)\nc(sd_DS1 = sd(DS1), sd_DS2 = sd(DS2))\n\n  sd_DS1   sd_DS2 \n15.81139 15.81139 \n\nround(c(CV_DS1 = sd(DS1) / mean(DS1),\n        CV_DS2 = sd(DS2) / mean(DS2)), 4)\n\nCV_DS1 CV_DS2 \n0.5270 0.0154 \n\n\n\n\nSame SD (15.81), but DS1 varies 52.7% of its mean and DS2 only 1.5%.\nFinance: risk per unit of return.Stock A: mean 2980, SD 111.06 → CV = 3.73%Stock B: mean 9.8, SD 1.3 → CV = 13.27%Stock A is relatively more stable.\nUse CV only for positive values on a ratio scale."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#covariance",
+    "href": "slides/02-2-numerical-measures.html#covariance",
+    "title": "Numerical measures",
+    "section": "Covariance",
+    "text": "Covariance\nDo two numerical variables move together linearly?\n\\[\\text{cov}(x,y)=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{n-1}\\]\n\nPositive: \\(x\\) and \\(y\\) move in the same direction. Negative: opposite directions. Near 0: no linear relationship.\nLimitation: the value depends on the units, so its size is hard to interpret.\n\n\nheight_m &lt;- c(1.6, 1.7, 1.8); weight &lt;- c(55, 68, 74)\nc(cov_m = cov(height_m, weight), cov_cm = cov(100 * height_m, weight),\n  cor_m = cor(height_m, weight), cor_cm = cor(100 * height_m, weight))\n\n     cov_m     cov_cm      cor_m     cor_cm \n 0.9500000 95.0000000  0.9781175  0.9781175 \n\n\nChanging metres to centimetres multiplies the covariance by 100, but the correlation does not change."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#the-correlation-coefficient",
+    "href": "slides/02-2-numerical-measures.html#the-correlation-coefficient",
+    "title": "Numerical measures",
+    "section": "The correlation coefficient",
+    "text": "The correlation coefficient\n\\[r=\\frac{\\text{cov}(x,y)}{s_x\\,s_y}, \\qquad -1 \\le r \\le +1\\]\n\n\n\n\n\n\nCovariance\nCorrelation\n\n\n\n\nShows\ndirection\ndirection and strength\n\n\nRange\n\\(-\\infty\\) to \\(+\\infty\\)\n\\(-1\\) to \\(+1\\)\n\n\nUnits\nproduct of the two units\nnone\n\n\n\nClose to ±1: a strong linear relationship. Close to 0: no linear relationship (there may still be a curve).\n\n\ncor(students$height, students$weight)\n\n[1] 0.9398042\n\ncor(students$height, students$age)\n\n[1] -0.01318906\n\n\n\nHeight and weight: 0.94, strong and positive.\nHeight and age: −0.01, no linear relationship.\nExcel: COVARIANCE.S, CORREL."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#skewness",
+    "href": "slides/02-2-numerical-measures.html#skewness",
+    "title": "Numerical measures",
+    "section": "Skewness",
+    "text": "Skewness\n\n\n\n\n\n\nSkewness\nShape\nMean vs median\n\n\n\n\npositive\nlong tail to the right\nmean &gt; median\n\n\nabout 0\nsymmetric\nmean ≈ median\n\n\nnegative\nlong tail to the left\nmean &lt; median\n\n\n\nRule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. Excel: SKEW.\n\n\ne1071::skewness(students$age)\n\n[1] 4.42621\n\nhist(students$age, breaks = 40,\n     col = \"#356B8C\", main = \"\",\n     xlab = \"Age (years)\")\n\n\n\n\n\n\n\n\nAges are highly right-skewed: most students are 18–25, with a long tail of older students."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#percentiles-and-quartiles",
+    "href": "slides/02-2-numerical-measures.html#percentiles-and-quartiles",
+    "title": "Numerical measures",
+    "section": "Percentiles and quartiles",
+    "text": "Percentiles and quartiles\n\nThe \\(p\\)th percentile is the value below which \\(p\\)% of the data fall. A score at the 80th percentile beats 80% of the scores.\nQuartiles split the sorted data into four equal parts: \\(Q_1\\) = 25th, \\(Q_2\\) = median = 50th, \\(Q_3\\) = 75th percentile.\n\n\nquantile(students$height, probs = 0.90)\n\n90% \n186 \n\nquantile(students$height, probs = c(0.25, 0.50, 0.75))\n\n25% 50% 75% \n163 171 180 \n\n\n\n90% of the students are 186 cm or shorter.\nThe middle half of the heights lies between 163 and 180 cm.\nExcel: PERCENTILE.INC, QUARTILE.INC (the .EXC versions use a slightly different rule)."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#boxplots",
+    "href": "slides/02-2-numerical-measures.html#boxplots",
+    "title": "Numerical measures",
+    "section": "Boxplots",
+    "text": "Boxplots\nA boxplot (box-and-whisker plot) displays a distribution with its five-number summary: minimum, \\(Q_1\\), median, \\(Q_3\\), maximum.\n\n\nThe box runs from \\(Q_1\\) to \\(Q_3\\): the middle 50% of the data. The line inside is the median.\nThe whiskers reach the most extreme values within 1.5 IQR of the box.\nPoints beyond the whiskers are potential outliers.\nA median off-centre in the box, or one long whisker, signals skewness."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#comparing-groups-with-boxplots",
+    "href": "slides/02-2-numerical-measures.html#comparing-groups-with-boxplots",
+    "title": "Numerical measures",
+    "section": "Comparing groups with boxplots",
+    "text": "Comparing groups with boxplots\n\npar(mfrow = c(1, 2), mar = c(4, 4, 2, 1))\nboxplot(height ~ gender, data = students, col = \"#D4D4D4\",\n        ylab = \"Height (cm)\", main = \"All students\")\nmales &lt;- subset(students, gender == \"Male\" & country %in% c(\"Turkey\", \"Russa\"))\nboxplot(height ~ country, data = males, col = \"#D4D4D4\",\n        ylab = \"Height (cm)\", main = \"Male students\")\n\n\n\nMale students are taller than female students on average: the whole box is higher.\nTurkish and Russian male students have similar medians and spreads."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#the-iqr-and-potential-outliers",
+    "href": "slides/02-2-numerical-measures.html#the-iqr-and-potential-outliers",
+    "title": "Numerical measures",
+    "section": "The IQR and potential outliers",
+    "text": "The IQR and potential outliers\n\nInterquartile range: \\(IQR=Q_3-Q_1\\), the spread of the middle 50%. Unlike the range, it ignores extreme values.\nFences: values below \\(Q_1-1.5\\,IQR\\) or above \\(Q_3+1.5\\,IQR\\) are potential outliers.\n\n\nq &lt;- quantile(students$age, probs = c(0.25, 0.75))\niqr &lt;- unname(q[2] - q[1])\nfences &lt;- c(lower = unname(q[1]) - 1.5 * iqr, upper = unname(q[2]) + 1.5 * iqr)\nfences\n\nlower upper \n 15.5  27.5 \n\nsum(students$age &lt; fences[\"lower\"] | students$age &gt; fences[\"upper\"])\n\n[1] 429\n\n\n429 ages are above 27.5. They are not errors: the age distribution is strongly right-skewed. Investigate flagged values; do not delete them automatically."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#outliers-impact-and-handling",
+    "href": "slides/02-2-numerical-measures.html#outliers-impact-and-handling",
+    "title": "Numerical measures",
+    "section": "Outliers: impact and handling",
+    "text": "Outliers: impact and handling\n\n\nWhy they matter\n\nPull the mean and inflate the SD and range.\nCreate skewness and can change test results.\nBut they can also be the signal: fraud, a faulty machine, a rare event.\n\nHow to find them\n\nboxplots, histograms, scatter plots;\n\\(z\\)-scores: \\(|z|=\\left|\\dfrac{x-\\bar{x}}{s}\\right|\\) above 2 or 3;\nthe IQR fences.\n\n\nHow to handle them\n\n\n\n\n\n\n\nMethod\nWhen\n\n\n\n\nCorrect or remove\na clear data-entry or measurement error\n\n\nTransform (log, square root)\na long right tail\n\n\nWinsorise\ncap extreme values at, e.g., the 95th percentile\n\n\nRobust statistics\nuse the median and IQR instead of the mean and SD\n\n\nKeep and explain\nvalid, important observations\n\n\n\nAlways document what you did and why."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#summary",
+    "href": "slides/02-2-numerical-measures.html#summary",
+    "title": "Numerical measures",
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\n\n\n\n\nPurpose\nMeasures\nR\n\n\n\n\nCentre\nmean, median, mode\nmean(), median(), table()\n\n\nSpread\nrange, MAD, variance, SD\nrange(), var(), sd()\n\n\nRelative spread\ncoefficient of variation\nsd(x) / mean(x)\n\n\nAssociation\ncovariance, correlation\ncov(), cor()\n\n\nShape\nskewness\ne1071::skewness()\n\n\nPosition\npercentiles, quartiles, IQR\nquantile(), IQR(), boxplot()\n\n\n\n\nThe mean, SD and range are sensitive to outliers; the median and IQR are robust.\nCorrelation measures only linear relationships and does not prove causation.\n\nFull explanations, more examples and all R code: Part 2 lecture notes"
+  },
+  {
     "objectID": "lessons/04-statistical-inference-and-estimation.html",
     "href": "lessons/04-statistical-inference-and-estimation.html",
     "title": "Statistical inference and estimation",
@@ -620,7 +732,7 @@
     "href": "course/part-2.html",
     "title": "Part 2: Descriptive Statistics",
     "section": "",
-    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nDescriptive Statistics — explanations and R examples: HTML · PDF · R code (.R)\n\nHome"
+    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nSlides (for presenting in class):\n\n2.1 Data, tables and charts\n2.2 Numerical measures\n\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
   },
   {
     "objectID": "course/part-4.html",
@@ -754,6 +866,125 @@
     "title": "Probability foundations",
     "section": "3.3 Probability distributions",
     "text": "3.3 Probability distributions\n\nDiscrete and Continuous Probability Distributions\nA distribution shows how the total probability of 1 is shared among the values of a random variable."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#what-is-statistics",
+    "href": "slides/02-1-data-tables-and-charts.html#what-is-statistics",
+    "title": "Data, tables and charts",
+    "section": "What is statistics?",
+    "text": "What is statistics?\nStatistics is the science of collecting, organising, analysing and presenting data to extract useful information for decisions: data-driven decisions under uncertainty.\n\n\n\n\n\n\n\n\nBranch\nWhat it does\nExample\n\n\n\n\nDescriptive statistics\nsummarises and explains data with tables, charts and numbers\na store owner computes the average and the standard deviation of daily sales\n\n\nInferential statistics\ndraws conclusions about a population from a sample\na drug tested on 100 patients; conclusions about all patients\n\n\n\n\nPopulation: all the items we are interested in (people, products, transactions, branches…).\nSample: the subset of the population that we actually observe.\n\nThis part: descriptive statistics. Inference comes in Parts 3 and 4."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#types-of-data-and-levels-of-measurement",
+    "href": "slides/02-1-data-tables-and-charts.html#types-of-data-and-levels-of-measurement",
+    "title": "Data, tables and charts",
+    "section": "Types of data and levels of measurement",
+    "text": "Types of data and levels of measurement\n\n\nCategorical (qualitative): groups or labels. Car brand; yes/no answers.\nNumerical (quantitative): numbers we can measure.\n\nDiscrete: counted values, such as the number of children.\nContinuous: measured on a scale, such as weight or height.\n\n\n\n\n\nLevel\nType\nOrder?\nTrue zero?\nExample\n\n\n\n\nNominal\ncategorical\nno\nno\nseason, country\n\n\nOrdinal\ncategorical\nyes\nno\nmeal rating: poor … delicious\n\n\nInterval\nnumerical\nyes\nno\ntemperature in °C\n\n\nRatio\nnumerical\nyes\nyes\nheight, income, kelvin\n\n\n\n\nWhy it matters: the type and level decide\n\nwhich chart fits (bar chart for categories, histogram for numbers);\nwhich summary makes sense (no mean of countries; ratios such as “twice as tall” only on a ratio scale);\nwhich test to use later (chi-square for categories, t-test or ANOVA for numbers)."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#collecting-data",
+    "href": "slides/02-1-data-tables-and-charts.html#collecting-data",
+    "title": "Data, tables and charts",
+    "section": "Collecting data",
+    "text": "Collecting data\nBefore summarising data, ask how they were obtained.\n\nPrimary data: collected for the current study (a new customer survey). Fits the question, but costs time and money.\nSecondary data: already exist for another purpose (sales records, published statistics). Fast, but check the definitions, dates and coverage.\n\n\n\n\n\n\n\n\n\nApproach\nTells us…\nMain limitation\n\n\n\n\nSurvey\nwhat people report, prefer or believe\nreports may differ from actual behaviour\n\n\nObservation\nwhat people do, how a process runs\nmotives stay unknown\n\n\nBusiness records\nwhat was recorded during operations\nmissing events, changing definitions\n\n\nDesigned experiment\nwhether an intervention causes a change\nneeds controlled, ethical random assignment\n\n\n\nOnly a randomised experiment supports cause-and-effect claims; an association in routine data does not."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#census-sample-and-sampling-methods",
+    "href": "slides/02-1-data-tables-and-charts.html#census-sample-and-sampling-methods",
+    "title": "Data, tables and charts",
+    "section": "Census, sample and sampling methods",
+    "text": "Census, sample and sampling methods\n\nCensus: data from every unit. Sample: a selected subset. Sampling frame: the list we select from.\nEligible population → frame → selected sample → respondents: these need not be the same people.\n\n\n\n\n\n\n\n\n\nMethod\nHow it works\nBank example\n\n\n\n\nSimple random\nrandomly select from a complete list\ndraw customers at random from the customer list\n\n\nSystematic\nrandom start, then every \\(k\\)th unit\nstart among the first 20 names, then every 20th\n\n\nStratified\nsplit into groups, sample within every group\nsample within each age group: 18–29, 30–59, 60+\n\n\nCluster\nrandomly select some groups, study units inside them\npick some branches, survey their customers\n\n\nNonprobability\nconvenience, volunteers, experts\nuseful for pilots; not representative\n\n\n\nProbability samples give every unit a known chance of selection. A large opt-in sample is still not a probability sample."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#four-sources-of-survey-error",
+    "href": "slides/02-1-data-tables-and-charts.html#four-sources-of-survey-error",
+    "title": "Data, tables and charts",
+    "section": "Four sources of survey error",
+    "text": "Four sources of survey error\n\n\n\n\n\n\n\n\nError\nQuestion to ask\nBank example\n\n\n\n\nCoverage\nCould the whole target population be selected?\nsampling only mobile-app users misses other customers\n\n\nNonresponse\nDid the selected people answer?\nunhappy customers ignore the invitation\n\n\nSampling\nHow much would the estimate vary between samples?\na different random sample gives a slightly different %\n\n\nMeasurement\nDo the answers measure what we intended?\n“How excellent was our fast, friendly service?” is a leading question\n\n\n\n\nCoverage, nonresponse and measurement errors are non-sampling errors: they affect a census too.\nFix them with a good frame, reminders and alternative modes, neutral questions and a pilot before launch."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#the-student-dataset",
+    "href": "slides/02-1-data-tables-and-charts.html#the-student-dataset",
+    "title": "Data, tables and charts",
+    "section": "The student dataset",
+    "text": "The student dataset\n8,239 records of students: gender, age, height, weight, country, major.\n\nstudents &lt;- read.csv(\"data/descriptive-statistics/students.csv\")\nhead(students)\n\n  gender age height weight country                  major\n1 Female  19    160   64.8  Turkey      Political Science\n2 Female  19    172   73.0   Other        Social Sciences\n3 Female  22    168   70.6      UK        Social Sciences\n4   Male  19    183   79.7   Other Environmental Sciences\n5 Female  21    175   71.4   Italy Environmental Sciences\n6   Male  19    189   85.8   Italy      Political Science\n\n\n\nCategorical: gender, country, major. Numerical: age (years), height (cm), weight (kg).\nA supplied teaching dataset, not a verified random sample. The file spells Russia as “Russa”; we keep that label."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#frequency-tables",
+    "href": "slides/02-1-data-tables-and-charts.html#frequency-tables",
+    "title": "Data, tables and charts",
+    "section": "Frequency tables",
+    "text": "Frequency tables\n\n\n\n\n\n\n\nFrequency\nMeaning\n\n\n\n\nAbsolute\nthe count in each category\n\n\nRelative\nthe proportion (or %) of the total\n\n\nCumulative\na running total; meaningful only when categories have an order\n\n\n\n\ncountry_counts &lt;- table(students$country)\ncountry_counts\n\n\n Italy  Other  Russa Turkey     UK \n  2797   2688    585    330   1839 \n\nround(100 * prop.table(country_counts), 1)    # relative frequency, %\n\n\n Italy  Other  Russa Turkey     UK \n  33.9   32.6    7.1    4.0   22.3"
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#grouping-numbers-into-intervals",
+    "href": "slides/02-1-data-tables-and-charts.html#grouping-numbers-into-intervals",
+    "title": "Data, tables and charts",
+    "section": "Grouping numbers into intervals",
+    "text": "Grouping numbers into intervals\nTo summarise a numerical variable in a table, group its values into intervals (classes).\n\nage_groups &lt;- cut(students$age, breaks = c(0, 20, 25, 30, Inf), right = FALSE)\ntable(age_groups)\n\nage_groups\n  [0,20)  [20,25)  [25,30) [30,Inf) \n    1246     6167      433      393 \n\n\n\nright = FALSE: each interval includes its lower limit, not its upper one, so age 20 falls in [20,25).\nIntervals must not overlap and must cover every value.\nGrouping loses detail: we no longer see individual ages."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#cross-tabulation-contingency-table",
+    "href": "slides/02-1-data-tables-and-charts.html#cross-tabulation-contingency-table",
+    "title": "Data, tables and charts",
+    "section": "Cross-tabulation (contingency table)",
+    "text": "Cross-tabulation (contingency table)\nA contingency table shows the relationship between two categorical variables: here, major by gender.\n\nmajor_gender &lt;- table(students$major, students$gender)\naddmargins(major_gender)    # adds row and column totals\n\n                            \n                             Female Male  Sum\n  Biology                       959  638 1597\n  Economics and Finance         461  863 1324\n  Environmental Sciences        745  881 1626\n  Mathematics and Statistics    276  949 1225\n  Political Science             978  477 1455\n  Social Sciences               691  321 1012\n  Sum                          4110 4129 8239\n\n\nThese are counts. To compare groups of different sizes, use percentages: prop.table(major_gender, margin = 2)."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#charts-for-categorical-data-bar-and-pie",
+    "href": "slides/02-1-data-tables-and-charts.html#charts-for-categorical-data-bar-and-pie",
+    "title": "Data, tables and charts",
+    "section": "Charts for categorical data: bar and pie",
+    "text": "Charts for categorical data: bar and pie\n\npar(mfrow = c(1, 2), mar = c(4, 4, 2, 1))\nbarplot(country_counts, col = \"#356B8C\", ylab = \"Number of students\", main = \"Bar chart\")\npie(country_counts, main = \"Pie chart\")\n\n\n\nBar chart: bar length is proportional to the count; best for comparing categories.\nPie chart: slices show shares of a whole; similar slices are hard to compare, so give the table too."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#pareto-chart",
+    "href": "slides/02-1-data-tables-and-charts.html#pareto-chart",
+    "title": "Data, tables and charts",
+    "section": "Pareto chart",
+    "text": "Pareto chart\nA Pareto chart sorts the bars from largest to smallest and adds a line for the cumulative percentage. It shows which few categories account for most of the total.\n\n\n\ncounts &lt;- sort(country_counts,\n               decreasing = TRUE)\ncum_pct &lt;- 100 * cumsum(counts) / sum(counts)\ntop &lt;- max(counts)\nbp &lt;- barplot(counts, ylim = c(0, top),\n              col = \"#356B8C\",\n              ylab = \"Students\")\nlines(bp, cum_pct / 100 * top, type = \"b\",\n      pch = 16, lwd = 2, col = \"#7a1f3d\")\naxis(4, at = seq(0, top, length.out = 5),\n     labels = paste0(seq(0, 100, 25), \"%\"))\n\n\nround(cum_pct, 1)\n\n Italy  Other     UK  Russa Turkey \n  33.9   66.6   88.9   96.0  100.0 \n\n\nItaly, Other and UK: about 89% of the students."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#side-by-side-bar-chart-two-categorical-variables",
+    "href": "slides/02-1-data-tables-and-charts.html#side-by-side-bar-chart-two-categorical-variables",
+    "title": "Data, tables and charts",
+    "section": "Side-by-side bar chart: two categorical variables",
+    "text": "Side-by-side bar chart: two categorical variables\n\nbarplot(table(students$gender, students$country), beside = TRUE, ylim = c(0, 1700),\n        col = c(\"#356B8C\", \"#C47735\"), ylab = \"Number of students\",\n        legend.text = TRUE, args.legend = list(x = \"top\", horiz = TRUE, bty = \"n\"))\n\n\n\nWithin each country, one bar per gender: easy to compare the two groups.\nBar heights are counts, so a larger country has taller bars overall."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#line-chart-change-over-time",
+    "href": "slides/02-1-data-tables-and-charts.html#line-chart-change-over-time",
+    "title": "Data, tables and charts",
+    "section": "Line chart: change over time",
+    "text": "Line chart: change over time\nA line chart joins observations in time order. Time goes on the horizontal axis.\n\nplot(AirPassengers, type = \"o\", pch = 16, cex = 0.4, col = \"#595959\",\n     xlab = \"Year\", ylab = \"Passengers (thousands)\")\n\n\nMonthly airline passengers, 1949–1960 (R’s built-in AirPassengers): an upward trend with a peak every summer. Never join unordered categories with a line."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#charts-for-numerical-data-dot-plot-and-histogram",
+    "href": "slides/02-1-data-tables-and-charts.html#charts-for-numerical-data-dot-plot-and-histogram",
+    "title": "Data, tables and charts",
+    "section": "Charts for numerical data: dot plot and histogram",
+    "text": "Charts for numerical data: dot plot and histogram\n\npar(mfrow = c(1, 2), mar = c(4, 4, 2, 1))\nstripchart(head(students$age, 30), method = \"stack\", offset = 0.7, pch = 16,\n           xlab = \"Age (years)\", main = \"Dot plot: first 30 ages\")\nhist(students$age, breaks = seq(17.5, 64.5, by = 1), col = \"#356B8C\",\n     xlab = \"Age (years)\", main = \"Histogram: all 8,239 ages\")\n\n\n\nDot plot: one dot per observation; good for small datasets.\nHistogram: groups values into bins and shows the count in each; works for any size."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#reading-a-histogram-shape",
+    "href": "slides/02-1-data-tables-and-charts.html#reading-a-histogram-shape",
+    "title": "Data, tables and charts",
+    "section": "Reading a histogram: shape",
+    "text": "Reading a histogram: shape\nA histogram shows the shape, centre, spread and any unusual values of a numerical variable.\n\n\n\n\n\n\n\nModes: one peak (unimodal), two (bimodal) or more (multimodal).\nSkewness: a long tail to the right (positive) or to the left (negative). The student ages are right-skewed.\nOutliers: values far from the rest. Investigate them; do not delete them automatically."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#scatter-plot-two-numerical-variables",
+    "href": "slides/02-1-data-tables-and-charts.html#scatter-plot-two-numerical-variables",
+    "title": "Data, tables and charts",
+    "section": "Scatter plot: two numerical variables",
+    "text": "Scatter plot: two numerical variables\n\n\n\nplot(students$height, students$weight,\n     pch = 16, col = \"#356B8C55\",\n     xlab = \"Height (cm)\", ylab = \"Weight (kg)\")\n\n\n\n\n\n\n\n\n\nEach point is one student: height across, weight up.\nLook for:\n\ndirection: positive or negative;\nform: straight line or curve;\nstrength: tight or scattered;\nunusual points.\n\nTaller students tend to weigh more: a strong positive relationship, slightly curved.\nAn association does not prove that one variable causes the other."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#summary",
+    "href": "slides/02-1-data-tables-and-charts.html#summary",
+    "title": "Data, tables and charts",
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\n\n\n\n\nData\nOne variable\nTwo variables\n\n\n\n\nCategorical\nfrequency table, bar chart, pie chart, Pareto chart\ncontingency table, side-by-side bar chart\n\n\nNumerical\ngrouped frequency table, dot plot, histogram\nscatter plot\n\n\nOver time\nline chart\n\n\n\n\n\nKnow the type and level of each variable before choosing a table or chart.\nHow the data were collected decides how far the results can be trusted.\nR: read.csv(), table(), prop.table(), cut(), addmargins(), barplot(), pie(), hist(), stripchart(), plot().\n\nFull explanations, more examples and all R code: Part 2 lecture notes"
   },
   {
     "objectID": "slides/03-probability-foundations.html#what-is-probability",
