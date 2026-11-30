@@ -109,8 +109,10 @@ that every staged file is linked, then uploads with `gh release` and moves the t
 source commit. `publish-course.py` runs it after the website, so both stay in step. The
 GitHub Actions workflow runs it with the built-in token (`GH_TOKEN`); locally it needs `gh auth login`.
 
-- To add or rename a downloadable file: edit `PARTS`, `CASES` or `ZIPS` in the script **and** the README
-  tables. `python3 scripts/publish-release.py --no-push` checks both agree without uploading.
+- The README "For students" tables are generated between the `STUDENT-LINKS` markers. After adding or renaming a
+  downloadable file, edit `PARTS`, `CASES`, `ZIPS` (and the title/label maps) in the script, run
+  `python3 scripts/publish-release.py --write-readme` and commit the README. The workflow fails on a stale
+  table. `--no-push` stages and checks without uploading.
 - Keep "latest" on this release: it is the only release, and the script passes `--latest`.
 - Slide export needs Chrome with `--window-size=1280,720`; without it Chrome 158 laid the deck out narrow.
 
