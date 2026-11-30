@@ -1,6 +1,52 @@
 # 307312 Applied Statistics
 
-[Open the student course](https://msfasha.github.io/307312-Applied-Statistics/).
+**[Open the course website](https://msfasha.github.io/307312-Applied-Statistics/)** (interactive slides and lessons).
+If your network blocks it, everything is also available from the links on this page.
+
+## For students
+
+Click a **PDF** to read it, or a **Notebook** to see its R code in the browser.
+PDFs and R code download when you click them.
+
+| Part | Slides (for class) | Lecture notes | Notebook | R code |
+|:--|:--|:--|:--|:--|
+| **1. Introduction to R** | — | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Lecture-notes.pdf) | [Notebook](lessons/01-introduction-to-r.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-R-code.R) |
+| **2. Descriptive statistics** | [2.1 Data, tables and charts](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2.1-Slides.pdf)<br>[2.2 Numerical measures](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2.2-Slides.pdf) | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Lecture-notes.pdf) | [Notebook](lessons/02-descriptive-statistics.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-R-code.R) |
+| **3. Probability foundations** | [Slides](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Slides.pdf) | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Lecture-notes.pdf) | [Notebook](lessons/03-probability-foundations.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-R-code.R) |
+| **4. Statistical inference and estimation** | [4.1 Inference and estimation](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.1-Slides.pdf)<br>[4.2 Hypothesis testing](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.2-Slides.pdf)<br>[4.3 Regression](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.3-Slides.pdf) | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4-Lecture-notes.pdf) | [Notebook](lessons/04-statistical-inference-and-estimation.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4-R-code.R) |
+
+### Extended cases and applications
+
+| Case | Notes | Notebook | R code |
+|:--|:--|:--|:--|
+| Extended Case 1 — Springville Herald | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-01-springville-herald.pdf) | [Notebook](extended-cases/case-01-springville-herald.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-01-springville-herald.R) |
+| Extended Case 2 — Oxford Cereal | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-02-oxford-cereal.pdf) | [Notebook](extended-cases/case-02-oxford-cereal.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-02-oxford-cereal.R) |
+| Extended Case 3 — BLK Retail Display | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-03-retail-display.pdf) | [Notebook](extended-cases/case-03-retail-display.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-03-retail-display.R) |
+| Extended Case 4 — Perfect Parachute | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-04-perfect-parachute.pdf) | [Notebook](extended-cases/case-04-perfect-parachute.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-04-perfect-parachute.R) |
+| Extended Case 5 — Mountain States Potato | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-05-mountain-states-potato.pdf) | [Notebook](extended-cases/case-05-mountain-states-potato.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-05-mountain-states-potato.R) |
+| Extended Case 6 — Harnswell Quality | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-06-harnswell-quality.pdf) | [Notebook](extended-cases/case-06-harnswell-quality.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/case-06-harnswell-quality.R) |
+| Practical 1 — Superstore product mix | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/practical-01-categorical-business-data.pdf) | [Notebook](extended-cases/superstore/practical-01-categorical-business-data.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/practical-01-categorical-business-data.R) |
+| Practical 2 — Superstore order size | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/practical-02-numerical-business-data.pdf) | [Notebook](extended-cases/superstore/practical-02-numerical-business-data.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/practical-02-numerical-business-data.R) |
+| Practical 3 — Superstore discounts and profit | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/practical-03-association-and-groups.pdf) | [Notebook](extended-cases/superstore/practical-03-association-and-groups.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/practical-03-association-and-groups.R) |
+
+### Downloads
+
+- [Complete course project (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/applied-statistics-positron.zip): every notebook, R script and data file, ready to run.
+- [All lecture notes as PDFs (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/applied-statistics-pdfs.zip)
+- [Data files](data/): the CSV files used in the course.
+
+### Run the R code on your computer
+
+1. Install R, Quarto and Positron.
+2. Download the [complete course project](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/applied-statistics-positron.zip) and extract it.
+3. In Positron choose **File > Open Folder** and open the extracted folder (the one containing `data/`).
+4. Open a notebook and run its cells from the top.
+
+---
+
+## For instructors and maintainers
+
+The sections below are course-source notes. Students do not need them.
 
 ## Course material
 
@@ -61,6 +107,7 @@ assumptions and distinguish an estimate, a probability and a causal conclusion.
 - `python3 scripts/build-course.py`: check and build all thirteen documents, PDFs and both bundles locally.
 - `python3 scripts/publish-course.py`: build and deploy the current committed source.
 - `python3 scripts/verify-live-course.py`: verify the release and actual download bytes.
+- `python3 scripts/publish-release.py`: attach the student downloads to the `materials` release (the README links point there).
 - See [PUBLISHING.md](PUBLISHING.md) for the workflow, exclusions and download policy.
 
 The public source repository can contain course-authored instructor notes; this

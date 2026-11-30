@@ -94,19 +94,25 @@ a fact, number or notation that a deck also shows, update the deck by hand. Deck
 chunks run during the website render and read data from `data/`. Check every slide
 for overflow after editing: print with `?print-pdf` in headless Chrome and inspect.
 
-## Student materials repository (when GitHub Pages is blocked)
+## Student downloads (GitHub Release, for networks that block GitHub Pages)
 
-Some university networks block `msfasha.github.io` but not github.com.
-`scripts/publish-materials.py` copies the student-facing outputs of the verified
-build into <https://github.com/msfasha/307312-Applied-Statistics-Materials>: one
-folder per part (slides PDF, lecture-notes PDF, notebook, R script), the extended
-cases, both ZIPs, the published data and a README index whose links are checked.
-It exports each slide deck to PDF and rejects a deck whose page count differs
-from its slide count. `publish-course.py` runs it after publishing the website,
-so both stay in step; GitHub Pages remains the main site. The materials repository
-is a generated artifact: each run replaces its single commit (forced push) so
-regenerated PDFs do not accumulate history. Never edit it by hand. In GitHub
-Actions the step is skipped (no token for the second repository); run it locally.
+Some university networks block `msfasha.github.io` but not github.com. `README.md` is the
+student front door: tables of links to every PDF, R script and ZIP, plus the notebooks
+(linked from the repository, where GitHub renders them). The downloadable files are
+attached to one rolling release, tag `materials`, and the README links use
+`releases/latest/download/<file>`. There is no second repository and no generated file in git.
+
+`scripts/publish-release.py` copies the verified build outputs into one flat folder
+(`_build/release`), exports each slide deck to PDF (it rejects a deck whose page count differs
+from its slide count), checks that every release link in `README.md` names a staged file and
+that every staged file is linked, then uploads with `gh release` and moves the tag to the
+source commit. `publish-course.py` runs it after the website, so both stay in step. The
+GitHub Actions workflow runs it with the built-in token (`GH_TOKEN`); locally it needs `gh auth login`.
+
+- To add or rename a downloadable file: edit `PARTS`, `CASES` or `ZIPS` in the script **and** the README
+  tables. `python3 scripts/publish-release.py --no-push` checks both agree without uploading.
+- Keep "latest" on this release: it is the only release, and the script passes `--latest`.
+- Slide export needs Chrome with `--window-size=1280,720`; without it Chrome 158 laid the deck out narrow.
 
 ## Downloads
 

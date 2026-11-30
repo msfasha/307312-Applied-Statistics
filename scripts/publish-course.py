@@ -30,5 +30,5 @@ with tempfile.TemporaryDirectory(prefix='307312-pages-') as temp:
         print('Published source commit:',source)
         print('Website: https://msfasha.github.io/307312-Applied-Statistics/')
     finally:run('git','worktree','remove','--force',str(checkout))
-# github.com stays reachable where GitHub Pages is blocked: refresh the clean student-materials repository too.
-subprocess.run(['python3', str(ROOT/'scripts/publish-materials.py')], cwd=ROOT, check=True)
+# github.com stays reachable where GitHub Pages is blocked: attach the student downloads to the GitHub release too.
+subprocess.run(['python3', str(ROOT/'scripts/publish-release.py')], cwd=ROOT, check=True)
