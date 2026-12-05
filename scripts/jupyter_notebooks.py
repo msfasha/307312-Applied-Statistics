@@ -56,6 +56,50 @@ def expand_includes(name, text, sources, stack=()):
     return re.sub(r'{{<\s*include\s+([^\s]+)\s*>}}', include, text)
 
 
+def portable_probability_cell(cell, name):
+    """Store illustrations in the notebook and color plain headings with MathJax."""
+    import base64
+    import html
+    import io
+    from PIL import Image
+
+    attachments = {}
+    def attach(key, mime, data, label):
+        attachments[key] = {mime: base64.b64encode(data).decode('ascii')}
+        return f'![{label}](attachment:{key})'
+
+    def illustration(match):
+        tag = match[0]
+        src = re.search(r'\bsrc="([^"]+)"', tag)
+        if not src or ':' in src[1]:
+            return tag
+        path = (ROOT / name).parent / html.unescape(src[1])
+        label = re.search(r'(?:data-fig-alt|alt)="([^"]+)"', tag)
+        label = html.unescape(label[1]) if label else path.stem
+        if path.suffix.lower() == '.svg':
+            return attach(path.name, 'image/svg+xml', path.read_bytes(), label)
+        with Image.open(path) as img:
+            width = re.search(r'\bwidth="(\d+)"', tag)
+            limit = int(width[1]) if width else 480
+            if 'slide-35-graphic' not in path.name:
+                img.thumbnail((limit, 480), Image.Resampling.LANCZOS)
+            buf = io.BytesIO()
+            img.save(buf, format='PNG')
+        return attach(path.stem + '.png', 'image/png', buf.getvalue(), label)
+
+    body = re.sub(r'<img\b[^>]*>', illustration, cell_text(cell))
+    def heading(match):
+        title = match[2]
+        if re.fullmatch(r"[\w .,?!()’'–—-]+", title):
+            return match[1] + r' $\color{#7a1f3d}{\text{' + title + '}}$'
+        return match[0]
+    body = re.sub(r'^(#{1,6}) <span style="color:#7a1f3d">(.+?)</span>$',
+                  heading, body, flags=re.M)
+    cell['source'] = body.splitlines(True)
+    if attachments:
+        cell['attachments'] = attachments
+
+
 def notebook(name, sources):
     original = sources[name]
     match = re.match(r'\A---\n(.*?)\n---\n', original, re.S)
@@ -81,6 +125,25 @@ def notebook(name, sources):
         converted = subprocess.run(
             ['quarto', 'pandoc', '--from=markdown', '--to=gfm+tex_math_dollars', '--wrap=none'],
             input=source, text=True, capture_output=True, check=True).stdout
+        # Jupyter renders display equations inside dollar delimiters.
+        converted = re.sub(r'^``` *math\n(.*?)\n```$', 
+                           lambda m: '\n$$\n' + m[1] + '\n$$\n', converted,
+                           flags=re.M | re.S)
+        converted = re.sub(r'^(#{1,6}) (.+)$',
+                           r'\1 <span style="color:#7a1f3d">\2</span>',
+                           converted, flags=re.M)
+        def size_figure(match):
+            tag = match[0]
+            width = re.search(r'\bwidth="(\d+)(?:px)?"', tag)
+            percent = re.search(r'width:\s*([\d.]+)%', tag)
+            pixels = min(480, int(width[1])) if width else 480
+            if percent:
+                pixels = min(pixels, round(7 * float(percent[1])))
+            tag = re.sub(r'\swidth="[^"]*"|\sheight="[^"]*"', '', tag)
+            tag = re.sub(r'width:\s*[\d.]+%', f'width:{pixels}px', tag)
+            return re.sub(r'^<(img|svg)\b', rf'<\1 width="{pixels}"', tag)
+
+        converted = re.sub(r'<(?:img|svg)\b[^>]*>', size_figure, converted)
         if not converted.strip():
             return None
         # Teaching navigation opens the published material rather than
@@ -117,7 +180,7 @@ def notebook(name, sources):
 
     # Keep presentation YAML out of students' reading cells.
     title = config.get('title', Path(name).stem)
-    intro = (f'# {title}\n\n'
+    intro = (f'# <span style="color:#7a1f3d">{title}</span>\n\n' 
              'R Jupyter version of the course material. Select an **R** kernel in Positron '
              'and run cells from top to bottom, starting with the setup cell. '
              'Keep the complete course folder, data and images together.\n\n'
@@ -126,6 +189,10 @@ def notebook(name, sources):
     cells = [dict(cell_type='markdown', metadata={}, source=intro.splitlines(True)),
              dict(cell_type='code', metadata={'tags': ['course-root-setup']},
                   source=SETUP.splitlines(True), execution_count=None, outputs=[]), *cells]
+    if Path(name).stem == '03-probability-foundations':
+        for cell in cells:
+            if cell['cell_type'] == 'markdown':
+                portable_probability_cell(cell, name)
     actual = []
     for i, cell in enumerate(cells):
         if cell['cell_type'] == 'code':
