@@ -214,11 +214,10 @@
 </section>
 <section id="business-case-estimating-from-sampled-orders" class="slide level2">
 <h2>Business case: estimating from sampled orders</h2>
-<p>A retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval.</p>
-</section>
-<section id="statistical-inference" class="slide level2">
-<h2>Statistical inference</h2>
+<p>A retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval. ## Statistical inference</p>
 <p><strong>Inferential statistics</strong> draws conclusions about a <strong>population</strong> from a <strong>sample</strong>.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -255,7 +254,10 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Three main tools:</strong> estimation, hypothesis testing and regression. ::: ::: {.column width=“45%”} <img data-src="../assets/inferential-statistics/part-01-slide-03-graphic-02.png" style="width:100.0%" alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"></p>
+<p><strong>Three main tools:</strong> estimation, hypothesis testing and regression.</p>
+</div><div class="column" style="width:45%;">
+<p><img data-src="../assets/inferential-statistics/part-01-slide-03-graphic-02.png" style="width:100.0%" alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"></p>
+</div></div>
 </section>
 <section id="sampling-distribution-and-standard-error" class="slide level2">
 <h2>Sampling distribution and standard error</h2>
@@ -291,10 +293,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Sample size vs repetitions:</strong> <span class="math inline">\(n\)</span> is the number of observations in <em>one</em> sample. Repeating the sampling many times only shows the sampling distribution more clearly.</p>
-</section>
-<section id="the-central-limit-theorem" class="slide level2">
-<h2>The Central Limit Theorem</h2>
+<p><strong>Sample size vs repetitions:</strong> <span class="math inline">\(n\)</span> is the number of observations in <em>one</em> sample. Repeating the sampling many times only shows the sampling distribution more clearly. ## The Central Limit Theorem</p>
 <p>For independent observations with mean <span class="math inline">\(\mu\)</span> and standard deviation <span class="math inline">\(\sigma\)</span>:</p>
 <blockquote>
 <p>As the sample size <span class="math inline">\(n\)</span> grows, the sample mean <span class="math inline">\(\bar{X}\)</span> becomes approximately <strong>normal</strong>, with mean <span class="math inline">\(\mu\)</span> and standard error <span class="math inline">\(\sigma/\sqrt{n}\)</span>, <strong>whatever the shape of the population</strong>.</p>
@@ -303,11 +302,8 @@
 <li>It is about the distribution of <strong>sample means</strong>, not individual observations.</li>
 <li>There is no universal “large enough” <span class="math inline">\(n\)</span>. Strong skewness or extreme values need a larger <span class="math inline">\(n\)</span>.</li>
 <li>If the population is already normal, <span class="math inline">\(\bar{X}\)</span> is exactly normal for every <span class="math inline">\(n\)</span>.</li>
-<li>This is why the normal distribution appears in confidence intervals and tests for means.</li>
+<li>This is why the normal distribution appears in confidence intervals and tests for means. ## Try it in R: the CLT</li>
 </ul>
-</section>
-<section id="try-it-in-r-the-clt" class="slide level2">
-<h2>Try it in R: the CLT</h2>
 <p>Start with a strongly skewed population and look at sample means for <span class="math inline">\(n = 2\)</span>, <span class="math inline">\(10\)</span> and <span class="math inline">\(50\)</span>.</p>
 <p>As <span class="math inline">\(n\)</span> grows, the histogram becomes symmetric and narrower, and the normal curve fits better.</p>
 </section>
@@ -327,10 +323,7 @@
 <img data-src="04-1-inference-and-estimation_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
 <section id="business-case-communicating-estimate-uncertainty" class="slide level2">
 <h2>Business case: communicating estimate uncertainty</h2>
-<p>A business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee.</p>
-</section>
-<section id="point-and-interval-estimates" class="slide level2">
-<h2>Point and interval estimates</h2>
+<p>A business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee. ## Point and interval estimates</p>
 <p><strong>Question:</strong> what is the mean weight of all students at the university? We weigh a random sample of 50.</p>
 <ul>
 <li><strong>Point estimate:</strong> one number, the sample mean, e.g.&nbsp;<span class="math inline">\(\bar{x}=73.16\)</span> kg.</li>
@@ -338,10 +331,7 @@
 <li><strong>Interval estimate (confidence interval):</strong> a range of plausible values for <span class="math inline">\(\mu\)</span>.</li>
 </ul>
 
-<img data-src="../assets/inferential-statistics/part-02-slide-09-graphic-02.png" class="quarto-figure quarto-figure-center r-stretch" style="width:50.0%" alt="Normal curve with a 95% confidence interval from the lower limit x-bar minus 1.96 s over root n to the upper limit x-bar plus 1.96 s over root n"><p><span class="math display">\[\text{CI} = \text{point estimate} \pm \text{margin of error} = \bar{x} \pm z\,\frac{\sigma}{\sqrt{n}}\]</span></p>
-</section>
-<section id="confidence-level-and-significance-level" class="slide level2">
-<h2>Confidence level and significance level</h2>
+<img data-src="../assets/inferential-statistics/part-02-slide-09-graphic-02.png" class="quarto-figure quarto-figure-center r-stretch" style="width:50.0%" alt="Normal curve with a 95% confidence interval from the lower limit x-bar minus 1.96 s over root n to the upper limit x-bar plus 1.96 s over root n"><p><span class="math display">\[\text{CI} = \text{point estimate} \pm \text{margin of error} = \bar{x} \pm z\,\frac{\sigma}{\sqrt{n}}\]</span> ## Confidence level and significance level</p>
 <p><span class="math display">\[\text{confidence level} = 1-\alpha\]</span></p>
 <table class="caption-top">
 <thead>
@@ -376,11 +366,8 @@
 <p><strong>Meaning of 95% confidence:</strong> if we took many samples and built an interval from each, about 95% of those intervals would contain the true <span class="math inline">\(\mu\)</span>.</p>
 <ul>
 <li>It describes the <strong>method in the long run</strong>, not a 95% chance for one particular interval.</li>
-<li>Higher confidence means a <strong>wider</strong> interval.</li>
+<li>Higher confidence means a <strong>wider</strong> interval. ## Example: confidence interval with <span class="math inline">\(z\)</span></li>
 </ul>
-</section>
-<section id="example-confidence-interval-with-z" class="slide level2">
-<h2>Example: confidence interval with <span class="math inline">\(z\)</span></h2>
 <p>Sample of <span class="math inline">\(n=50\)</span> students, mean weight <span class="math inline">\(\bar{x}=73.16\)</span> kg, population SD <span class="math inline">\(\sigma=8.63\)</span> (treated as known). Find the <strong>90%</strong> CI.</p>
 <ol type="1">
 <li>90% leaves 5% in each tail: <span class="math inline">\(z=1.645\)</span></li>
@@ -403,6 +390,8 @@
 <section id="the-t-distribution" class="slide level2">
 <h2>The t distribution</h2>
 <p>In practice <span class="math inline">\(\sigma\)</span> is <strong>unknown</strong>, so we use the sample SD <span class="math inline">\(s\)</span>. This adds uncertainty, and the <span class="math inline">\(t\)</span> distribution allows for it.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <ul>
 <li>Bell-shaped and symmetric, like <span class="math inline">\(z\)</span>, but with <strong>heavier tails</strong>.</li>
 <li>Its shape depends on the <strong>degrees of freedom</strong>, <span class="math inline">\(df=n-1\)</span>.</li>
@@ -411,8 +400,11 @@
 </ul>
 <p><span class="math display">\[\bar{x} \pm t_{df}\,\frac{s}{\sqrt{n}}\]</span></p>
 <ul>
-<li>R: <code>qt(0.95, df = 19)</code> gives the 90% critical value for <span class="math inline">\(n=20\)</span>: <strong>1.729</strong>. ::: ::: {.column width=“45%”} <img data-src="../assets/inferential-statistics/part-02-slide-20-graphic-02.png" style="width:100.0%" alt="The t distribution is lower in the centre and has heavier tails than the z distribution"></li>
+<li>R: <code>qt(0.95, df = 19)</code> gives the 90% critical value for <span class="math inline">\(n=20\)</span>: <strong>1.729</strong>.</li>
 </ul>
+</div><div class="column" style="width:45%;">
+<p><img data-src="../assets/inferential-statistics/part-02-slide-20-graphic-02.png" style="width:100.0%" alt="The t distribution is lower in the centre and has heavier tails than the z distribution"></p>
+</div></div>
 </section>
 <section id="example-confidence-interval-with-t" class="slide level2">
 <h2>Example: confidence interval with <span class="math inline">\(t\)</span></h2>

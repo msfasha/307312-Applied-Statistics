@@ -245,25 +245,64 @@
 <li><strong>Population:</strong> all the items we are interested in (people, products, transactions, branches…).</li>
 <li><strong>Sample:</strong> the subset of the population that we actually observe.</li>
 </ul>
-<p><strong>This part:</strong> descriptive statistics. Inference comes in Parts 3 and 4.</p>
-</section>
-<section id="types-of-data-and-levels-of-measurement" class="slide level2">
-<h2>Types of data and levels of measurement</h2>
+<p><strong>This part:</strong> descriptive statistics. Inference comes in Parts 3 and 4. ## Types of data and levels of measurement</p>
+<div class="columns">
+<div class="column" style="width:45%;">
 <p><strong>Categorical (qualitative):</strong> groups or labels.<br> Car brand; yes/no answers.</p>
 <p><strong>Numerical (quantitative):</strong> numbers we can measure.</p>
 <ul>
 <li><strong>Discrete:</strong> counted values, such as the number of children.</li>
-<li><strong>Continuous:</strong> measured on a scale, such as weight or height. ::: ::: {.column width=“55%”} | Level | Type | Order? | True zero? | Example | |:–|:–|:–:|:–:|:–| | <strong>Nominal</strong> | categorical | no | no | season, country | | <strong>Ordinal</strong> | categorical | yes | no | meal rating: poor … delicious | | <strong>Interval</strong> | numerical | yes | no | temperature in °C | | <strong>Ratio</strong> | numerical | yes | yes | height, income, kelvin |</li>
+<li><strong>Continuous:</strong> measured on a scale, such as weight or height.</li>
 </ul>
+</div><div class="column" style="width:55%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Level</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: center;">Order?</th>
+<th style="text-align: center;">True zero?</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nominal</strong></td>
+<td style="text-align: left;">categorical</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: left;">season, country</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Ordinal</strong></td>
+<td style="text-align: left;">categorical</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: left;">meal rating: poor … delicious</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Interval</strong></td>
+<td style="text-align: left;">numerical</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: left;">temperature in °C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Ratio</strong></td>
+<td style="text-align: left;">numerical</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">height, income, kelvin</td>
+</tr>
+</tbody>
+</table>
+</div></div>
 <p><strong>Why it matters:</strong> the type and level decide</p>
 <ul>
 <li>which <strong>chart</strong> fits (bar chart for categories, histogram for numbers);</li>
 <li>which <strong>summary</strong> makes sense (no mean of countries; ratios such as “twice as tall” only on a ratio scale);</li>
-<li>which <strong>test</strong> to use later (chi-square for categories, t-test or ANOVA for numbers).</li>
+<li>which <strong>test</strong> to use later (chi-square for categories, t-test or ANOVA for numbers). ## Collecting data</li>
 </ul>
-</section>
-<section id="collecting-data" class="slide level2">
-<h2>Collecting data</h2>
 <p><strong>Before summarising data, ask how they were obtained.</strong></p>
 <ul>
 <li><strong>Primary data:</strong> collected for the current study (a new customer survey). Fits the question, but costs time and money.</li>
@@ -305,10 +344,7 @@
 </tr>
 </tbody>
 </table>
-<p>Only a randomised experiment supports cause-and-effect claims; an association in routine data does not.</p>
-</section>
-<section id="census-sample-and-sampling-methods" class="slide level2">
-<h2>Census, sample and sampling methods</h2>
+<p>Only a randomised experiment supports cause-and-effect claims; an association in routine data does not. ## Census, sample and sampling methods</p>
 <ul>
 <li><strong>Census:</strong> data from every unit. <strong>Sample:</strong> a selected subset. <strong>Sampling frame:</strong> the list we select from.</li>
 <li>Eligible population → frame → selected sample → respondents: these need not be the same people.</li>
@@ -354,10 +390,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Probability samples</strong> give every unit a known chance of selection. A large opt-in sample is still not a probability sample.</p>
-</section>
-<section id="four-sources-of-survey-error" class="slide level2">
-<h2>Four sources of survey error</h2>
+<p><strong>Probability samples</strong> give every unit a known chance of selection. A large opt-in sample is still not a probability sample. ## Four sources of survey error</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -396,15 +429,9 @@
 </table>
 <ul>
 <li>Coverage, nonresponse and measurement errors are <strong>non-sampling errors</strong>: they affect a census too.</li>
-<li>Fix them with a good frame, reminders and alternative modes, neutral questions and a <strong>pilot</strong> before launch.</li>
+<li>Fix them with a good frame, reminders and alternative modes, neutral questions and a <strong>pilot</strong> before launch. ## Business case: a retailer’s sales records</li>
 </ul>
-</section>
-<section id="business-case-a-retailers-sales-records" class="slide level2">
-<h2>Business case: a retailer’s sales records</h2>
-<p>A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table.</p>
-</section>
-<section id="the-student-dataset" class="slide level2">
-<h2>The student dataset</h2>
+<p>A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table. ## The student dataset</p>
 <p>8,239 records of students: <strong>gender, age, height, weight, country, major</strong>.</p>
 <ul>
 <li>Categorical: <code>gender</code>, <code>country</code>, <code>major</code>. Numerical: <code>age</code> (years), <code>height</code> (cm), <code>weight</code> (kg).</li>
@@ -520,10 +547,7 @@
 </section>
 <section id="business-case-comparing-product-categories" class="slide level2">
 <h2>Business case: comparing product categories</h2>
-<p>A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer.</p>
-</section>
-<section id="charts-for-categorical-data-bar-and-pie" class="slide level2">
-<h2>Charts for categorical data: bar and pie</h2>
+<p>A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer. ## Charts for categorical data: bar and pie</p>
 <ul>
 <li><strong>Bar chart:</strong> bar length is proportional to the count; best for comparing categories.</li>
 <li><strong>Pie chart:</strong> slices show shares of a whole; similar slices are hard to compare, so give the table too.</li>
@@ -543,8 +567,8 @@
 <p>A <strong>Pareto chart</strong> sorts the bars from largest to smallest and adds a line for the <strong>cumulative percentage</strong>. It shows which few categories account for most of the total.</p>
 <p>Italy, Other and UK: about <strong>89%</strong> of the students.</p>
 </section>
-<section id="r-pareto-chart" class="slide level2">
-<h2>R: Pareto chart</h2>
+<section id="r-pareto-chart-1" class="slide level2">
+<h2>R: Pareto chart (1)</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">sort</span>(country_counts,</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>               <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
@@ -558,6 +582,9 @@
 <span id="cb12-10"><a aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">4</span>, <span class="at">at =</span> <span class="fu">seq</span>(<span class="dv">0</span>, top, <span class="at">length.out =</span> <span class="dv">5</span>),</span>
 <span id="cb12-11"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">labels =</span> <span class="fu">paste0</span>(<span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">25</span>), <span class="st">"%"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="r-pareto-chart-2" class="slide level2">
+<h2>R: Pareto chart (2)</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(cum_pct, <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -565,6 +592,9 @@
   33.9   66.6   88.9   96.0  100.0 </code></pre>
 </div>
 </div>
+</section>
+<section id="r-pareto-chart-3" class="slide level2">
+<h2>R: Pareto chart (3)</h2>
 
 <img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" width="576"></section>
 <section id="side-by-side-bar-chart-two-categorical-variables" class="slide level2">
@@ -598,10 +628,7 @@
 <img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" width="864"></section>
 <section id="business-case-the-shape-of-order-line-sales" class="slide level2">
 <h2>Business case: the shape of order-line sales</h2>
-<p>An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set.</p>
-</section>
-<section id="charts-for-numerical-data-dot-plot-and-histogram" class="slide level2">
-<h2>Charts for numerical data: dot plot and histogram</h2>
+<p>An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set. ## Charts for numerical data: dot plot and histogram</p>
 <ul>
 <li><strong>Dot plot:</strong> one dot per observation; good for small datasets.</li>
 <li><strong>Histogram:</strong> groups values into <strong>bins</strong> and shows the count in each; works for any size.</li>
@@ -621,19 +648,18 @@
 <section id="reading-a-histogram-shape" class="slide level2">
 <h2>Reading a histogram: shape</h2>
 <p>A histogram shows the <strong>shape, centre, spread</strong> and any <strong>unusual values</strong> of a numerical variable.</p>
-<p><img data-src="../assets/descriptive-statistics/slide-30-graphic-02.png" style="width:100.0%" alt="Unimodal, bimodal and multimodal histograms"> ::: ::: {.column width=“50%”} <img data-src="../assets/descriptive-statistics/slide-31-graphic-02.png" style="width:100.0%" alt="Symmetric, positively skewed and negatively skewed histograms"></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="../assets/descriptive-statistics/slide-30-graphic-02.png" style="width:100.0%" alt="Unimodal, bimodal and multimodal histograms"></p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="../assets/descriptive-statistics/slide-31-graphic-02.png" style="width:100.0%" alt="Symmetric, positively skewed and negatively skewed histograms"></p>
+</div></div>
 <ul>
 <li><strong>Modes:</strong> one peak (unimodal), two (bimodal) or more (multimodal).</li>
 <li><strong>Skewness:</strong> a long tail to the right (positive) or to the left (negative). The student ages are <strong>right-skewed</strong>.</li>
-<li><strong>Outliers:</strong> values far from the rest. Investigate them; do not delete them automatically.</li>
+<li><strong>Outliers:</strong> values far from the rest. Investigate them; do not delete them automatically. ## Business case: discount and sales</li>
 </ul>
-</section>
-<section id="business-case-discount-and-sales" class="slide level2">
-<h2>Business case: discount and sales</h2>
-<p>An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change.</p>
-</section>
-<section id="scatter-plot-two-numerical-variables" class="slide level2">
-<h2>Scatter plot: two numerical variables</h2>
+<p>An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change. ## Scatter plot: two numerical variables</p>
 <p>Each point is one student: height across, weight up.</p>
 <p>Look for:</p>
 <ul>

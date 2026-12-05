@@ -250,17 +250,18 @@
 </tr>
 </tbody>
 </table>
-<p>This lesson mostly uses the <strong>empirical</strong> approach: <span class="math inline">\(P=\dfrac{X}{T}=\dfrac{\text{ways the event occurs}}{\text{total outcomes}}\)</span>.</p>
-</section>
-<section id="sample-space-and-events" class="slide level2">
-<h2>Sample space and events</h2>
+<p>This lesson mostly uses the <strong>empirical</strong> approach: <span class="math inline">\(P=\dfrac{X}{T}=\dfrac{\text{ways the event occurs}}{\text{total outcomes}}\)</span>. ## Sample space and events</p>
 <p><strong>Random experiment:</strong> select <strong>one household at random</strong> from 1,000 surveyed households.</p>
+<div class="columns">
+<div class="column" style="width:52%;">
 <ul>
 <li><strong>Outcome:</strong> one possible result (one household).</li>
 <li><strong>Sample space:</strong> the set of all possible outcomes (the 1,000 households). 1,000 is the <em>sample size</em>.</li>
 <li><strong>Event:</strong> a subset of the sample space, e.g.&nbsp;the 250 households that planned to purchase.</li>
-<li><strong>Complement:</strong> “not planned” is everything not in “planned” (the textbook uses letters and a prime: <span class="math inline">\(A'\)</span>). ::: ::: {.column width=“48%”} <strong>Table 4.1</strong> Big-screen TV survey</li>
+<li><strong>Complement:</strong> “not planned” is everything not in “planned” (the textbook uses letters and a prime: <span class="math inline">\(A'\)</span>).</li>
 </ul>
+</div><div class="column" style="width:48%;">
+<p><strong>Table 4.1</strong> Big-screen TV survey</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -292,6 +293,7 @@
 </tbody>
 </table>
 <p>Events: <strong>planned</strong> = planned to purchase, <strong>purchased</strong> = actually purchased.</p>
+</div></div>
 </section>
 <section id="marginal-joint-and-or" class="slide level2">
 <h2>Marginal, joint and “or”</h2>
@@ -304,12 +306,8 @@
 <div class="fragment">
 <ul>
 <li><strong>Mutually exclusive:</strong> cannot both occur (“planned” and “not planned”).</li>
-<li><strong>Collectively exhaustive:</strong> one of them must occur (“planned” and “not planned” again).</li>
+<li><strong>Collectively exhaustive:</strong> one of them must occur (“planned” and “not planned” again). ## Conditional probability and independence</li>
 </ul>
-</div>
-</section>
-<section id="conditional-probability-and-independence" class="slide level2">
-<h2>Conditional probability and independence</h2>
 <p><strong>Conditional probability:</strong> the chance of <em>purchased</em> given <em>planned</em>. Keep only the 250 planners.</p>
 <p><span class="math display">\[P(\text{purchased}\mid\text{planned})=\frac{P(\text{planned and purchased})}{P(\text{planned})}=\frac{0.20}{0.25}=0.80\]</span></p>
 <table class="caption-top" style="width:100%;">
@@ -351,12 +349,10 @@
 <ul>
 <li><strong>Independent</strong> events: <span class="math inline">\(P(\text{purchased}\mid\text{planned})=P(\text{purchased})\)</span>. Here <span class="math inline">\(0.80\neq0.30\)</span>, so planning and buying are <strong>dependent</strong>.</li>
 <li><strong>General rule:</strong> <span class="math inline">\(P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased}\mid\text{planned})\)</span>.</li>
-<li>Only for independent events does it become <span class="math inline">\(P(\text{planned})\,P(\text{purchased})\)</span>.</li>
+<li>Only for independent events does it become <span class="math inline">\(P(\text{planned})\,P(\text{purchased})\)</span>. ## Try it in R: the TV survey</li>
 </ul>
-</section>
-<section id="try-it-in-r-the-tv-survey" class="slide level2">
-<h2>Try it in R: the TV survey</h2>
 <p><code>matrix()</code> stores the table; <code>sum(survey["yes", ])</code> adds a row, <code>sum(survey[, "yes"])</code> adds a column.</p>
+</div>
 </section>
 <section id="r-try-it-in-r-the-tv-survey" class="slide level2">
 <h2>R: Try it in R: the TV survey</h2>
@@ -432,11 +428,8 @@
 <p><strong>Summary numbers</strong></p>
 <ul>
 <li>Expected value (mean): <span class="math inline">\(E(X)=\mu=\sum x\,P(x)\)</span>, a probability-weighted average.</li>
-<li>Variance: <span class="math inline">\(\sigma^2=\sum (x-\mu)^2P(x)\)</span>; standard deviation <span class="math inline">\(\sigma=\sqrt{\sigma^2}\)</span>.</li>
+<li>Variance: <span class="math inline">\(\sigma^2=\sum (x-\mu)^2P(x)\)</span>; standard deviation <span class="math inline">\(\sigma=\sqrt{\sigma^2}\)</span>. ## Example: mortgages approved per week</li>
 </ul>
-</section>
-<section id="example-mortgages-approved-per-week" class="slide level2">
-<h2>Example: mortgages approved per week</h2>
 <p><span class="math inline">\(X\)</span> = number of home mortgages approved per week at a bank branch (textbook Table 5.1).</p>
 <table class="caption-top">
 <thead>
@@ -552,19 +545,13 @@
 </tr>
 </tbody>
 </table>
-<p>R uses the same four prefixes for each distribution: <strong><code>d</code></strong> gives a probability for a discrete model or a density for a continuous model; <strong><code>p</code></strong> gives a cumulative probability; <strong><code>q</code></strong> finds a quantile; and <strong><code>r</code></strong> generates random values. Set <code>lower.tail = FALSE</code> in a <code>p</code> function to get the probability above the cutoff.</p>
-</section>
-<section id="business-case-an-equally-likely-store-draw" class="slide level2">
-<h2>Business case: an equally likely store draw</h2>
-<p>A retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data.</p>
-</section>
-<section id="discrete-uniform-distribution" class="slide level2">
-<h2>Discrete uniform distribution</h2>
+<p>In R: <strong><code>d…</code></strong> gives <span class="math inline">\(P(X=x)\)</span> for discrete models (the density for continuous ones); <strong><code>p…</code></strong> gives <span class="math inline">\(P(X\le x)\)</span>; add <code>lower.tail = FALSE</code> for <span class="math inline">\(P(X&gt;x)\)</span>. ## Business case: an equally likely store draw</p>
+<p>A retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data. ## Discrete uniform distribution</p>
 <p>Every whole number from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span> is equally likely.</p>
 <ul>
 <li><strong>PMF:</strong> <span class="math inline">\(P(X=x)=\dfrac{1}{b-a+1}\)</span> for integers <span class="math inline">\(a\le x\le b\)</span>.</li>
 <li><strong>CDF:</strong> <span class="math inline">\(F(x)=P(X\le x)=\dfrac{\min(\max(\lfloor x\rfloor-a+1,0),b-a+1)}{b-a+1}\)</span>.</li>
-<li><strong>Mean:</strong> <span class="math inline">\(E(X)=\dfrac{a+b}{2}\)</span>. <strong>Variance:</strong> <span class="math inline">\(\operatorname{Var}(X)=\dfrac{(b-a+1)^2-1}{12}\)</span>.</li>
+<li><strong>Mean:</strong> <span class="math inline">\(E(X)=\dfrac{a+b}{2}\)</span>. <strong>Variance:</strong> <span class="math inline">\(\operatorname{Var}(X)=\dfrac{(b-a+1)^2-1}{12}\)</span>.$</li>
 </ul>
 <p><strong>Fair die</strong> (<span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=6\)</span>):</p>
 <ul>
@@ -591,51 +578,45 @@
 </section>
 <section id="business-case-defective-cars-in-a-monthly-batch" class="slide level2">
 <h2>Business case: defective cars in a monthly batch</h2>
-<p>A factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability.</p>
-</section>
-<section id="binomial-distribution" class="slide level2">
-<h2>Binomial distribution</h2>
+<p>A factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability. ## Binomial distribution</p>
 <p>Counts the <strong>successes in <span class="math inline">\(n\)</span> independent trials</strong>, each with the same success probability <span class="math inline">\(p\)</span>.</p>
 <p><span class="math display">\[P(X=x)=\binom{n}{x}p^x(1-p)^{n-x},\quad F(x)=P(X\le x)=\sum_{j=0}^{\lfloor x\rfloor}\binom{n}{j}p^j(1-p)^{n-j}\]</span></p>
 <p><span class="math display">\[E(X)=np,\qquad \operatorname{Var}(X)=np(1-p).\]</span></p>
 <ul>
 <li><span class="math inline">\(n\)</span> = number of trials, <span class="math inline">\(p\)</span> = success probability on each trial.</li>
 <li><span class="math inline">\(\binom{n}{x}\)</span> (“<span class="math inline">\(n\)</span> choose <span class="math inline">\(x\)</span>”) counts the ways to place <span class="math inline">\(x\)</span> successes among <span class="math inline">\(n\)</span> trials.</li>
-<li><strong>Example:</strong> 10 fair coin tosses, exactly 2 heads: <span class="math inline">\(\binom{10}{2}(0.5)^{10}=45/1024\approx0.044\)</span>.</li>
+<li><strong>Example:</strong> 10 fair coin tosses, exactly 2 heads: <span class="math inline">\(\binom{10}{2}(0.5)^{10}=45/1024\approx0.044\)</span>. ## Why the combination term?</li>
 </ul>
-</section>
-<section id="why-the-combination-term" class="slide level2">
-<h2>Why the combination term?</h2>
 <p>Toss a fair coin three times. Each of the 8 sequences has probability <span class="math inline">\(1/8\)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img data-src="../assets/inferential-statistics/binomial-three-toss-arrangements.svg" class="quarto-figure quarto-figure-center" alt="Eight equally likely three-toss sequences grouped by number of heads; HHT, HTH and THH give exactly two heads" height="380"></p>
 </figure>
 </div>
-<p><span class="math inline">\(\binom{3}{2}=3\)</span> sequences, so <span class="math inline">\(P(X=2)=3\times\frac{1}{8}=\frac{3}{8}\)</span>.</p>
-</section>
-<section id="binomial-in-r-defective-cars" class="slide level2">
-<h2>Binomial in R: defective cars</h2>
+<p><span class="math inline">\(\binom{3}{2}=3\)</span> sequences, so <span class="math inline">\(P(X=2)=3\times\frac{1}{8}=\frac{3}{8}\)</span>. ## Binomial in R: defective cars</p>
 <p>A factory’s defect rate is 2%, and it makes 80 cars a month (<span class="math inline">\(n=80\)</span>, <span class="math inline">\(p=0.02\)</span>, <span class="math inline">\(E(X)=1.6\)</span>).</p>
 <p>“Less than 2” means <span class="math inline">\(X\le1\)</span>, so we use <code>pbinom(1, ...)</code>.</p>
 </section>
-<section id="r-binomial-in-r-defective-cars" class="slide level2">
-<h2>R: Binomial in R: defective cars</h2>
+<section id="r-binomial-in-r-defective-cars-1" class="slide level2">
+<h2>R: Binomial in R: defective cars (1)</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">80</span>      <span class="co"># cars (trials)</span></span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fl">0.02</span>    <span class="co"># defect probability</span></span>
 <span id="cb7-3"><a aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">exactly_2   =</span> <span class="fu">dbinom</span>(<span class="at">x =</span> <span class="dv">2</span>, <span class="at">size =</span> n, <span class="at">prob =</span> p),</span>
-<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">less_than_2 =</span> <span class="fu">pbinom</span>(<span class="at">q =</span> <span class="dv">1</span>, <span class="at">size =</span> n, <span class="at">prob =</span> p),</span>
-<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">more_than_2 =</span> <span class="fu">pbinom</span>(<span class="at">q =</span> <span class="dv">2</span>, <span class="at">size =</span> n, <span class="at">prob =</span> p, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">none        =</span> <span class="fu">dbinom</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">size =</span> n, <span class="at">prob =</span> p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">exactly_2   =</span> <span class="fu">dbinom</span>(<span class="dv">2</span>, n, p),</span>
+<span id="cb7-5"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">less_than_2 =</span> <span class="fu">pbinom</span>(<span class="dv">1</span>, n, p),</span>
+<span id="cb7-6"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">more_than_2 =</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, n, p, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb7-7"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">none        =</span> <span class="fu">dbinom</span>(<span class="dv">0</span>, n, p))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  exactly_2 less_than_2 more_than_2        none 
   0.2614454   0.5229735   0.2155811   0.1986489 </code></pre>
 </div>
 </div>
+</section>
+<section id="r-binomial-in-r-defective-cars-2" class="slide level2">
+<h2>R: Binomial in R: defective cars (2)</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">dbinom</span>(<span class="at">x =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">size =</span> n, <span class="at">prob =</span> p),</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">dbinom</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">8</span>, n, p),</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a>        <span class="at">names.arg =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">8</span>,</span>
 <span id="cb9-3"><a aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"#7a1f3d"</span>,</span>
 <span id="cb9-4"><a aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Defective cars"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -644,10 +625,7 @@
 <img data-src="03-probability-foundations_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center r-stretch" width="480"></section>
 <section id="business-case-call-centre-capacity" class="slide level2">
 <h2>Business case: call-centre capacity</h2>
-<p>A call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals.</p>
-</section>
-<section id="poisson-distribution" class="slide level2">
-<h2>Poisson distribution</h2>
+<p>A call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals. ## Poisson distribution</p>
 <p>Counts <strong>events in a fixed interval</strong> of time or space. One parameter, <span class="math inline">\(\lambda\)</span>, the average count.</p>
 <p><span class="math display">\[P(X=x)=\frac{\lambda^x e^{-\lambda}}{x!},\quad F(x)=e^{-\lambda}\sum_{j=0}^{\lfloor x\rfloor}\frac{\lambda^j}{j!}\]</span></p>
 <p><span class="math display">\[E(X)=\lambda,\qquad \operatorname{Var}(X)=\lambda.\]</span></p>
@@ -658,7 +636,7 @@
 <section id="r-poisson-distribution" class="slide level2">
 <h2>R: Poisson distribution</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">ppois</span>(<span class="at">q =</span> <span class="dv">1100</span>, <span class="at">lambda =</span> <span class="dv">1000</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)   <span class="co"># P(X &gt; 1100)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">ppois</span>(<span class="dv">1100</span>, <span class="at">lambda =</span> <span class="dv">1000</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)   <span class="co"># P(X &gt; 1100)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.000867641</code></pre>
 </div>
@@ -666,10 +644,9 @@
 </section>
 <section id="business-case-delivery-arrival-window" class="slide level2">
 <h2>Business case: delivery arrival window</h2>
-<p>A retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data.</p>
-</section>
-<section id="continuous-uniform-distribution" class="slide level2">
-<h2>Continuous uniform distribution</h2>
+<p>A retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data. ## Continuous uniform distribution</p>
+<div class="columns">
+<div class="column" style="width:45%;">
 <p>Every value in the interval <span class="math inline">\([a,b]\)</span> is equally likely.</p>
 <ul>
 <li><strong>PDF:</strong> <span class="math inline">\(f(x)=\dfrac{1}{b-a}\)</span> for <span class="math inline">\(a\le x\le b\)</span>. <strong>CDF:</strong> <span class="math inline">\(F(x)=0\)</span> below <span class="math inline">\(a\)</span>, <span class="math inline">\((x-a)/(b-a)\)</span> on <span class="math inline">\([a,b]\)</span>, and 1 above <span class="math inline">\(b\)</span>.</li>
@@ -678,15 +655,17 @@
 <li><span class="math inline">\(P(X=x)=0\)</span> for one exact value.</li>
 </ul>
 <p><strong>Deliveries</strong> arrive uniformly between 8 AM and 12 PM: <span class="math inline">\(P(X&lt;9)=\frac{1}{4}=0.25\)</span>.</p>
-<p><strong>Widget diameters</strong> are uniform between 9.8 and 10.2 mm: <span class="math inline">\(P(X&gt;10.1)=\frac{0.1}{0.4}=0.25\)</span>. ::: ::: {.column width=“55%”} <span class="math inline">\(P(X&gt;10.1)=1-P(X\le10.1)\)</span>, the complement rule.</p>
+<p><strong>Widget diameters</strong> are uniform between 9.8 and 10.2 mm: <span class="math inline">\(P(X&gt;10.1)=\frac{0.1}{0.4}=0.25\)</span>.</p>
+</div><div class="column" style="width:55%;">
+<p><span class="math inline">\(P(X&gt;10.1)=1-P(X\le10.1)\)</span>, the complement rule.</p>
+</div></div>
 </section>
 <section id="r-continuous-uniform-distribution" class="slide level2">
 <h2>R: Continuous uniform distribution</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># punif(q, min, max) gives P(X &lt;= q)</span></span>
-<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">before_9   =</span> <span class="fu">punif</span>(<span class="at">q =</span> <span class="dv">9</span>, <span class="at">min =</span> <span class="dv">8</span>, <span class="at">max =</span> <span class="dv">12</span>),</span>
-<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">above_10.1 =</span> <span class="fu">punif</span>(<span class="at">q =</span> <span class="fl">10.1</span>, <span class="at">min =</span> <span class="fl">9.8</span>, <span class="at">max =</span> <span class="fl">10.2</span>,</span>
-<span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a>                     <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">before_9   =</span> <span class="fu">punif</span>(<span class="dv">9</span>, <span class="dv">8</span>, <span class="dv">12</span>),</span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">above_10.1 =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">punif</span>(<span class="fl">10.1</span>, <span class="fl">9.8</span>, <span class="fl">10.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  before_9 above_10.1 
       0.25       0.25 </code></pre>
@@ -695,10 +674,7 @@
 </section>
 <section id="business-case-time-between-atm-customers" class="slide level2">
 <h2>Business case: time between ATM customers</h2>
-<p>A bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data.</p>
-</section>
-<section id="exponential-distribution" class="slide level2">
-<h2>Exponential distribution</h2>
+<p>A bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data. ## Exponential distribution</p>
 <p>The <strong>waiting time until the next event</strong>, when events occur independently at a constant rate <span class="math inline">\(\lambda\)</span> (textbook Section 6.4).</p>
 <ul>
 <li>Right-skewed, from 0 to <span class="math inline">\(+\infty\)</span>: short waits are common.</li>
@@ -712,11 +688,11 @@
 <section id="r-exponential-distribution" class="slide level2">
 <h2>R: Exponential distribution</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="at">q =</span> <span class="fl">0.1</span>, <span class="at">rate =</span> <span class="dv">20</span>)   <span class="co"># P(X &lt;= 0.1 hour)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="fl">0.1</span>, <span class="at">rate =</span> <span class="dv">20</span>)   <span class="co"># P(X &lt;= 0.1 hour)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.8646647</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dexp</span>(<span class="at">x =</span> x, <span class="at">rate =</span> <span class="dv">20</span>), <span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="fl">0.3</span>,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dexp</span>(x, <span class="at">rate =</span> <span class="dv">20</span>), <span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="fl">0.3</span>,</span>
 <span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>      <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#7a1f3d"</span>,</span>
 <span id="cb16-3"><a aria-hidden="true" tabindex="-1"></a>      <span class="at">xlab =</span> <span class="st">"Hours until next customer"</span>,</span>
 <span id="cb16-4"><a aria-hidden="true" tabindex="-1"></a>      <span class="at">ylab =</span> <span class="st">"Density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -725,10 +701,9 @@
 <img data-src="03-probability-foundations_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" width="528"></section>
 <section id="business-case-exam-score-planning" class="slide level2">
 <h2>Business case: exam-score planning</h2>
-<p>A course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results.</p>
-</section>
-<section id="the-normal-distribution" class="slide level2">
-<h2>The normal distribution</h2>
+<p>A course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results. ## The normal distribution</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <p>The most widely used distribution in statistics (Gaussian, bell curve).</p>
 <ul>
 <li>Symmetric and bell-shaped; mean = median = mode.</li>
@@ -739,8 +714,11 @@
 <ul>
 <li>about <strong>68%</strong> of values within <span class="math inline">\(\mu\pm1\sigma\)</span></li>
 <li>about <strong>95%</strong> within <span class="math inline">\(\mu\pm2\sigma\)</span></li>
-<li>about <strong>99.7%</strong> within <span class="math inline">\(\mu\pm3\sigma\)</span> ::: ::: {.column width=“45%”} <img data-src="../assets/inferential-statistics/part-01-slide-25-graphic-01.png" style="width:100.0%" alt="Normal curve with 68%, 95% and 99.7% of the area within one, two and three standard deviations of the mean"></li>
+<li>about <strong>99.7%</strong> within <span class="math inline">\(\mu\pm3\sigma\)</span></li>
 </ul>
+</div><div class="column" style="width:45%;">
+<p><img data-src="../assets/inferential-statistics/part-01-slide-25-graphic-01.png" style="width:100.0%" alt="Normal curve with 68%, 95% and 99.7% of the area within one, two and three standard deviations of the mean"></p>
+</div></div>
 </section>
 <section id="empirical-rule-example" class="slide level2">
 <h2>Empirical rule example</h2>
@@ -786,33 +764,39 @@
 <li>Converting any normal value to <span class="math inline">\(z\)</span> lets one table of areas serve every normal distribution.</li>
 <li>The <strong>z-table</strong> gives the area to the left of <span class="math inline">\(z\)</span>, that is <span class="math inline">\(P(Z\le z)\)</span>.</li>
 </ul>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="../assets/inferential-statistics/part-01-slide-35-graphic-02.png" class="quarto-figure quarto-figure-center" alt="Part of the standard normal z-table for positive z values" height="330"></p>
-</figure>
-</div>
-</section>
-<section id="normal-probabilities-table-and-r" class="slide level2">
-<h2>Normal probabilities: table and R</h2>
+<p><img data-src="../assets/inferential-statistics/part-01-slide-35-graphic-02.png" class="quarto-figure quarto-figure-center" alt="Part of the standard normal z-table for positive z values" height="330"> ## Normal probabilities: table and R</p>
 <p>Exam scores are normal with mean 70 and SD 6. What is <span class="math inline">\(P(\text{score}&gt;75)\)</span>?</p>
+<div class="columns">
+<div class="column" style="width:42%;">
 <p><strong>With the z-table</strong></p>
 <ol type="1">
 <li><span class="math inline">\(z=\dfrac{75-70}{6}=0.83\)</span></li>
 <li>Table: <span class="math inline">\(P(Z\le0.83)=0.7967\)</span></li>
-<li><span class="math inline">\(P(\text{score}&gt;75)=1-0.7967\)</span> <span class="math inline">\(=0.2033\)</span>, about <strong>20%</strong> ::: ::: {.column width=“58%”} <strong>With R</strong></li>
+<li><span class="math inline">\(P(\text{score}&gt;75)=1-0.7967\)</span> <span class="math inline">\(=0.2033\)</span>, about <strong>20%</strong></li>
 </ol>
+</div><div class="column" style="width:58%;">
+<p><strong>With R</strong></p>
 <p>A score above 90 is very rare: about 0.04%.</p>
+</div></div>
 <p>R gives the exact area; the table result differs slightly because <span class="math inline">\(z\)</span> is rounded to 0.83.</p>
+</section>
+<section id="r-normal-probabilities-table-and-r" class="slide level2">
+<h2>R: Normal probabilities: table and R</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2023284</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">90</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0004290603</code></pre>
+</div>
+</div>
 </section>
 <section id="four-r-functions-for-a-normal-distribution" class="slide level2">
 <h2>Four R functions for a normal distribution</h2>
-<p>Let exam scores follow a normal model with mean 70 and standard deviation 6. R’s function prefixes distinguish density, cumulative probability, quantile and random-value questions.</p>
+<p>Let exam scores follow a normal model with mean 70 and standard deviation 6. The R prefixes distinguish four questions.</p>
 <table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Function</th>
@@ -824,12 +808,12 @@
 <tr class="odd">
 <td style="text-align: left;"><code>dnorm()</code></td>
 <td style="text-align: left;">Density at a value</td>
-<td style="text-align: left;">What is the curve’s height at 75?</td>
+<td style="text-align: left;">What is the curve height at 75?</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>pnorm()</code></td>
 <td style="text-align: left;">Cumulative probability</td>
-<td style="text-align: left;">What share scores at or below 75?</td>
+<td style="text-align: left;">What share is at or below 75?</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>qnorm()</code></td>
@@ -839,41 +823,28 @@
 <tr class="even">
 <td style="text-align: left;"><code>rnorm()</code></td>
 <td style="text-align: left;">Random values</td>
-<td style="text-align: left;">What scores might a random sample produce?</td>
+<td style="text-align: left;">What scores might a sample produce?</td>
 </tr>
 </tbody>
 </table>
-<p><code>dnorm()</code> returns a <strong>density</strong>, not the probability of an exact score. <code>pnorm()</code> returns the area to the left of 75. <code>qnorm()</code> returns the score with 95% of the model below it. <code>rnorm()</code> generates five example scores.</p>
+<p><code>dnorm()</code> returns a density, not the probability of an exact score. <code>pnorm()</code> returns area to the left; <code>qnorm()</code> returns a score; <code>rnorm()</code> generates example values.</p>
 </section>
 <section id="r-four-r-functions-for-a-normal-distribution" class="slide level2">
 <h2>R: Four R functions for a normal distribution</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">307312</span>)  <span class="co"># make the simulated values repeatable</span></span>
-<span id="cb21-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">density_at_75 =</span> <span class="fu">dnorm</span>(<span class="at">x =</span> <span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>),</span>
-<span id="cb21-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">probability_at_or_below_75 =</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>),</span>
-<span id="cb21-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">percentile_95 =</span> <span class="fu">qnorm</span>(<span class="at">p =</span> <span class="fl">0.95</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">307312</span>)</span>
+<span id="cb25-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">density_at_75 =</span> <span class="fu">dnorm</span>(<span class="at">x =</span> <span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>),</span>
+<span id="cb25-3"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">probability_at_or_below_75 =</span> <span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>),</span>
+<span id="cb25-4"><a aria-hidden="true" tabindex="-1"></a>  <span class="at">percentile_95 =</span> <span class="fu">qnorm</span>(<span class="at">p =</span> <span class="fl">0.95</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             density_at_75 probability_at_or_below_75 
                 0.04698531                 0.79767162 
              percentile_95 
                79.86912176 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">rnorm</span>(<span class="at">n =</span> <span class="dv">5</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">rnorm</span>(<span class="at">n =</span> <span class="dv">5</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 66.73387 57.16022 69.33618 74.73371 74.72832</code></pre>
-</div>
-</div>
-</section>
-<section id="r-normal-probabilities-table-and-r" class="slide level2">
-<h2>R: Normal probabilities: table and R</h2>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">75</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.2023284</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="at">q =</span> <span class="dv">90</span>, <span class="at">mean =</span> <span class="dv">70</span>, <span class="at">sd =</span> <span class="dv">6</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.0004290603</code></pre>
 </div>
 </div>
 </section>

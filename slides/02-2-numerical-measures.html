@@ -214,10 +214,7 @@
 </section>
 <section id="business-case-summarizing-order-line-sales" class="slide level2">
 <h2>Business case: summarizing order-line sales</h2>
-<p>A retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers.</p>
-</section>
-<section id="numerical-measures" class="slide level2">
-<h2>Numerical measures</h2>
+<p>A retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers. ## Numerical measures</p>
 <p>Numbers that summarise the main features of a dataset.</p>
 <table class="caption-top">
 <colgroup>
@@ -303,17 +300,12 @@
 </table>
 <p><strong>Example:</strong> data = $1, $2, $3, $3, $3, $1, $100</p>
 <ul>
-<li>Mean = 113 / 7 = <strong>$16.14</strong>, although most values are about $3.</li>
-<li>Sorted: 1, 1, 2, <strong>3</strong>, 3, 3, 100, so the median = <strong>$3</strong>. Mode = <strong>$3</strong>.</li>
-<li>One extreme value pulls the mean; the median stays put.</li>
-</ul>
-</section>
-<section id="central-location-in-r" class="slide level2">
-<h2>Central location in R</h2>
-<ul>
-<li>Mean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a <strong>right-skewed</strong> distribution).</li>
-<li>Report the median when the data are skewed or have outliers.</li>
-<li><strong>Excel:</strong> <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE.SNGL</code> (or <code>MODE.MULT</code> for ties).</li>
+<li><p>Mean = 113 / 7 = <strong>$16.14</strong>, although most values are about $3.</p></li>
+<li><p>Sorted: 1, 1, 2, <strong>3</strong>, 3, 3, 100, so the median = <strong>$3</strong>. Mode = <strong>$3</strong>.</p></li>
+<li><p>One extreme value pulls the mean; the median stays put. ## Central location in R</p></li>
+<li><p>Mean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a <strong>right-skewed</strong> distribution).</p></li>
+<li><p>Report the median when the data are skewed or have outliers.</p></li>
+<li><p><strong>Excel:</strong> <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE.SNGL</code> (or <code>MODE.MULT</code> for ties).</p></li>
 </ul>
 </section>
 <section id="r-central-location-in-r" class="slide level2">
@@ -393,29 +385,26 @@
 </table>
 <ul>
 <li><strong>Range</strong> = maximum − minimum: the simplest measure of dispersion.</li>
-<li>It uses only two values, so one outlier changes it: for $1, $2, $3, $3, $3, $1, $100 the range is $99.</li>
+<li>It uses only two values, so one outlier changes it: for $1, $2, $3, $3, $3, $1, $100 the range is $99. ## MAD, variance and standard deviation</li>
 </ul>
-</section>
-<section id="mad-variance-and-standard-deviation" class="slide level2">
-<h2>MAD, variance and standard deviation</h2>
 <p>Measure how far <strong>all</strong> observations are from the mean. Plain deviations <span class="math inline">\(x_i-\bar{x}\)</span> always sum to 0, so we remove the signs:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
 <p><strong>Mean absolute deviation (MAD)</strong></p>
 <p><span class="math display">\[\text{MAD}=\frac{\sum |x_i-\bar{x}|}{n}\]</span></p>
-<p>Average <strong>absolute</strong> distance from the mean; all distances count equally. ::: ::: {.column width=“50%”} <strong>Sample variance and standard deviation</strong></p>
+<p>Average <strong>absolute</strong> distance from the mean; all distances count equally.</p>
+</div><div class="column" style="width:50%;">
+<p><strong>Sample variance and standard deviation</strong></p>
 <p><span class="math display">\[s^2=\frac{\sum (x_i-\bar{x})^2}{n-1}, \qquad s=\sqrt{s^2}\]</span></p>
 <p>Squaring gives large distances more weight.</p>
+</div></div>
 <ul>
-<li>The variance is in <strong>squared units</strong>; the standard deviation is back in the <strong>original units</strong>.</li>
-<li>Population versions divide by <span class="math inline">\(N\)</span> and use <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. The sample uses <span class="math inline">\(n-1\)</span> so that <span class="math inline">\(s^2\)</span> is an unbiased estimate of <span class="math inline">\(\sigma^2\)</span>.</li>
-</ul>
-</section>
-<section id="dispersion-in-r" class="slide level2">
-<h2>Dispersion in R</h2>
-<ul>
-<li>Ages span 46 years; a typical student is about <strong>6 years</strong> from the mean.</li>
-<li>Range, MAD and SD are in <strong>years</strong>; the variance is in <strong>years²</strong>.</li>
-<li>R’s <code>mad()</code> is the <em>median</em> absolute deviation, a different measure, so we compute MAD directly.</li>
-<li><strong>Excel:</strong> <code>MAX − MIN</code>, <code>AVEDEV</code>, <code>VAR.S</code>, <code>STDEV.S</code> (<code>VAR.P</code>, <code>STDEV.P</code> for a population).</li>
+<li><p>The variance is in <strong>squared units</strong>; the standard deviation is back in the <strong>original units</strong>.</p></li>
+<li><p>Population versions divide by <span class="math inline">\(N\)</span> and use <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. The sample uses <span class="math inline">\(n-1\)</span> so that <span class="math inline">\(s^2\)</span> is an unbiased estimate of <span class="math inline">\(\sigma^2\)</span>. ## Dispersion in R</p></li>
+<li><p>Ages span 46 years; a typical student is about <strong>6 years</strong> from the mean.</p></li>
+<li><p>Range, MAD and SD are in <strong>years</strong>; the variance is in <strong>years²</strong>.</p></li>
+<li><p>R’s <code>mad()</code> is the <em>median</em> absolute deviation, a different measure, so we compute MAD directly.</p></li>
+<li><p><strong>Excel:</strong> <code>MAX − MIN</code>, <code>AVEDEV</code>, <code>VAR.S</code>, <code>STDEV.S</code> (<code>VAR.P</code>, <code>STDEV.P</code> for a population).</p></li>
 </ul>
 </section>
 <section id="r-dispersion-in-r" class="slide level2">
@@ -462,10 +451,7 @@
 </section>
 <section id="business-case-discount-and-sales-moving-together" class="slide level2">
 <h2>Business case: discount and sales moving together</h2>
-<p>An analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect.</p>
-</section>
-<section id="covariance" class="slide level2">
-<h2>Covariance</h2>
+<p>An analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect. ## Covariance</p>
 <p>Do two numerical variables move together <strong>linearly</strong>?</p>
 <p><span class="math display">\[\text{cov}(x,y)=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{n-1}\]</span></p>
 <ul>
@@ -489,6 +475,8 @@
 <section id="the-correlation-coefficient" class="slide level2">
 <h2>The correlation coefficient</h2>
 <p><span class="math display">\[r=\frac{\text{cov}(x,y)}{s_x\,s_y}, \qquad -1 \le r \le +1\]</span></p>
+<div class="columns">
+<div class="column" style="width:50%;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -515,12 +503,14 @@
 </tr>
 </tbody>
 </table>
-<p>Close to ±1: a strong linear relationship. Close to 0: no <strong>linear</strong> relationship (there may still be a curve). ::: ::: {.column width=“50%”}</p>
+<p>Close to ±1: a strong linear relationship. Close to 0: no <strong>linear</strong> relationship (there may still be a curve).</p>
+</div><div class="column" style="width:50%;">
 <ul>
 <li>Height and weight: <strong>0.94</strong>, strong and positive.</li>
 <li>Height and age: <strong>−0.01</strong>, no linear relationship.</li>
 <li><strong>Excel:</strong> <code>COVARIANCE.S</code>, <code>CORREL</code>.</li>
 </ul>
+</div></div>
 </section>
 <section id="r-the-correlation-coefficient" class="slide level2">
 <h2>R: The correlation coefficient</h2>
@@ -537,12 +527,11 @@
 </section>
 <section id="business-case-an-uneven-sales-distribution" class="slide level2">
 <h2>Business case: an uneven sales distribution</h2>
-<p>A manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values.</p>
-</section>
-<section id="skewness" class="slide level2">
-<h2>Skewness</h2>
-
-<img data-src="../assets/descriptive-statistics/slide-66-graphic-03.png" style="width:100.0%" alt="Symmetric, right-skewed and left-skewed histograms with the positions of the mean, median and mode" class="r-stretch"><table class="caption-top">
+<p>A manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values. ## Skewness</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><img data-src="../assets/descriptive-statistics/slide-66-graphic-03.png" style="width:100.0%" alt="Symmetric, right-skewed and left-skewed histograms with the positions of the mean, median and mode"></p>
+<table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Skewness</th>
@@ -568,8 +557,10 @@
 </tr>
 </tbody>
 </table>
-<p>Rule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. <strong>Excel:</strong> <code>SKEW</code>. ::: ::: {.column width=“45%”}</p>
+<p>Rule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. <strong>Excel:</strong> <code>SKEW</code>.</p>
+</div><div class="column" style="width:45%;">
 <p>Ages are <strong>highly right-skewed</strong>: most students are 18–25, with a long tail of older students.</p>
+</div></div>
 </section>
 <section id="r-skewness" class="slide level2">
 <h2>R: Skewness</h2>
@@ -586,10 +577,7 @@
 <img data-src="02-2-numerical-measures_files/figure-revealjs/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center r-stretch" width="480"></section>
 <section id="business-case-comparing-sales-thresholds" class="slide level2">
 <h2>Business case: comparing sales thresholds</h2>
-<p>A team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one.</p>
-</section>
-<section id="percentiles-and-quartiles" class="slide level2">
-<h2>Percentiles and quartiles</h2>
+<p>A team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one. ## Percentiles and quartiles</p>
 <ul>
 <li><p>The <strong><span class="math inline">\(p\)</span>th percentile</strong> is the value below which <span class="math inline">\(p\)</span>% of the data fall. A score at the 80th percentile beats 80% of the scores.</p></li>
 <li><p><strong>Quartiles</strong> split the sorted data into four equal parts: <span class="math inline">\(Q_1\)</span> = 25th, <span class="math inline">\(Q_2\)</span> = median = 50th, <span class="math inline">\(Q_3\)</span> = 75th percentile.</p></li>
@@ -615,24 +603,16 @@
 </section>
 <section id="business-case-comparing-groups-of-order-lines" class="slide level2">
 <h2>Business case: comparing groups of order lines</h2>
-<p>A manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison.</p>
-</section>
-<section id="boxplots" class="slide level2">
-<h2>Boxplots</h2>
+<p>A manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison. ## Boxplots</p>
 <p>A <strong>boxplot</strong> (box-and-whisker plot) displays a distribution with its <strong>five-number summary</strong>: minimum, <span class="math inline">\(Q_1\)</span>, median, <span class="math inline">\(Q_3\)</span>, maximum.</p>
 
 <img data-src="../assets/descriptive-statistics/slide-75-graphic-02.png" class="quarto-figure quarto-figure-center r-stretch" style="width:70.0%" alt="A boxplot: the box runs from Q1 to Q3 with the median inside; whiskers reach to the last values within 1.5 IQR; points beyond are outliers"><ul>
-<li>The <strong>box</strong> runs from <span class="math inline">\(Q_1\)</span> to <span class="math inline">\(Q_3\)</span>: the middle 50% of the data. The line inside is the <strong>median</strong>.</li>
-<li>The <strong>whiskers</strong> reach the most extreme values within 1.5 IQR of the box.</li>
-<li>Points beyond the whiskers are <strong>potential outliers</strong>.</li>
-<li>A median off-centre in the box, or one long whisker, signals <strong>skewness</strong>.</li>
-</ul>
-</section>
-<section id="comparing-groups-with-boxplots" class="slide level2">
-<h2>Comparing groups with boxplots</h2>
-<ul>
-<li>Male students are taller than female students on average: the whole box is higher.</li>
-<li>Turkish and Russian male students have similar medians and spreads.</li>
+<li><p>The <strong>box</strong> runs from <span class="math inline">\(Q_1\)</span> to <span class="math inline">\(Q_3\)</span>: the middle 50% of the data. The line inside is the <strong>median</strong>.</p></li>
+<li><p>The <strong>whiskers</strong> reach the most extreme values within 1.5 IQR of the box.</p></li>
+<li><p>Points beyond the whiskers are <strong>potential outliers</strong>.</p></li>
+<li><p>A median off-centre in the box, or one long whisker, signals <strong>skewness</strong>. ## Comparing groups with boxplots</p></li>
+<li><p>Male students are taller than female students on average: the whole box is higher.</p></li>
+<li><p>Turkish and Russian male students have similar medians and spreads.</p></li>
 </ul>
 </section>
 <section id="r-comparing-groups-with-boxplots" class="slide level2">
@@ -674,6 +654,8 @@
 </section>
 <section id="outliers-impact-and-handling" class="slide level2">
 <h2>Outliers: impact and handling</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
 <p><strong>Why they matter</strong></p>
 <ul>
 <li>Pull the <strong>mean</strong> and inflate the <strong>SD</strong> and <strong>range</strong>.</li>
@@ -684,8 +666,10 @@
 <ul>
 <li>boxplots, histograms, scatter plots;</li>
 <li><span class="math inline">\(z\)</span>-scores: <span class="math inline">\(|z|=\left|\dfrac{x-\bar{x}}{s}\right|\)</span> above 2 or 3;</li>
-<li>the IQR fences. ::: ::: {.column width=“50%”} <strong>How to handle them</strong></li>
+<li>the IQR fences.</li>
 </ul>
+</div><div class="column" style="width:50%;">
+<p><strong>How to handle them</strong></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -721,6 +705,7 @@
 </tbody>
 </table>
 <p>Always <strong>document</strong> what you did and why.</p>
+</div></div>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
