@@ -319,7 +319,28 @@
     "href": "slides/04-3-regression.html#business-case-predicting-credit-card-spending",
     "title": "Regression",
     "section": "Business case: predicting credit-card spending",
-    "text": "Business case: predicting credit-card spending\nA lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here. ## What is regression?\nRegression analysis predicts a dependent variable \\(Y\\) from one or more independent variables \\(X\\), and shows how \\(Y\\) changes when one \\(X\\) changes while the others stay fixed.\n\n\n\n\n\n\n\n\nType\nPredictors\nExample\n\n\n\n\nSimple linear\none\nhouse price from size\n\n\nMultiple linear\nseveral\nhouse price from size, bedrooms, age and location\n\n\nOther types\n\nlogistic, polynomial, ridge, lasso\n\n\n\nExample used today: a real-estate company predicts the selling price of houses (thousands of dollars) from their size (square feet). ## The regression line\n\\[\\hat{Y}=b_0+b_1X\\]\n\n\\(b_0\\) = intercept: predicted \\(Y\\) when \\(X=0\\).\n\\(b_1\\) = slope: change in predicted \\(Y\\) for each one-unit increase in \\(X\\).\nResidual \\(e_i=Y_i-\\hat{Y}_i\\): the gap between an observed and a predicted value.\n\nLeast squares: the best-fit line is the one that makes the sum of squared residuals as small as possible:\n\\[\\text{minimise}\\quad\\sum_{i=1}^{n}\\left(Y_i-\\hat{Y}_i\\right)^2\\] ## The house data\n\n\n\nHouse\nPrice\nSize\n\n\n\n\n1\n250\n1500\n\n\n2\n315\n1800\n\n\n3\n270\n1650\n\n\n4\n230\n1400\n\n\n5\n450\n2000\n\n\n6\n190\n1300\n\n\n7\n350\n1850\n\n\n8\n300\n1600\n\n\n9\n280\n1500\n\n\n10\n310\n1700"
+    "text": "Business case: predicting credit-card spending\nA lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#what-is-regression",
+    "href": "slides/04-3-regression.html#what-is-regression",
+    "title": "Regression",
+    "section": "What is regression?",
+    "text": "What is regression?\nRegression analysis predicts a dependent variable \\(Y\\) from one or more independent variables \\(X\\), and shows how \\(Y\\) changes when one \\(X\\) changes while the others stay fixed.\n\n\n\n\n\n\n\n\nType\nPredictors\nExample\n\n\n\n\nSimple linear\none\nhouse price from size\n\n\nMultiple linear\nseveral\nhouse price from size, bedrooms, age and location\n\n\nOther types\n\nlogistic, polynomial, ridge, lasso\n\n\n\nExample used today: a real-estate company predicts the selling price of houses (thousands of dollars) from their size (square feet)."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#the-regression-line",
+    "href": "slides/04-3-regression.html#the-regression-line",
+    "title": "Regression",
+    "section": "The regression line",
+    "text": "The regression line\n\\[\\hat{Y}=b_0+b_1X\\]\n\n\\(b_0\\) = intercept: predicted \\(Y\\) when \\(X=0\\).\n\\(b_1\\) = slope: change in predicted \\(Y\\) for each one-unit increase in \\(X\\).\nResidual \\(e_i=Y_i-\\hat{Y}_i\\): the gap between an observed and a predicted value.\n\nLeast squares: the best-fit line is the one that makes the sum of squared residuals as small as possible:\n\\[\\text{minimise}\\quad\\sum_{i=1}^{n}\\left(Y_i-\\hat{Y}_i\\right)^2\\]"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#the-house-data",
+    "href": "slides/04-3-regression.html#the-house-data",
+    "title": "Regression",
+    "section": "The house data",
+    "text": "The house data\n\n\n\nHouse\nPrice\nSize\n\n\n\n\n1\n250\n1500\n\n\n2\n315\n1800\n\n\n3\n270\n1650\n\n\n4\n230\n1400\n\n\n5\n450\n2000\n\n\n6\n190\n1300\n\n\n7\n350\n1850\n\n\n8\n300\n1600\n\n\n9\n280\n1500\n\n\n10\n310\n1700"
   },
   {
     "objectID": "slides/04-3-regression.html#r-the-house-data",
@@ -340,14 +361,21 @@
     "href": "slides/04-3-regression.html#r-fitting-the-model-in-r",
     "title": "Regression",
     "section": "R: Fitting the model in R",
-    "text": "R: Fitting the model in R\n\nsummary(simple)\n\n\nCall:\nlm(formula = price ~ size, data = houses)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-32.891 -11.816  -2.266  13.125  39.297 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -217.42188   62.32294  -3.489  0.00821 ** \nsize           0.31406    0.03794   8.278 3.41e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.47 on 8 degrees of freedom\nMultiple R-squared:  0.8955,    Adjusted R-squared:  0.8824 \nF-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05"
+    "text": "R: Fitting the model in R\n\nsummary(simple)\n\n\nCall:\nlm(formula = price ~ size, data = houses)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-32.891 -11.816  -2.266  13.125  39.297 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept) -217.42187   62.32294  -3.489  0.00821 ** \nsize           0.31406    0.03794   8.278 3.41e-05 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 24.47 on 8 degrees of freedom\nMultiple R-squared:  0.8955,    Adjusted R-squared:  0.8824 \nF-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05"
   },
   {
     "objectID": "slides/04-3-regression.html#reading-the-output",
     "href": "slides/04-3-regression.html#reading-the-output",
     "title": "Regression",
     "section": "Reading the output",
-    "text": "Reading the output\n\n\n\n\n\n\n\n\nOutput\nValue\nMeaning\n\n\n\n\nIntercept \\(b_0\\)\n−217.42\npredicted price at size 0 (no real house has size 0)\n\n\nSlope \\(b_1\\)\n0.314\neach extra square foot adds about $314 to the price\n\n\np-value for size\n0.000034\nsize is a significant predictor\n\n\n\\(R^2\\)\n0.895\nsize explains about 90% of the variation in price\n\n\nAdjusted \\(R^2\\)\n0.882\n\\(R^2\\) adjusted for the number of predictors\n\n\nResidual standard error\n24.47\ntypical prediction error: about $24,470\n\n\nF-statistic\n68.5, \\(p=0.000034\\)\nthe model as a whole is significant\n\n\n\nFitted line: \\(\\widehat{\\text{price}}=-217.42+0.314\\times\\text{size}\\) ## Evaluating the model and predicting\n\n\\(R^2\\) (goodness of fit): share of the variation in \\(Y\\) explained by the model, from 0 to 1.\nAdjusted \\(R^2\\): penalises extra predictors; use it to compare models of different size.\nF-test: \\(H_0\\): all slopes are 0. A small p-value means at least one predictor helps.\n\\(t\\) test for each coefficient: \\(H_0\\): that slope is 0.\n\n\n\nConfidence interval for the slope\nEach extra square foot adds between about $227 and $402 to the mean price (95% confidence).\n\nPredict the price of a 1,750 sq ft house\nAbout $332,000."
+    "text": "Reading the output\n\n\n\n\n\n\n\n\nOutput\nValue\nMeaning\n\n\n\n\nIntercept \\(b_0\\)\n−217.42\npredicted price at size 0 (no real house has size 0)\n\n\nSlope \\(b_1\\)\n0.314\neach extra square foot adds about $314 to the price\n\n\np-value for size\n0.000034\nsize is a significant predictor\n\n\n\\(R^2\\)\n0.895\nsize explains about 90% of the variation in price\n\n\nAdjusted \\(R^2\\)\n0.882\n\\(R^2\\) adjusted for the number of predictors\n\n\nResidual standard error\n24.47\ntypical prediction error: about $24,470\n\n\nF-statistic\n68.5, \\(p=0.000034\\)\nthe model as a whole is significant\n\n\n\nFitted line: \\(\\widehat{\\text{price}}=-217.42+0.314\\times\\text{size}\\)"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#evaluating-the-model-and-predicting",
+    "href": "slides/04-3-regression.html#evaluating-the-model-and-predicting",
+    "title": "Regression",
+    "section": "Evaluating the model and predicting",
+    "text": "Evaluating the model and predicting\n\n\\(R^2\\) (goodness of fit): share of the variation in \\(Y\\) explained by the model, from 0 to 1.\nAdjusted \\(R^2\\): penalises extra predictors; use it to compare models of different size.\nF-test: \\(H_0\\): all slopes are 0. A small p-value means at least one predictor helps.\n\\(t\\) test for each coefficient: \\(H_0\\): that slope is 0.\n\n\n\nConfidence interval for the slope\nEach extra square foot adds between about $227 and $402 to the mean price (95% confidence).\n\nPredict the price of a 1,750 sq ft house\nAbout $332,000."
   },
   {
     "objectID": "slides/04-3-regression.html#r-evaluating-the-model-and-predicting-1",
@@ -368,7 +396,14 @@
     "href": "slides/04-3-regression.html#business-case-using-several-predictors",
     "title": "Regression",
     "section": "Business case: using several predictors",
-    "text": "Business case: using several predictors\nA lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment. ## Multiple regression\nAdd more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).\nEach slope is the effect of that variable holding the others fixed. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model."
+    "text": "Business case: using several predictors\nA lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#multiple-regression",
+    "href": "slides/04-3-regression.html#multiple-regression",
+    "title": "Regression",
+    "section": "Multiple regression",
+    "text": "Multiple regression\nAdd more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).\nEach slope is the effect of that variable holding the others fixed. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model."
   },
   {
     "objectID": "slides/04-3-regression.html#r-multiple-regression",
@@ -410,14 +445,35 @@
     "href": "slides/04-1-inference-and-estimation.html#business-case-estimating-from-sampled-orders",
     "title": "Inference and estimation",
     "section": "Business case: estimating from sampled orders",
-    "text": "Business case: estimating from sampled orders\nA retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval. ## Statistical inference\nInferential statistics draws conclusions about a population from a sample.\n\n\n\n\n\n\n\n\n\n\nTerm\nMeaning\nExample\n\n\n\n\nPopulation\nthe whole group of interest\nall students at the university\n\n\nSample\nthe subset we measure\n50 randomly chosen students\n\n\nParameter\na population number\ntrue mean weight \\(\\mu\\)\n\n\nStatistic\na sample number\nsample mean weight \\(\\bar{x}\\)\n\n\n\nThree main tools: estimation, hypothesis testing and regression."
+    "text": "Business case: estimating from sampled orders\nA retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#statistical-inference",
+    "href": "slides/04-1-inference-and-estimation.html#statistical-inference",
+    "title": "Inference and estimation",
+    "section": "Statistical inference",
+    "text": "Statistical inference\nInferential statistics draws conclusions about a population from a sample.\n\n\n\n\n\n\n\n\n\n\nTerm\nMeaning\nExample\n\n\n\n\nPopulation\nthe whole group of interest\nall students at the university\n\n\nSample\nthe subset we measure\n50 randomly chosen students\n\n\nParameter\na population number\ntrue mean weight \\(\\mu\\)\n\n\nStatistic\na sample number\nsample mean weight \\(\\bar{x}\\)\n\n\n\nThree main tools: estimation, hypothesis testing and regression."
   },
   {
     "objectID": "slides/04-1-inference-and-estimation.html#sampling-distribution-and-standard-error",
     "href": "slides/04-1-inference-and-estimation.html#sampling-distribution-and-standard-error",
     "title": "Inference and estimation",
     "section": "Sampling distribution and standard error",
-    "text": "Sampling distribution and standard error\nA statistic changes from sample to sample. Its sampling distribution is the distribution of its values over repeated random samples of the same size \\(n\\).\n\nThe standard error (SE) is the standard deviation of that sampling distribution.\nFor the sample mean: \\(\\quad E(\\bar{X})=\\mu, \\qquad SE(\\bar{X})=\\dfrac{\\sigma}{\\sqrt{n}}\\)\nIf \\(\\sigma\\) is unknown, estimate the SE with \\(s/\\sqrt{n}\\).\n\n\n\n\n\n\n\n\n\n\nStandard deviation (SD)\nStandard error (SE)\n\n\n\n\nDescribes the spread of\nindividual observations\nan estimate across repeated samples\n\n\nGets smaller with larger \\(n\\)?\nno\nyes, as \\(1/\\sqrt{n}\\)\n\n\n\nSample size vs repetitions: \\(n\\) is the number of observations in one sample. Repeating the sampling many times only shows the sampling distribution more clearly. ## The Central Limit Theorem\nFor independent observations with mean \\(\\mu\\) and standard deviation \\(\\sigma\\):\n\nAs the sample size \\(n\\) grows, the sample mean \\(\\bar{X}\\) becomes approximately normal, with mean \\(\\mu\\) and standard error \\(\\sigma/\\sqrt{n}\\), whatever the shape of the population.\n\n\nIt is about the distribution of sample means, not individual observations.\nThere is no universal “large enough” \\(n\\). Strong skewness or extreme values need a larger \\(n\\).\nIf the population is already normal, \\(\\bar{X}\\) is exactly normal for every \\(n\\).\nThis is why the normal distribution appears in confidence intervals and tests for means. ## Try it in R: the CLT\n\nStart with a strongly skewed population and look at sample means for \\(n = 2\\), \\(10\\) and \\(50\\).\nAs \\(n\\) grows, the histogram becomes symmetric and narrower, and the normal curve fits better."
+    "text": "Sampling distribution and standard error\nA statistic changes from sample to sample. Its sampling distribution is the distribution of its values over repeated random samples of the same size \\(n\\).\n\nThe standard error (SE) is the standard deviation of that sampling distribution.\nFor the sample mean: \\(\\quad E(\\bar{X})=\\mu, \\qquad SE(\\bar{X})=\\dfrac{\\sigma}{\\sqrt{n}}\\)\nIf \\(\\sigma\\) is unknown, estimate the SE with \\(s/\\sqrt{n}\\).\n\n\n\n\n\n\n\n\n\n\nStandard deviation (SD)\nStandard error (SE)\n\n\n\n\nDescribes the spread of\nindividual observations\nan estimate across repeated samples\n\n\nGets smaller with larger \\(n\\)?\nno\nyes, as \\(1/\\sqrt{n}\\)\n\n\n\nSample size vs repetitions: \\(n\\) is the number of observations in one sample. Repeating the sampling many times only shows the sampling distribution more clearly."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#the-central-limit-theorem",
+    "href": "slides/04-1-inference-and-estimation.html#the-central-limit-theorem",
+    "title": "Inference and estimation",
+    "section": "The Central Limit Theorem",
+    "text": "The Central Limit Theorem\nFor independent observations with mean \\(\\mu\\) and standard deviation \\(\\sigma\\):\n\nAs the sample size \\(n\\) grows, the sample mean \\(\\bar{X}\\) becomes approximately normal, with mean \\(\\mu\\) and standard error \\(\\sigma/\\sqrt{n}\\), whatever the shape of the population.\n\n\nIt is about the distribution of sample means, not individual observations.\nThere is no universal “large enough” \\(n\\). Strong skewness or extreme values need a larger \\(n\\).\nIf the population is already normal, \\(\\bar{X}\\) is exactly normal for every \\(n\\).\nThis is why the normal distribution appears in confidence intervals and tests for means."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#try-it-in-r-the-clt",
+    "href": "slides/04-1-inference-and-estimation.html#try-it-in-r-the-clt",
+    "title": "Inference and estimation",
+    "section": "Try it in R: the CLT",
+    "text": "Try it in R: the CLT\nStart with a strongly skewed population and look at sample means for \\(n = 2\\), \\(10\\) and \\(50\\).\nAs \\(n\\) grows, the histogram becomes symmetric and narrower, and the normal curve fits better."
   },
   {
     "objectID": "slides/04-1-inference-and-estimation.html#r-try-it-in-r-the-clt",
@@ -431,7 +487,28 @@
     "href": "slides/04-1-inference-and-estimation.html#business-case-communicating-estimate-uncertainty",
     "title": "Inference and estimation",
     "section": "Business case: communicating estimate uncertainty",
-    "text": "Business case: communicating estimate uncertainty\nA business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee. ## Point and interval estimates\nQuestion: what is the mean weight of all students at the university? We weigh a random sample of 50.\n\nPoint estimate: one number, the sample mean, e.g. \\(\\bar{x}=73.16\\) kg.\nA different sample would give a different \\(\\bar{x}\\), so a single number hides the uncertainty.\nInterval estimate (confidence interval): a range of plausible values for \\(\\mu\\).\n\n\n\\[\\text{CI} = \\text{point estimate} \\pm \\text{margin of error} = \\bar{x} \\pm z\\,\\frac{\\sigma}{\\sqrt{n}}\\] ## Confidence level and significance level\n\\[\\text{confidence level} = 1-\\alpha\\]\n\n\n\nConfidence level\n90%\n95%\n99%\n\n\n\n\nSignificance level \\(\\alpha\\)\n10%\n5%\n1%\n\n\nCritical value \\(z\\)\n1.645\n1.96\n2.576\n\n\nR\nqnorm(0.95)\nqnorm(0.975)\nqnorm(0.995)\n\n\n\nMeaning of 95% confidence: if we took many samples and built an interval from each, about 95% of those intervals would contain the true \\(\\mu\\).\n\nIt describes the method in the long run, not a 95% chance for one particular interval.\nHigher confidence means a wider interval. ## Example: confidence interval with \\(z\\)\n\nSample of \\(n=50\\) students, mean weight \\(\\bar{x}=73.16\\) kg, population SD \\(\\sigma=8.63\\) (treated as known). Find the 90% CI.\n\n90% leaves 5% in each tail: \\(z=1.645\\)\nMargin of error: \\(1.645\\times\\dfrac{8.63}{\\sqrt{50}}\\approx2.0\\)\nCI: \\(73.16\\pm2.0=[71.2,\\ 75.2]\\) kg\n\nInterpretation: we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg."
+    "text": "Business case: communicating estimate uncertainty\nA business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#point-and-interval-estimates",
+    "href": "slides/04-1-inference-and-estimation.html#point-and-interval-estimates",
+    "title": "Inference and estimation",
+    "section": "Point and interval estimates",
+    "text": "Point and interval estimates\nQuestion: what is the mean weight of all students at the university? We weigh a random sample of 50.\n\nPoint estimate: one number, the sample mean, e.g. \\(\\bar{x}=73.16\\) kg.\nA different sample would give a different \\(\\bar{x}\\), so a single number hides the uncertainty.\nInterval estimate (confidence interval): a range of plausible values for \\(\\mu\\).\n\n\n\\[\\text{CI} = \\text{point estimate} \\pm \\text{margin of error} = \\bar{x} \\pm z\\,\\frac{\\sigma}{\\sqrt{n}}\\]"
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#confidence-level-and-significance-level",
+    "href": "slides/04-1-inference-and-estimation.html#confidence-level-and-significance-level",
+    "title": "Inference and estimation",
+    "section": "Confidence level and significance level",
+    "text": "Confidence level and significance level\n\\[\\text{confidence level} = 1-\\alpha\\]\n\n\n\nConfidence level\n90%\n95%\n99%\n\n\n\n\nSignificance level \\(\\alpha\\)\n10%\n5%\n1%\n\n\nCritical value \\(z\\)\n1.645\n1.96\n2.576\n\n\nR\nqnorm(0.95)\nqnorm(0.975)\nqnorm(0.995)\n\n\n\nMeaning of 95% confidence: if we took many samples and built an interval from each, about 95% of those intervals would contain the true \\(\\mu\\).\n\nIt describes the method in the long run, not a 95% chance for one particular interval.\nHigher confidence means a wider interval."
+  },
+  {
+    "objectID": "slides/04-1-inference-and-estimation.html#example-confidence-interval-with-z",
+    "href": "slides/04-1-inference-and-estimation.html#example-confidence-interval-with-z",
+    "title": "Inference and estimation",
+    "section": "Example: confidence interval with \\(z\\)",
+    "text": "Example: confidence interval with \\(z\\)\nSample of \\(n=50\\) students, mean weight \\(\\bar{x}=73.16\\) kg, population SD \\(\\sigma=8.63\\) (treated as known). Find the 90% CI.\n\n90% leaves 5% in each tail: \\(z=1.645\\)\nMargin of error: \\(1.645\\times\\dfrac{8.63}{\\sqrt{50}}\\approx2.0\\)\nCI: \\(73.16\\pm2.0=[71.2,\\ 75.2]\\) kg\n\nInterpretation: we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg."
   },
   {
     "objectID": "slides/04-1-inference-and-estimation.html#r-example-confidence-interval-with-z",
@@ -487,7 +564,14 @@
     "href": "slides/02-2-numerical-measures.html#business-case-summarizing-order-line-sales",
     "title": "Numerical measures",
     "section": "Business case: summarizing order-line sales",
-    "text": "Business case: summarizing order-line sales\nA retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers. ## Numerical measures\nNumbers that summarise the main features of a dataset.\n\n\n\n\n\n\n\n\nMeasure of…\nAnswers\nExamples\n\n\n\n\nCentral location\nWhat is a typical value?\nmean, median, mode\n\n\nDispersion\nHow spread out are the values?\nrange, MAD, variance, standard deviation, CV\n\n\nAssociation\nDo two variables move together?\ncovariance, correlation\n\n\nShape\nIs the distribution symmetric?\nskewness\n\n\nPosition\nWhere does a value stand among the others?\npercentiles, quartiles, IQR\n\n\n\nRunning example: the student dataset (8,239 records)."
+    "text": "Business case: summarizing order-line sales\nA retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#numerical-measures",
+    "href": "slides/02-2-numerical-measures.html#numerical-measures",
+    "title": "Numerical measures",
+    "section": "Numerical measures",
+    "text": "Numerical measures\nNumbers that summarise the main features of a dataset.\n\n\n\n\n\n\n\n\nMeasure of…\nAnswers\nExamples\n\n\n\n\nCentral location\nWhat is a typical value?\nmean, median, mode\n\n\nDispersion\nHow spread out are the values?\nrange, MAD, variance, standard deviation, CV\n\n\nAssociation\nDo two variables move together?\ncovariance, correlation\n\n\nShape\nIs the distribution symmetric?\nskewness\n\n\nPosition\nWhere does a value stand among the others?\npercentiles, quartiles, IQR\n\n\n\nRunning example: the student dataset (8,239 records)."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-numerical-measures",
@@ -501,7 +585,14 @@
     "href": "slides/02-2-numerical-measures.html#mean-median-and-mode",
     "title": "Numerical measures",
     "section": "Mean, median and mode",
-    "text": "Mean, median and mode\n\n\n\n\n\n\n\n\nMeasure\nDefinition\nSensitive to outliers?\n\n\n\n\nMean \\(\\bar{x}=\\dfrac{\\sum x_i}{n}\\)\nadd all values, divide by how many\nyes\n\n\nMedian\nthe middle value of the sorted data (the average of the two middle values if \\(n\\) is even)\nno\n\n\nMode\nthe most frequent value; there can be more than one\nno\n\n\n\nExample: data = $1, $2, $3, $3, $3, $1, $100\n\nMean = 113 / 7 = $16.14, although most values are about $3.\nSorted: 1, 1, 2, 3, 3, 3, 100, so the median = $3. Mode = $3.\nOne extreme value pulls the mean; the median stays put. ## Central location in R\nMean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a right-skewed distribution).\nReport the median when the data are skewed or have outliers.\nExcel: AVERAGE, MEDIAN, MODE.SNGL (or MODE.MULT for ties)."
+    "text": "Mean, median and mode\n\n\n\n\n\n\n\n\nMeasure\nDefinition\nSensitive to outliers?\n\n\n\n\nMean \\(\\bar{x}=\\dfrac{\\sum x_i}{n}\\)\nadd all values, divide by how many\nyes\n\n\nMedian\nthe middle value of the sorted data (the average of the two middle values if \\(n\\) is even)\nno\n\n\nMode\nthe most frequent value; there can be more than one\nno\n\n\n\nExample: data = $1, $2, $3, $3, $3, $1, $100\n\nMean = 113 / 7 = $16.14, although most values are about $3.\nSorted: 1, 1, 2, 3, 3, 3, 100, so the median = $3. Mode = $3.\nOne extreme value pulls the mean; the median stays put."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#central-location-in-r",
+    "href": "slides/02-2-numerical-measures.html#central-location-in-r",
+    "title": "Numerical measures",
+    "section": "Central location in R",
+    "text": "Central location in R\n\nMean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a right-skewed distribution).\nReport the median when the data are skewed or have outliers.\nExcel: AVERAGE, MEDIAN, MODE.SNGL (or MODE.MULT for ties)."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-central-location-in-r",
@@ -515,7 +606,21 @@
     "href": "slides/02-2-numerical-measures.html#why-we-also-need-spread",
     "title": "Numerical measures",
     "section": "Why we also need spread",
-    "text": "Why we also need spread\nFive datasets with the same mean but very different values:\n\n\n\n\nS1\nS2\nS3\nS4\nS5\n\n\n\n\n\n100\n200\n0\n−600\n−2000\n\n\n\n200\n200\n600\n600\n2500\n\n\n\n300\n200\n0\n600\n100\n\n\nMean\n200\n200\n200\n200\n200\n\n\nRange\n200\n0\n600\n1200\n4500\n\n\n\n\nRange = maximum − minimum: the simplest measure of dispersion.\nIt uses only two values, so one outlier changes it: for $1, $2, $3, $3, $3, $1, $100 the range is $99. ## MAD, variance and standard deviation\n\nMeasure how far all observations are from the mean. Plain deviations \\(x_i-\\bar{x}\\) always sum to 0, so we remove the signs:\n\n\nMean absolute deviation (MAD)\n\\[\\text{MAD}=\\frac{\\sum |x_i-\\bar{x}|}{n}\\]\nAverage absolute distance from the mean; all distances count equally.\n\nSample variance and standard deviation\n\\[s^2=\\frac{\\sum (x_i-\\bar{x})^2}{n-1}, \\qquad s=\\sqrt{s^2}\\]\nSquaring gives large distances more weight.\n\n\nThe variance is in squared units; the standard deviation is back in the original units.\nPopulation versions divide by \\(N\\) and use \\(\\mu\\) and \\(\\sigma\\). The sample uses \\(n-1\\) so that \\(s^2\\) is an unbiased estimate of \\(\\sigma^2\\). ## Dispersion in R\nAges span 46 years; a typical student is about 6 years from the mean.\nRange, MAD and SD are in years; the variance is in years².\nR’s mad() is the median absolute deviation, a different measure, so we compute MAD directly.\nExcel: MAX − MIN, AVEDEV, VAR.S, STDEV.S (VAR.P, STDEV.P for a population)."
+    "text": "Why we also need spread\nFive datasets with the same mean but very different values:\n\n\n\n\nS1\nS2\nS3\nS4\nS5\n\n\n\n\n\n100\n200\n0\n−600\n−2000\n\n\n\n200\n200\n600\n600\n2500\n\n\n\n300\n200\n0\n600\n100\n\n\nMean\n200\n200\n200\n200\n200\n\n\nRange\n200\n0\n600\n1200\n4500\n\n\n\n\nRange = maximum − minimum: the simplest measure of dispersion.\nIt uses only two values, so one outlier changes it: for $1, $2, $3, $3, $3, $1, $100 the range is $99."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#mad-variance-and-standard-deviation",
+    "href": "slides/02-2-numerical-measures.html#mad-variance-and-standard-deviation",
+    "title": "Numerical measures",
+    "section": "MAD, variance and standard deviation",
+    "text": "MAD, variance and standard deviation\nMeasure how far all observations are from the mean. Plain deviations \\(x_i-\\bar{x}\\) always sum to 0, so we remove the signs:\n\n\nMean absolute deviation (MAD)\n\\[\\text{MAD}=\\frac{\\sum |x_i-\\bar{x}|}{n}\\]\nAverage absolute distance from the mean; all distances count equally.\n\nSample variance and standard deviation\n\\[s^2=\\frac{\\sum (x_i-\\bar{x})^2}{n-1}, \\qquad s=\\sqrt{s^2}\\]\nSquaring gives large distances more weight.\n\n\nThe variance is in squared units; the standard deviation is back in the original units.\nPopulation versions divide by \\(N\\) and use \\(\\mu\\) and \\(\\sigma\\). The sample uses \\(n-1\\) so that \\(s^2\\) is an unbiased estimate of \\(\\sigma^2\\)."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#dispersion-in-r",
+    "href": "slides/02-2-numerical-measures.html#dispersion-in-r",
+    "title": "Numerical measures",
+    "section": "Dispersion in R",
+    "text": "Dispersion in R\n\nAges span 46 years; a typical student is about 6 years from the mean.\nRange, MAD and SD are in years; the variance is in years².\nR’s mad() is the median absolute deviation, a different measure, so we compute MAD directly.\nExcel: MAX − MIN, AVEDEV, VAR.S, STDEV.S (VAR.P, STDEV.P for a population)."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-dispersion-in-r",
@@ -543,7 +648,14 @@
     "href": "slides/02-2-numerical-measures.html#business-case-discount-and-sales-moving-together",
     "title": "Numerical measures",
     "section": "Business case: discount and sales moving together",
-    "text": "Business case: discount and sales moving together\nAn analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect. ## Covariance\nDo two numerical variables move together linearly?\n\\[\\text{cov}(x,y)=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{n-1}\\]\n\nPositive: \\(x\\) and \\(y\\) move in the same direction. Negative: opposite directions. Near 0: no linear relationship.\nLimitation: the value depends on the units, so its size is hard to interpret.\n\nChanging metres to centimetres multiplies the covariance by 100, but the correlation does not change."
+    "text": "Business case: discount and sales moving together\nAn analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#covariance",
+    "href": "slides/02-2-numerical-measures.html#covariance",
+    "title": "Numerical measures",
+    "section": "Covariance",
+    "text": "Covariance\nDo two numerical variables move together linearly?\n\\[\\text{cov}(x,y)=\\frac{\\sum (x_i-\\bar{x})(y_i-\\bar{y})}{n-1}\\]\n\nPositive: \\(x\\) and \\(y\\) move in the same direction. Negative: opposite directions. Near 0: no linear relationship.\nLimitation: the value depends on the units, so its size is hard to interpret.\n\nChanging metres to centimetres multiplies the covariance by 100, but the correlation does not change."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-covariance",
@@ -571,7 +683,14 @@
     "href": "slides/02-2-numerical-measures.html#business-case-an-uneven-sales-distribution",
     "title": "Numerical measures",
     "section": "Business case: an uneven sales distribution",
-    "text": "Business case: an uneven sales distribution\nA manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values. ## Skewness\n\n\n\n\n\n\nSkewness\nShape\nMean vs median\n\n\n\n\npositive\nlong tail to the right\nmean &gt; median\n\n\nabout 0\nsymmetric\nmean ≈ median\n\n\nnegative\nlong tail to the left\nmean &lt; median\n\n\n\nRule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. Excel: SKEW.\n\nAges are highly right-skewed: most students are 18–25, with a long tail of older students."
+    "text": "Business case: an uneven sales distribution\nA manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#skewness",
+    "href": "slides/02-2-numerical-measures.html#skewness",
+    "title": "Numerical measures",
+    "section": "Skewness",
+    "text": "Skewness\n\n\n\n\n\n\nSkewness\nShape\nMean vs median\n\n\n\n\npositive\nlong tail to the right\nmean &gt; median\n\n\nabout 0\nsymmetric\nmean ≈ median\n\n\nnegative\nlong tail to the left\nmean &lt; median\n\n\n\nRule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. Excel: SKEW.\n\nAges are highly right-skewed: most students are 18–25, with a long tail of older students."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-skewness",
@@ -585,7 +704,14 @@
     "href": "slides/02-2-numerical-measures.html#business-case-comparing-sales-thresholds",
     "title": "Numerical measures",
     "section": "Business case: comparing sales thresholds",
-    "text": "Business case: comparing sales thresholds\nA team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one. ## Percentiles and quartiles\n\nThe \\(p\\)th percentile is the value below which \\(p\\)% of the data fall. A score at the 80th percentile beats 80% of the scores.\nQuartiles split the sorted data into four equal parts: \\(Q_1\\) = 25th, \\(Q_2\\) = median = 50th, \\(Q_3\\) = 75th percentile.\n90% of the students are 186 cm or shorter.\nThe middle half of the heights lies between 163 and 180 cm.\nExcel: PERCENTILE.INC, QUARTILE.INC (the .EXC versions use a slightly different rule)."
+    "text": "Business case: comparing sales thresholds\nA team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#percentiles-and-quartiles",
+    "href": "slides/02-2-numerical-measures.html#percentiles-and-quartiles",
+    "title": "Numerical measures",
+    "section": "Percentiles and quartiles",
+    "text": "Percentiles and quartiles\n\nThe \\(p\\)th percentile is the value below which \\(p\\)% of the data fall. A score at the 80th percentile beats 80% of the scores.\nQuartiles split the sorted data into four equal parts: \\(Q_1\\) = 25th, \\(Q_2\\) = median = 50th, \\(Q_3\\) = 75th percentile.\n90% of the students are 186 cm or shorter.\nThe middle half of the heights lies between 163 and 180 cm.\nExcel: PERCENTILE.INC, QUARTILE.INC (the .EXC versions use a slightly different rule)."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-percentiles-and-quartiles",
@@ -599,7 +725,21 @@
     "href": "slides/02-2-numerical-measures.html#business-case-comparing-groups-of-order-lines",
     "title": "Numerical measures",
     "section": "Business case: comparing groups of order lines",
-    "text": "Business case: comparing groups of order lines\nA manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison. ## Boxplots\nA boxplot (box-and-whisker plot) displays a distribution with its five-number summary: minimum, \\(Q_1\\), median, \\(Q_3\\), maximum.\n\n\nThe box runs from \\(Q_1\\) to \\(Q_3\\): the middle 50% of the data. The line inside is the median.\nThe whiskers reach the most extreme values within 1.5 IQR of the box.\nPoints beyond the whiskers are potential outliers.\nA median off-centre in the box, or one long whisker, signals skewness. ## Comparing groups with boxplots\nMale students are taller than female students on average: the whole box is higher.\nTurkish and Russian male students have similar medians and spreads."
+    "text": "Business case: comparing groups of order lines\nA manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#boxplots",
+    "href": "slides/02-2-numerical-measures.html#boxplots",
+    "title": "Numerical measures",
+    "section": "Boxplots",
+    "text": "Boxplots\nA boxplot (box-and-whisker plot) displays a distribution with its five-number summary: minimum, \\(Q_1\\), median, \\(Q_3\\), maximum.\n\n\nThe box runs from \\(Q_1\\) to \\(Q_3\\): the middle 50% of the data. The line inside is the median.\nThe whiskers reach the most extreme values within 1.5 IQR of the box.\nPoints beyond the whiskers are potential outliers.\nA median off-centre in the box, or one long whisker, signals skewness."
+  },
+  {
+    "objectID": "slides/02-2-numerical-measures.html#comparing-groups-with-boxplots",
+    "href": "slides/02-2-numerical-measures.html#comparing-groups-with-boxplots",
+    "title": "Numerical measures",
+    "section": "Comparing groups with boxplots",
+    "text": "Comparing groups with boxplots\n\nMale students are taller than female students on average: the whole box is higher.\nTurkish and Russian male students have similar medians and spreads."
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#r-comparing-groups-with-boxplots",
@@ -935,7 +1075,49 @@
     "href": "slides/02-1-data-tables-and-charts.html#what-is-statistics",
     "title": "Data, tables and charts",
     "section": "What is statistics?",
-    "text": "What is statistics?\nStatistics is the science of collecting, organising, analysing and presenting data to extract useful information for decisions: data-driven decisions under uncertainty.\n\n\n\n\n\n\n\n\nBranch\nWhat it does\nExample\n\n\n\n\nDescriptive statistics\nsummarises and explains data with tables, charts and numbers\na store owner computes the average and the standard deviation of daily sales\n\n\nInferential statistics\ndraws conclusions about a population from a sample\na drug tested on 100 patients; conclusions about all patients\n\n\n\n\nPopulation: all the items we are interested in (people, products, transactions, branches…).\nSample: the subset of the population that we actually observe.\n\nThis part: descriptive statistics. Inference comes in Parts 3 and 4. ## Types of data and levels of measurement\n\n\nCategorical (qualitative): groups or labels. Car brand; yes/no answers.\nNumerical (quantitative): numbers we can measure.\n\nDiscrete: counted values, such as the number of children.\nContinuous: measured on a scale, such as weight or height.\n\n\n\n\n\nLevel\nType\nOrder?\nTrue zero?\nExample\n\n\n\n\nNominal\ncategorical\nno\nno\nseason, country\n\n\nOrdinal\ncategorical\nyes\nno\nmeal rating: poor … delicious\n\n\nInterval\nnumerical\nyes\nno\ntemperature in °C\n\n\nRatio\nnumerical\nyes\nyes\nheight, income, kelvin\n\n\n\n\nWhy it matters: the type and level decide\n\nwhich chart fits (bar chart for categories, histogram for numbers);\nwhich summary makes sense (no mean of countries; ratios such as “twice as tall” only on a ratio scale);\nwhich test to use later (chi-square for categories, t-test or ANOVA for numbers). ## Collecting data\n\nBefore summarising data, ask how they were obtained.\n\nPrimary data: collected for the current study (a new customer survey). Fits the question, but costs time and money.\nSecondary data: already exist for another purpose (sales records, published statistics). Fast, but check the definitions, dates and coverage.\n\n\n\n\n\n\n\n\n\nApproach\nTells us…\nMain limitation\n\n\n\n\nSurvey\nwhat people report, prefer or believe\nreports may differ from actual behaviour\n\n\nObservation\nwhat people do, how a process runs\nmotives stay unknown\n\n\nBusiness records\nwhat was recorded during operations\nmissing events, changing definitions\n\n\nDesigned experiment\nwhether an intervention causes a change\nneeds controlled, ethical random assignment\n\n\n\nOnly a randomised experiment supports cause-and-effect claims; an association in routine data does not. ## Census, sample and sampling methods\n\nCensus: data from every unit. Sample: a selected subset. Sampling frame: the list we select from.\nEligible population → frame → selected sample → respondents: these need not be the same people.\n\n\n\n\n\n\n\n\n\nMethod\nHow it works\nBank example\n\n\n\n\nSimple random\nrandomly select from a complete list\ndraw customers at random from the customer list\n\n\nSystematic\nrandom start, then every \\(k\\)th unit\nstart among the first 20 names, then every 20th\n\n\nStratified\nsplit into groups, sample within every group\nsample within each age group: 18–29, 30–59, 60+\n\n\nCluster\nrandomly select some groups, study units inside them\npick some branches, survey their customers\n\n\nNonprobability\nconvenience, volunteers, experts\nuseful for pilots; not representative\n\n\n\nProbability samples give every unit a known chance of selection. A large opt-in sample is still not a probability sample. ## Four sources of survey error\n\n\n\n\n\n\n\n\nError\nQuestion to ask\nBank example\n\n\n\n\nCoverage\nCould the whole target population be selected?\nsampling only mobile-app users misses other customers\n\n\nNonresponse\nDid the selected people answer?\nunhappy customers ignore the invitation\n\n\nSampling\nHow much would the estimate vary between samples?\na different random sample gives a slightly different %\n\n\nMeasurement\nDo the answers measure what we intended?\n“How excellent was our fast, friendly service?” is a leading question\n\n\n\n\nCoverage, nonresponse and measurement errors are non-sampling errors: they affect a census too.\nFix them with a good frame, reminders and alternative modes, neutral questions and a pilot before launch. ## Business case: a retailer’s sales records\n\nA manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table. ## The student dataset\n8,239 records of students: gender, age, height, weight, country, major.\n\nCategorical: gender, country, major. Numerical: age (years), height (cm), weight (kg).\nA supplied teaching dataset, not a verified random sample. The file spells Russia as “Russa”; we keep that label."
+    "text": "What is statistics?\nStatistics is the science of collecting, organising, analysing and presenting data to extract useful information for decisions: data-driven decisions under uncertainty.\n\n\n\n\n\n\n\n\nBranch\nWhat it does\nExample\n\n\n\n\nDescriptive statistics\nsummarises and explains data with tables, charts and numbers\na store owner computes the average and the standard deviation of daily sales\n\n\nInferential statistics\ndraws conclusions about a population from a sample\na drug tested on 100 patients; conclusions about all patients\n\n\n\n\nPopulation: all the items we are interested in (people, products, transactions, branches…).\nSample: the subset of the population that we actually observe.\n\nThis part: descriptive statistics. Inference comes in Parts 3 and 4."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#types-of-data-and-levels-of-measurement",
+    "href": "slides/02-1-data-tables-and-charts.html#types-of-data-and-levels-of-measurement",
+    "title": "Data, tables and charts",
+    "section": "Types of data and levels of measurement",
+    "text": "Types of data and levels of measurement\n\n\nCategorical (qualitative): groups or labels. Car brand; yes/no answers.\nNumerical (quantitative): numbers we can measure.\n\nDiscrete: counted values, such as the number of children.\nContinuous: measured on a scale, such as weight or height.\n\n\n\n\n\nLevel\nType\nOrder?\nTrue zero?\nExample\n\n\n\n\nNominal\ncategorical\nno\nno\nseason, country\n\n\nOrdinal\ncategorical\nyes\nno\nmeal rating: poor … delicious\n\n\nInterval\nnumerical\nyes\nno\ntemperature in °C\n\n\nRatio\nnumerical\nyes\nyes\nheight, income, kelvin\n\n\n\n\nWhy it matters: the type and level decide\n\nwhich chart fits (bar chart for categories, histogram for numbers);\nwhich summary makes sense (no mean of countries; ratios such as “twice as tall” only on a ratio scale);\nwhich test to use later (chi-square for categories, t-test or ANOVA for numbers)."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#collecting-data",
+    "href": "slides/02-1-data-tables-and-charts.html#collecting-data",
+    "title": "Data, tables and charts",
+    "section": "Collecting data",
+    "text": "Collecting data\nBefore summarising data, ask how they were obtained.\n\nPrimary data: collected for the current study (a new customer survey). Fits the question, but costs time and money.\nSecondary data: already exist for another purpose (sales records, published statistics). Fast, but check the definitions, dates and coverage.\n\n\n\n\n\n\n\n\n\nApproach\nTells us…\nMain limitation\n\n\n\n\nSurvey\nwhat people report, prefer or believe\nreports may differ from actual behaviour\n\n\nObservation\nwhat people do, how a process runs\nmotives stay unknown\n\n\nBusiness records\nwhat was recorded during operations\nmissing events, changing definitions\n\n\nDesigned experiment\nwhether an intervention causes a change\nneeds controlled, ethical random assignment\n\n\n\nOnly a randomised experiment supports cause-and-effect claims; an association in routine data does not."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#census-sample-and-sampling-methods",
+    "href": "slides/02-1-data-tables-and-charts.html#census-sample-and-sampling-methods",
+    "title": "Data, tables and charts",
+    "section": "Census, sample and sampling methods",
+    "text": "Census, sample and sampling methods\n\nCensus: data from every unit. Sample: a selected subset. Sampling frame: the list we select from.\nEligible population → frame → selected sample → respondents: these need not be the same people.\n\n\n\n\n\n\n\n\n\nMethod\nHow it works\nBank example\n\n\n\n\nSimple random\nrandomly select from a complete list\ndraw customers at random from the customer list\n\n\nSystematic\nrandom start, then every \\(k\\)th unit\nstart among the first 20 names, then every 20th\n\n\nStratified\nsplit into groups, sample within every group\nsample within each age group: 18–29, 30–59, 60+\n\n\nCluster\nrandomly select some groups, study units inside them\npick some branches, survey their customers\n\n\nNonprobability\nconvenience, volunteers, experts\nuseful for pilots; not representative\n\n\n\nProbability samples give every unit a known chance of selection. A large opt-in sample is still not a probability sample."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#four-sources-of-survey-error",
+    "href": "slides/02-1-data-tables-and-charts.html#four-sources-of-survey-error",
+    "title": "Data, tables and charts",
+    "section": "Four sources of survey error",
+    "text": "Four sources of survey error\n\n\n\n\n\n\n\n\nError\nQuestion to ask\nBank example\n\n\n\n\nCoverage\nCould the whole target population be selected?\nsampling only mobile-app users misses other customers\n\n\nNonresponse\nDid the selected people answer?\nunhappy customers ignore the invitation\n\n\nSampling\nHow much would the estimate vary between samples?\na different random sample gives a slightly different %\n\n\nMeasurement\nDo the answers measure what we intended?\n“How excellent was our fast, friendly service?” is a leading question\n\n\n\n\nCoverage, nonresponse and measurement errors are non-sampling errors: they affect a census too.\nFix them with a good frame, reminders and alternative modes, neutral questions and a pilot before launch."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#business-case-a-retailers-sales-records",
+    "href": "slides/02-1-data-tables-and-charts.html#business-case-a-retailers-sales-records",
+    "title": "Data, tables and charts",
+    "section": "Business case: a retailer’s sales records",
+    "text": "Business case: a retailer’s sales records\nA manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#the-student-dataset",
+    "href": "slides/02-1-data-tables-and-charts.html#the-student-dataset",
+    "title": "Data, tables and charts",
+    "section": "The student dataset",
+    "text": "The student dataset\n8,239 records of students: gender, age, height, weight, country, major.\n\nCategorical: gender, country, major. Numerical: age (years), height (cm), weight (kg).\nA supplied teaching dataset, not a verified random sample. The file spells Russia as “Russa”; we keep that label."
   },
   {
     "objectID": "slides/02-1-data-tables-and-charts.html#r-the-student-dataset",
@@ -991,7 +1173,14 @@
     "href": "slides/02-1-data-tables-and-charts.html#business-case-comparing-product-categories",
     "title": "Data, tables and charts",
     "section": "Business case: comparing product categories",
-    "text": "Business case: comparing product categories\nA retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer. ## Charts for categorical data: bar and pie\n\nBar chart: bar length is proportional to the count; best for comparing categories.\nPie chart: slices show shares of a whole; similar slices are hard to compare, so give the table too."
+    "text": "Business case: comparing product categories\nA retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#charts-for-categorical-data-bar-and-pie",
+    "href": "slides/02-1-data-tables-and-charts.html#charts-for-categorical-data-bar-and-pie",
+    "title": "Data, tables and charts",
+    "section": "Charts for categorical data: bar and pie",
+    "text": "Charts for categorical data: bar and pie\n\nBar chart: bar length is proportional to the count; best for comparing categories.\nPie chart: slices show shares of a whole; similar slices are hard to compare, so give the table too."
   },
   {
     "objectID": "slides/02-1-data-tables-and-charts.html#r-charts-for-categorical-data-bar-and-pie",
@@ -1061,7 +1250,14 @@
     "href": "slides/02-1-data-tables-and-charts.html#business-case-the-shape-of-order-line-sales",
     "title": "Data, tables and charts",
     "section": "Business case: the shape of order-line sales",
-    "text": "Business case: the shape of order-line sales\nAn analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set. ## Charts for numerical data: dot plot and histogram\n\nDot plot: one dot per observation; good for small datasets.\nHistogram: groups values into bins and shows the count in each; works for any size."
+    "text": "Business case: the shape of order-line sales\nAn analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#charts-for-numerical-data-dot-plot-and-histogram",
+    "href": "slides/02-1-data-tables-and-charts.html#charts-for-numerical-data-dot-plot-and-histogram",
+    "title": "Data, tables and charts",
+    "section": "Charts for numerical data: dot plot and histogram",
+    "text": "Charts for numerical data: dot plot and histogram\n\nDot plot: one dot per observation; good for small datasets.\nHistogram: groups values into bins and shows the count in each; works for any size."
   },
   {
     "objectID": "slides/02-1-data-tables-and-charts.html#r-charts-for-numerical-data-dot-plot-and-histogram",
@@ -1075,7 +1271,21 @@
     "href": "slides/02-1-data-tables-and-charts.html#reading-a-histogram-shape",
     "title": "Data, tables and charts",
     "section": "Reading a histogram: shape",
-    "text": "Reading a histogram: shape\nA histogram shows the shape, centre, spread and any unusual values of a numerical variable.\n\n\n\n\n\n\n\nModes: one peak (unimodal), two (bimodal) or more (multimodal).\nSkewness: a long tail to the right (positive) or to the left (negative). The student ages are right-skewed.\nOutliers: values far from the rest. Investigate them; do not delete them automatically. ## Business case: discount and sales\n\nAn analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change. ## Scatter plot: two numerical variables\nEach point is one student: height across, weight up.\nLook for:\n\ndirection: positive or negative;\nform: straight line or curve;\nstrength: tight or scattered;\nunusual points.\n\nTaller students tend to weigh more: a strong positive relationship, slightly curved.\nAn association does not prove that one variable causes the other."
+    "text": "Reading a histogram: shape\nA histogram shows the shape, centre, spread and any unusual values of a numerical variable.\n\n\n\n\n\n\n\nModes: one peak (unimodal), two (bimodal) or more (multimodal).\nSkewness: a long tail to the right (positive) or to the left (negative). The student ages are right-skewed.\nOutliers: values far from the rest. Investigate them; do not delete them automatically."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#business-case-discount-and-sales",
+    "href": "slides/02-1-data-tables-and-charts.html#business-case-discount-and-sales",
+    "title": "Data, tables and charts",
+    "section": "Business case: discount and sales",
+    "text": "Business case: discount and sales\nAn analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change."
+  },
+  {
+    "objectID": "slides/02-1-data-tables-and-charts.html#scatter-plot-two-numerical-variables",
+    "href": "slides/02-1-data-tables-and-charts.html#scatter-plot-two-numerical-variables",
+    "title": "Data, tables and charts",
+    "section": "Scatter plot: two numerical variables",
+    "text": "Scatter plot: two numerical variables\nEach point is one student: height across, weight up.\nLook for:\n\ndirection: positive or negative;\nform: straight line or curve;\nstrength: tight or scattered;\nunusual points.\n\nTaller students tend to weigh more: a strong positive relationship, slightly curved.\nAn association does not prove that one variable causes the other."
   },
   {
     "objectID": "slides/02-1-data-tables-and-charts.html#r-scatter-plot-two-numerical-variables",
@@ -1096,14 +1306,35 @@
     "href": "slides/03-probability-foundations.html#what-is-probability",
     "title": "Probability foundations",
     "section": "What is probability?",
-    "text": "What is probability?\nProbability is the chance that an event will occur.\n\nAlways between 0 (impossible) and 1 (certain).\nIt describes the long run: draw a card many times (with replacement) and the share of black cards approaches 0.50.\n\n\n\n\n\n\n\n\n\nApproach\nWhere it comes from\nExample\n\n\n\n\nA priori (classical)\nknown, equally likely outcomes\n\\(P(\\text{black card})=26/52=0.50\\)\n\n\nEmpirical\nobserved data\n60% of poll respondents prefer a candidate\n\n\nSubjective\npersonal judgement\na manager thinks a product has a 0.6 chance of success\n\n\n\nThis lesson mostly uses the empirical approach: \\(P=\\dfrac{X}{T}=\\dfrac{\\text{ways the event occurs}}{\\text{total outcomes}}\\). ## Sample space and events\nRandom experiment: select one household at random from 1,000 surveyed households.\n\n\n\nOutcome: one possible result (one household).\nSample space: the set of all possible outcomes (the 1,000 households). 1,000 is the sample size.\nEvent: a subset of the sample space, e.g. the 250 households that planned to purchase.\nComplement: “not planned” is everything not in “planned” (the textbook uses letters and a prime: \\(A'\\)).\n\n\nTable 4.1 Big-screen TV survey\n\n\n\nPlanned?\nBought: Yes\nBought: No\nTotal\n\n\n\n\nYes\n200\n50\n250\n\n\nNo\n100\n650\n750\n\n\nTotal\n300\n700\n1,000\n\n\n\nEvents: planned = planned to purchase, purchased = actually purchased."
+    "text": "What is probability?\nProbability is the chance that an event will occur.\n\nAlways between 0 (impossible) and 1 (certain).\nIt describes the long run: draw a card many times (with replacement) and the share of black cards approaches 0.50.\n\n\n\n\n\n\n\n\n\nApproach\nWhere it comes from\nExample\n\n\n\n\nA priori (classical)\nknown, equally likely outcomes\n\\(P(\\text{black card})=26/52=0.50\\)\n\n\nEmpirical\nobserved data\n60% of poll respondents prefer a candidate\n\n\nSubjective\npersonal judgement\na manager thinks a product has a 0.6 chance of success\n\n\n\nThis lesson mostly uses the empirical approach: \\(P=\\dfrac{X}{T}=\\dfrac{\\text{ways the event occurs}}{\\text{total outcomes}}\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#sample-space-and-events",
+    "href": "slides/03-probability-foundations.html#sample-space-and-events",
+    "title": "Probability foundations",
+    "section": "Sample space and events",
+    "text": "Sample space and events\nRandom experiment: select one household at random from 1,000 surveyed households.\n\n\n\nOutcome: one possible result (one household).\nSample space: the set of all possible outcomes (the 1,000 households). 1,000 is the sample size.\nEvent: a subset of the sample space, e.g. the 250 households that planned to purchase.\nComplement: “not planned” is everything not in “planned” (the textbook uses letters and a prime: \\(A'\\)).\n\n\nTable 4.1 Big-screen TV survey\n\n\n\nPlanned?\nBought: Yes\nBought: No\nTotal\n\n\n\n\nYes\n200\n50\n250\n\n\nNo\n100\n650\n750\n\n\nTotal\n300\n700\n1,000\n\n\n\nEvents: planned = planned to purchase, purchased = actually purchased."
   },
   {
     "objectID": "slides/03-probability-foundations.html#marginal-joint-and-or",
     "href": "slides/03-probability-foundations.html#marginal-joint-and-or",
     "title": "Probability foundations",
     "section": "Marginal, joint and “or”",
-    "text": "Marginal, joint and “or”\n\nMarginal (simple): one event, read from a table margin. \\(P(\\text{planned})=\\dfrac{250}{1{,}000}=0.25\\), \\(\\quad P(\\text{purchased})=\\dfrac{300}{1{,}000}=0.30\\), \\(\\quad P(\\text{not planned})=1-0.25=0.75\\)\nJoint: both events together, one cell of the table. \\(P(\\text{planned and purchased})=\\dfrac{200}{1{,}000}=0.20\\)\nAddition rule: at least one of the events. \\(P(\\text{planned or purchased})=P(\\text{planned})+P(\\text{purchased})-P(\\text{planned and purchased})\\)\n\\(\\qquad=0.25+0.30-0.20=0.35\\)\n\n\n\nMutually exclusive: cannot both occur (“planned” and “not planned”).\nCollectively exhaustive: one of them must occur (“planned” and “not planned” again). ## Conditional probability and independence\n\nConditional probability: the chance of purchased given planned. Keep only the 250 planners.\n\\[P(\\text{purchased}\\mid\\text{planned})=\\frac{P(\\text{planned and purchased})}{P(\\text{planned})}=\\frac{0.20}{0.25}=0.80\\]\n\n\n\n\n\n\n\n\n\nReference group\nHouseholds\nBought\nProbability\n\n\n\n\nall households, \\(P(\\text{purchased})\\)\n1,000\n300\n0.30\n\n\nplanners, \\(P(\\text{purchased}\\mid\\text{planned})\\)\n250\n200\n0.80\n\n\nnon-planners, \\(P(\\text{purchased}\\mid\\text{not planned})\\)\n750\n100\n0.13\n\n\n\n\nIndependent events: \\(P(\\text{purchased}\\mid\\text{planned})=P(\\text{purchased})\\). Here \\(0.80\\neq0.30\\), so planning and buying are dependent.\nGeneral rule: \\(P(\\text{planned and purchased})=P(\\text{planned})\\,P(\\text{purchased}\\mid\\text{planned})\\).\nOnly for independent events does it become \\(P(\\text{planned})\\,P(\\text{purchased})\\). ## Try it in R: the TV survey\n\nmatrix() stores the table; sum(survey[\"yes\", ]) adds a row, sum(survey[, \"yes\"]) adds a column."
+    "text": "Marginal, joint and “or”\n\nMarginal (simple): one event, read from a table margin. \\(P(\\text{planned})=\\dfrac{250}{1{,}000}=0.25\\), \\(\\quad P(\\text{purchased})=\\dfrac{300}{1{,}000}=0.30\\), \\(\\quad P(\\text{not planned})=1-0.25=0.75\\)\nJoint: both events together, one cell of the table. \\(P(\\text{planned and purchased})=\\dfrac{200}{1{,}000}=0.20\\)\nAddition rule: at least one of the events. \\(P(\\text{planned or purchased})=P(\\text{planned})+P(\\text{purchased})-P(\\text{planned and purchased})\\)\n\\(\\qquad=0.25+0.30-0.20=0.35\\)\n\n\n\nMutually exclusive: cannot both occur (“planned” and “not planned”).\nCollectively exhaustive: one of them must occur (“planned” and “not planned” again)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#conditional-probability-and-independence",
+    "href": "slides/03-probability-foundations.html#conditional-probability-and-independence",
+    "title": "Probability foundations",
+    "section": "Conditional probability and independence",
+    "text": "Conditional probability and independence\nConditional probability: the chance of purchased given planned. Keep only the 250 planners.\n\\[P(\\text{purchased}\\mid\\text{planned})=\\frac{P(\\text{planned and purchased})}{P(\\text{planned})}=\\frac{0.20}{0.25}=0.80\\]\n\n\n\n\n\n\n\n\n\nReference group\nHouseholds\nBought\nProbability\n\n\n\n\nall households, \\(P(\\text{purchased})\\)\n1,000\n300\n0.30\n\n\nplanners, \\(P(\\text{purchased}\\mid\\text{planned})\\)\n250\n200\n0.80\n\n\nnon-planners, \\(P(\\text{purchased}\\mid\\text{not planned})\\)\n750\n100\n0.13\n\n\n\n\nIndependent events: \\(P(\\text{purchased}\\mid\\text{planned})=P(\\text{purchased})\\). Here \\(0.80\\neq0.30\\), so planning and buying are dependent.\nGeneral rule: \\(P(\\text{planned and purchased})=P(\\text{planned})\\,P(\\text{purchased}\\mid\\text{planned})\\).\nOnly for independent events does it become \\(P(\\text{planned})\\,P(\\text{purchased})\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#try-it-in-r-the-tv-survey",
+    "href": "slides/03-probability-foundations.html#try-it-in-r-the-tv-survey",
+    "title": "Probability foundations",
+    "section": "Try it in R: the TV survey",
+    "text": "Try it in R: the TV survey\nmatrix() stores the table; sum(survey[\"yes\", ]) adds a row, sum(survey[, \"yes\"]) adds a column."
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-try-it-in-r-the-tv-survey",
@@ -1124,7 +1355,14 @@
     "href": "slides/03-probability-foundations.html#probability-distributions",
     "title": "Probability foundations",
     "section": "Probability distributions",
-    "text": "Probability distributions\nA probability distribution lists every possible value of a random variable with its probability.\n\nDiscrete: the probability mass function (PMF), \\(P(X=x)\\).\nContinuous: the probability density function (PDF), \\(f(x)\\). Probability is the area under the curve.\nBoth: the cumulative distribution function (CDF), \\(F(x)=P(X\\le x)\\).\n\nValid distribution: every probability is between 0 and 1, and all probabilities add to 1.\nSummary numbers\n\nExpected value (mean): \\(E(X)=\\mu=\\sum x\\,P(x)\\), a probability-weighted average.\nVariance: \\(\\sigma^2=\\sum (x-\\mu)^2P(x)\\); standard deviation \\(\\sigma=\\sqrt{\\sigma^2}\\). ## Example: mortgages approved per week\n\n\\(X\\) = number of home mortgages approved per week at a bank branch (textbook Table 5.1).\n\n\n\n\\(x\\)\n0\n1\n2\n3\n4\n5\n6\n\n\n\n\n\\(P(X=x)\\)\n0.10\n0.10\n0.20\n0.30\n0.15\n0.10\n0.05\n\n\n\n\n\\(P(X\\ge4)=0.15+0.10+0.05=0.30\\)\n\\(P(X\\le2)=0.10+0.10+0.20=0.40\\)\n\\(E(X)=2.8\\) approvals per week (long-run average)\n\\(\\sigma=\\sqrt{2.46}\\approx1.57\\)"
+    "text": "Probability distributions\nA probability distribution lists every possible value of a random variable with its probability.\n\nDiscrete: the probability mass function (PMF), \\(P(X=x)\\).\nContinuous: the probability density function (PDF), \\(f(x)\\). Probability is the area under the curve.\nBoth: the cumulative distribution function (CDF), \\(F(x)=P(X\\le x)\\).\n\nValid distribution: every probability is between 0 and 1, and all probabilities add to 1.\nSummary numbers\n\nExpected value (mean): \\(E(X)=\\mu=\\sum x\\,P(x)\\), a probability-weighted average.\nVariance: \\(\\sigma^2=\\sum (x-\\mu)^2P(x)\\); standard deviation \\(\\sigma=\\sqrt{\\sigma^2}\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#example-mortgages-approved-per-week",
+    "href": "slides/03-probability-foundations.html#example-mortgages-approved-per-week",
+    "title": "Probability foundations",
+    "section": "Example: mortgages approved per week",
+    "text": "Example: mortgages approved per week\n\\(X\\) = number of home mortgages approved per week at a bank branch (textbook Table 5.1).\n\n\n\n\\(x\\)\n0\n1\n2\n3\n4\n5\n6\n\n\n\n\n\\(P(X=x)\\)\n0.10\n0.10\n0.20\n0.30\n0.15\n0.10\n0.05\n\n\n\n\n\\(P(X\\ge4)=0.15+0.10+0.05=0.30\\)\n\\(P(X\\le2)=0.10+0.10+0.20=0.40\\)\n\\(E(X)=2.8\\) approvals per week (long-run average)\n\\(\\sigma=\\sqrt{2.46}\\approx1.57\\)"
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-example-mortgages-approved-per-week",
@@ -1138,7 +1376,21 @@
     "href": "slides/03-probability-foundations.html#the-models-we-will-use",
     "title": "Probability foundations",
     "section": "The models we will use",
-    "text": "The models we will use\n\n\n\n\n\n\n\n\n\n\nModel\nType\nDescribes\nReal-life process\nR functions\n\n\n\n\nDiscrete uniform\ndiscrete\nequally likely whole numbers\na fair die\n—\n\n\nBinomial\ndiscrete\nsuccesses in \\(n\\) independent yes/no trials\ndefective cars in a batch\ndbinom, pbinom\n\n\nPoisson\ndiscrete\nevents in a fixed interval\ncalls per hour\ndpois, ppois\n\n\nContinuous uniform\ncontinuous\nequally likely values in an interval\ndelivery arrival time\npunif\n\n\nExponential\ncontinuous\nwaiting time until the next event\ntime between ATM customers\npexp\n\n\nNormal\ncontinuous\nbell-shaped measurements\nexam scores, heights\npnorm\n\n\n\nIn R: d… gives \\(P(X=x)\\) for discrete models (the density for continuous ones); p… gives \\(P(X\\le x)\\); add lower.tail = FALSE for \\(P(X&gt;x)\\). ## Business case: an equally likely store draw\nA retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data. ## Discrete uniform distribution\nEvery whole number from \\(a\\) to \\(b\\) is equally likely.\n\nPMF: \\(P(X=x)=\\dfrac{1}{b-a+1}\\) for integers \\(a\\le x\\le b\\).\nCDF: \\(F(x)=P(X\\le x)=\\dfrac{\\min(\\max(\\lfloor x\\rfloor-a+1,0),b-a+1)}{b-a+1}\\).\nMean: \\(E(X)=\\dfrac{a+b}{2}\\). Variance: \\(\\operatorname{Var}(X)=\\dfrac{(b-a+1)^2-1}{12}\\).$\n\nFair die (\\(a=1\\), \\(b=6\\)):\n\n\\(P(X=3)=1/6\\approx0.167\\)\n\\(P(\\text{even})=3/6=0.5\\)\n\\(P(2\\le X\\le5)=4/6\\approx0.667\\)\n\\(E(X)=3.5\\)"
+    "text": "The models we will use\n\n\n\n\n\n\n\n\n\n\nModel\nType\nDescribes\nReal-life process\nR functions\n\n\n\n\nDiscrete uniform\ndiscrete\nequally likely whole numbers\na fair die\n—\n\n\nBinomial\ndiscrete\nsuccesses in \\(n\\) independent yes/no trials\ndefective cars in a batch\ndbinom, pbinom\n\n\nPoisson\ndiscrete\nevents in a fixed interval\ncalls per hour\ndpois, ppois\n\n\nContinuous uniform\ncontinuous\nequally likely values in an interval\ndelivery arrival time\npunif\n\n\nExponential\ncontinuous\nwaiting time until the next event\ntime between ATM customers\npexp\n\n\nNormal\ncontinuous\nbell-shaped measurements\nexam scores, heights\npnorm\n\n\n\nIn R: d… gives \\(P(X=x)\\) for discrete models (the density for continuous ones); p… gives \\(P(X\\le x)\\); add lower.tail = FALSE for \\(P(X&gt;x)\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#business-case-an-equally-likely-store-draw",
+    "href": "slides/03-probability-foundations.html#business-case-an-equally-likely-store-draw",
+    "title": "Probability foundations",
+    "section": "Business case: an equally likely store draw",
+    "text": "Business case: an equally likely store draw\nA retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#discrete-uniform-distribution",
+    "href": "slides/03-probability-foundations.html#discrete-uniform-distribution",
+    "title": "Probability foundations",
+    "section": "Discrete uniform distribution",
+    "text": "Discrete uniform distribution\nEvery whole number from \\(a\\) to \\(b\\) is equally likely.\n\nPMF: \\(P(X=x)=\\dfrac{1}{b-a+1}\\) for integers \\(a\\le x\\le b\\).\nCDF: \\(F(x)=P(X\\le x)=\\dfrac{\\min(\\max(\\lfloor x\\rfloor-a+1,0),b-a+1)}{b-a+1}\\).\nMean: \\(E(X)=\\dfrac{a+b}{2}\\). Variance: \\(\\operatorname{Var}(X)=\\dfrac{(b-a+1)^2-1}{12}\\).$\n\nFair die (\\(a=1\\), \\(b=6\\)):\n\n\\(P(X=3)=1/6\\approx0.167\\)\n\\(P(\\text{even})=3/6=0.5\\)\n\\(P(2\\le X\\le5)=4/6\\approx0.667\\)\n\\(E(X)=3.5\\)"
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-discrete-uniform-distribution",
@@ -1152,7 +1404,28 @@
     "href": "slides/03-probability-foundations.html#business-case-defective-cars-in-a-monthly-batch",
     "title": "Probability foundations",
     "section": "Business case: defective cars in a monthly batch",
-    "text": "Business case: defective cars in a monthly batch\nA factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability. ## Binomial distribution\nCounts the successes in \\(n\\) independent trials, each with the same success probability \\(p\\).\n\\[P(X=x)=\\binom{n}{x}p^x(1-p)^{n-x},\\quad F(x)=P(X\\le x)=\\sum_{j=0}^{\\lfloor x\\rfloor}\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\\[E(X)=np,\\qquad \\operatorname{Var}(X)=np(1-p).\\]\n\n\\(n\\) = number of trials, \\(p\\) = success probability on each trial.\n\\(\\binom{n}{x}\\) (“\\(n\\) choose \\(x\\)”) counts the ways to place \\(x\\) successes among \\(n\\) trials.\nExample: 10 fair coin tosses, exactly 2 heads: \\(\\binom{10}{2}(0.5)^{10}=45/1024\\approx0.044\\). ## Why the combination term?\n\nToss a fair coin three times. Each of the 8 sequences has probability \\(1/8\\).\n\n\n\n\n\n\\(\\binom{3}{2}=3\\) sequences, so \\(P(X=2)=3\\times\\frac{1}{8}=\\frac{3}{8}\\). ## Binomial in R: defective cars\nA factory’s defect rate is 2%, and it makes 80 cars a month (\\(n=80\\), \\(p=0.02\\), \\(E(X)=1.6\\)).\n“Less than 2” means \\(X\\le1\\), so we use pbinom(1, ...)."
+    "text": "Business case: defective cars in a monthly batch\nA factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#binomial-distribution",
+    "href": "slides/03-probability-foundations.html#binomial-distribution",
+    "title": "Probability foundations",
+    "section": "Binomial distribution",
+    "text": "Binomial distribution\nCounts the successes in \\(n\\) independent trials, each with the same success probability \\(p\\).\n\\[P(X=x)=\\binom{n}{x}p^x(1-p)^{n-x},\\quad F(x)=P(X\\le x)=\\sum_{j=0}^{\\lfloor x\\rfloor}\\binom{n}{j}p^j(1-p)^{n-j}\\]\n\\[E(X)=np,\\qquad \\operatorname{Var}(X)=np(1-p).\\]\n\n\\(n\\) = number of trials, \\(p\\) = success probability on each trial.\n\\(\\binom{n}{x}\\) (“\\(n\\) choose \\(x\\)”) counts the ways to place \\(x\\) successes among \\(n\\) trials.\nExample: 10 fair coin tosses, exactly 2 heads: \\(\\binom{10}{2}(0.5)^{10}=45/1024\\approx0.044\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#why-the-combination-term",
+    "href": "slides/03-probability-foundations.html#why-the-combination-term",
+    "title": "Probability foundations",
+    "section": "Why the combination term?",
+    "text": "Why the combination term?\nToss a fair coin three times. Each of the 8 sequences has probability \\(1/8\\).\n\n\n\n\n\n\\(\\binom{3}{2}=3\\) sequences, so \\(P(X=2)=3\\times\\frac{1}{8}=\\frac{3}{8}\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#binomial-in-r-defective-cars",
+    "href": "slides/03-probability-foundations.html#binomial-in-r-defective-cars",
+    "title": "Probability foundations",
+    "section": "Binomial in R: defective cars",
+    "text": "Binomial in R: defective cars\nA factory’s defect rate is 2%, and it makes 80 cars a month (\\(n=80\\), \\(p=0.02\\), \\(E(X)=1.6\\)).\n“Less than 2” means \\(X\\le1\\), so we use pbinom(1, ...)."
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-binomial-in-r-defective-cars-1",
@@ -1173,7 +1446,14 @@
     "href": "slides/03-probability-foundations.html#business-case-call-centre-capacity",
     "title": "Probability foundations",
     "section": "Business case: call-centre capacity",
-    "text": "Business case: call-centre capacity\nA call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals. ## Poisson distribution\nCounts events in a fixed interval of time or space. One parameter, \\(\\lambda\\), the average count.\n\\[P(X=x)=\\frac{\\lambda^x e^{-\\lambda}}{x!},\\quad F(x)=e^{-\\lambda}\\sum_{j=0}^{\\lfloor x\\rfloor}\\frac{\\lambda^j}{j!}\\]\n\\[E(X)=\\lambda,\\qquad \\operatorname{Var}(X)=\\lambda.\\]\nAssumes events are independent and occur at a constant rate.\nExample: a call centre receives 1,000 calls per hour on average and can handle 1,100. What is the chance that calls exceed capacity?\nAbout 0.1%: exceeding capacity in a given hour is rare under this model."
+    "text": "Business case: call-centre capacity\nA call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#poisson-distribution",
+    "href": "slides/03-probability-foundations.html#poisson-distribution",
+    "title": "Probability foundations",
+    "section": "Poisson distribution",
+    "text": "Poisson distribution\nCounts events in a fixed interval of time or space. One parameter, \\(\\lambda\\), the average count.\n\\[P(X=x)=\\frac{\\lambda^x e^{-\\lambda}}{x!},\\quad F(x)=e^{-\\lambda}\\sum_{j=0}^{\\lfloor x\\rfloor}\\frac{\\lambda^j}{j!}\\]\n\\[E(X)=\\lambda,\\qquad \\operatorname{Var}(X)=\\lambda.\\]\nAssumes events are independent and occur at a constant rate.\nExample: a call centre receives 1,000 calls per hour on average and can handle 1,100. What is the chance that calls exceed capacity?\nAbout 0.1%: exceeding capacity in a given hour is rare under this model."
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-poisson-distribution",
@@ -1187,7 +1467,14 @@
     "href": "slides/03-probability-foundations.html#business-case-delivery-arrival-window",
     "title": "Probability foundations",
     "section": "Business case: delivery arrival window",
-    "text": "Business case: delivery arrival window\nA retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data. ## Continuous uniform distribution\n\n\nEvery value in the interval \\([a,b]\\) is equally likely.\n\nPDF: \\(f(x)=\\dfrac{1}{b-a}\\) for \\(a\\le x\\le b\\). CDF: \\(F(x)=0\\) below \\(a\\), \\((x-a)/(b-a)\\) on \\([a,b]\\), and 1 above \\(b\\).\nMean: \\(E(X)=\\dfrac{a+b}{2}\\). Variance: \\(\\operatorname{Var}(X)=\\dfrac{(b-a)^2}{12}\\).\n\\(P(c\\le X\\le d)=\\dfrac{d-c}{b-a}\\).\n\\(P(X=x)=0\\) for one exact value.\n\nDeliveries arrive uniformly between 8 AM and 12 PM: \\(P(X&lt;9)=\\frac{1}{4}=0.25\\).\nWidget diameters are uniform between 9.8 and 10.2 mm: \\(P(X&gt;10.1)=\\frac{0.1}{0.4}=0.25\\).\n\n\\(P(X&gt;10.1)=1-P(X\\le10.1)\\), the complement rule."
+    "text": "Business case: delivery arrival window\nA retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#continuous-uniform-distribution",
+    "href": "slides/03-probability-foundations.html#continuous-uniform-distribution",
+    "title": "Probability foundations",
+    "section": "Continuous uniform distribution",
+    "text": "Continuous uniform distribution\n\n\nEvery value in the interval \\([a,b]\\) is equally likely.\n\nPDF: \\(f(x)=\\dfrac{1}{b-a}\\) for \\(a\\le x\\le b\\). CDF: \\(F(x)=0\\) below \\(a\\), \\((x-a)/(b-a)\\) on \\([a,b]\\), and 1 above \\(b\\).\nMean: \\(E(X)=\\dfrac{a+b}{2}\\). Variance: \\(\\operatorname{Var}(X)=\\dfrac{(b-a)^2}{12}\\).\n\\(P(c\\le X\\le d)=\\dfrac{d-c}{b-a}\\).\n\\(P(X=x)=0\\) for one exact value.\n\nDeliveries arrive uniformly between 8 AM and 12 PM: \\(P(X&lt;9)=\\frac{1}{4}=0.25\\).\nWidget diameters are uniform between 9.8 and 10.2 mm: \\(P(X&gt;10.1)=\\frac{0.1}{0.4}=0.25\\).\n\n\\(P(X&gt;10.1)=1-P(X\\le10.1)\\), the complement rule."
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-continuous-uniform-distribution",
@@ -1201,7 +1488,14 @@
     "href": "slides/03-probability-foundations.html#business-case-time-between-atm-customers",
     "title": "Probability foundations",
     "section": "Business case: time between ATM customers",
-    "text": "Business case: time between ATM customers\nA bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data. ## Exponential distribution\nThe waiting time until the next event, when events occur independently at a constant rate \\(\\lambda\\) (textbook Section 6.4).\n\nRight-skewed, from 0 to \\(+\\infty\\): short waits are common.\nPDF: \\(f(x)=\\lambda e^{-\\lambda x}\\) for \\(x\\ge0\\). CDF: \\(F(x)=P(X\\le x)=1-e^{-\\lambda x}\\).\nMean: \\(E(X)=1/\\lambda\\). Variance: \\(\\operatorname{Var}(X)=1/\\lambda^2\\); SD \\(=1/\\lambda\\).\nPoisson counts the events; exponential measures the time between them.\n\nATM: 20 customers per hour (\\(\\lambda=20\\)). Next customer within 6 minutes (\\(x=0.1\\) hour)?\n\\(1-e^{-20(0.1)}=1-0.1353=0.8647\\)"
+    "text": "Business case: time between ATM customers\nA bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#exponential-distribution",
+    "href": "slides/03-probability-foundations.html#exponential-distribution",
+    "title": "Probability foundations",
+    "section": "Exponential distribution",
+    "text": "Exponential distribution\nThe waiting time until the next event, when events occur independently at a constant rate \\(\\lambda\\) (textbook Section 6.4).\n\nRight-skewed, from 0 to \\(+\\infty\\): short waits are common.\nPDF: \\(f(x)=\\lambda e^{-\\lambda x}\\) for \\(x\\ge0\\). CDF: \\(F(x)=P(X\\le x)=1-e^{-\\lambda x}\\).\nMean: \\(E(X)=1/\\lambda\\). Variance: \\(\\operatorname{Var}(X)=1/\\lambda^2\\); SD \\(=1/\\lambda\\).\nPoisson counts the events; exponential measures the time between them.\n\nATM: 20 customers per hour (\\(\\lambda=20\\)). Next customer within 6 minutes (\\(x=0.1\\) hour)?\n\\(1-e^{-20(0.1)}=1-0.1353=0.8647\\)"
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-exponential-distribution",
@@ -1215,7 +1509,14 @@
     "href": "slides/03-probability-foundations.html#business-case-exam-score-planning",
     "title": "Probability foundations",
     "section": "Business case: exam-score planning",
-    "text": "Business case: exam-score planning\nA course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results. ## The normal distribution\n\n\nThe most widely used distribution in statistics (Gaussian, bell curve).\n\nSymmetric and bell-shaped; mean = median = mode.\nPDF: \\(f(x)=\\dfrac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac12((x-\\mu)/\\sigma)^2}\\). CDF: \\(F(x)=\\int_{-\\infty}^{x}f(t)\\,dt\\).\nMean: \\(E(X)=\\mu\\). Variance: \\(\\operatorname{Var}(X)=\\sigma^2\\). The area under the curve is probability.\n\nEmpirical rule:\n\nabout 68% of values within \\(\\mu\\pm1\\sigma\\)\nabout 95% within \\(\\mu\\pm2\\sigma\\)\nabout 99.7% within \\(\\mu\\pm3\\sigma\\)"
+    "text": "Business case: exam-score planning\nA course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#the-normal-distribution",
+    "href": "slides/03-probability-foundations.html#the-normal-distribution",
+    "title": "Probability foundations",
+    "section": "The normal distribution",
+    "text": "The normal distribution\n\n\nThe most widely used distribution in statistics (Gaussian, bell curve).\n\nSymmetric and bell-shaped; mean = median = mode.\nPDF: \\(f(x)=\\dfrac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac12((x-\\mu)/\\sigma)^2}\\). CDF: \\(F(x)=\\int_{-\\infty}^{x}f(t)\\,dt\\).\nMean: \\(E(X)=\\mu\\). Variance: \\(\\operatorname{Var}(X)=\\sigma^2\\). The area under the curve is probability.\n\nEmpirical rule:\n\nabout 68% of values within \\(\\mu\\pm1\\sigma\\)\nabout 95% within \\(\\mu\\pm2\\sigma\\)\nabout 99.7% within \\(\\mu\\pm3\\sigma\\)"
   },
   {
     "objectID": "slides/03-probability-foundations.html#empirical-rule-example",
@@ -1250,7 +1551,14 @@
     "href": "slides/03-probability-foundations.html#standard-normal-distribution-and-the-z-table",
     "title": "Probability foundations",
     "section": "Standard normal distribution and the z-table",
-    "text": "Standard normal distribution and the z-table\n\nThe standard normal distribution has mean 0 and standard deviation 1.\nConverting any normal value to \\(z\\) lets one table of areas serve every normal distribution.\nThe z-table gives the area to the left of \\(z\\), that is \\(P(Z\\le z)\\).\n\n ## Normal probabilities: table and R\nExam scores are normal with mean 70 and SD 6. What is \\(P(\\text{score}&gt;75)\\)?\n\n\nWith the z-table\n\n\\(z=\\dfrac{75-70}{6}=0.83\\)\nTable: \\(P(Z\\le0.83)=0.7967\\)\n\\(P(\\text{score}&gt;75)=1-0.7967\\) \\(=0.2033\\), about 20%\n\n\nWith R\nA score above 90 is very rare: about 0.04%.\n\nR gives the exact area; the table result differs slightly because \\(z\\) is rounded to 0.83."
+    "text": "Standard normal distribution and the z-table\n\nThe standard normal distribution has mean 0 and standard deviation 1.\nConverting any normal value to \\(z\\) lets one table of areas serve every normal distribution.\nThe z-table gives the area to the left of \\(z\\), that is \\(P(Z\\le z)\\)."
+  },
+  {
+    "objectID": "slides/03-probability-foundations.html#normal-probabilities-table-and-r",
+    "href": "slides/03-probability-foundations.html#normal-probabilities-table-and-r",
+    "title": "Probability foundations",
+    "section": "Normal probabilities: table and R",
+    "text": "Normal probabilities: table and R\nExam scores are normal with mean 70 and SD 6. What is \\(P(\\text{score}&gt;75)\\)?\n\n\nWith the z-table\n\n\\(z=\\dfrac{75-70}{6}=0.83\\)\nTable: \\(P(Z\\le0.83)=0.7967\\)\n\\(P(\\text{score}&gt;75)=1-0.7967\\) \\(=0.2033\\), about 20%\n\n\nWith R\nA score above 90 is very rare: about 0.04%.\n\nR gives the exact area; the table result differs slightly because \\(z\\) is rounded to 0.83."
   },
   {
     "objectID": "slides/03-probability-foundations.html#r-normal-probabilities-table-and-r",
@@ -1285,7 +1593,28 @@
     "href": "slides/04-2-hypothesis-testing.html#business-case-did-a-store-display-change-weekly-sales",
     "title": "Hypothesis testing",
     "section": "Business case: did a store display change weekly sales?",
-    "text": "Business case: did a store display change weekly sales?\nStores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets. ## What is hypothesis testing?\nA method that uses sample data to decide whether there is enough evidence for a claim about a population.\nBusiness questions it answers:\n\nDoes a new marketing campaign increase customer engagement?\nDoes a redesigned website improve conversion rates?\nDoes a new supplier lead to fewer defective products?\nDoes training improve sales team performance?\nIs customer satisfaction different between two branches?\n\nThe answer is never “proven”; it is “the data give enough evidence” or “they do not”. ## Null and alternative hypotheses\nA company claims its average delivery time is 3 days.\n\n\n\n\n\n\n\n\n\nStatement\nSymbols\n\n\n\n\nNull hypothesis \\(H_0\\)\nno difference: the mean is 3 days\n\\(H_0:\\ \\mu=3\\)\n\n\nAlternative hypothesis \\(H_a\\)\nthere is a difference: the mean is not 3 days\n\\(H_a:\\ \\mu\\neq3\\)\n\n\n\n\n\\(H_0\\) is the baseline. The burden of proof is on \\(H_a\\).\nWe either reject \\(H_0\\) or fail to reject it. We never “accept” \\(H_0\\).\nWhy? To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it. ## Key concepts\nSignificance level \\(\\alpha\\): the risk we accept of rejecting a true \\(H_0\\). Usually 0.05 or 0.01, chosen before collecting data.\nTest statistic: how far the sample result is from \\(H_0\\), in standard-error units, e.g. \\[t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\]\np-value: the probability of a result at least as extreme as ours, if \\(H_0\\) were true. A small p-value is strong evidence against \\(H_0\\).\n\nThe process in brief\n\n\n\nState \\(H_0\\) and \\(H_a\\).\nChoose \\(\\alpha\\).\nCollect data and compute the test statistic.\n\n\n\nFind the p-value.\nIf \\(p\\le\\alpha\\), reject \\(H_0\\); otherwise fail to reject.\nInterpret the result in context."
+    "text": "Business case: did a store display change weekly sales?\nStores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",
+    "href": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",
+    "title": "Hypothesis testing",
+    "section": "What is hypothesis testing?",
+    "text": "What is hypothesis testing?\nA method that uses sample data to decide whether there is enough evidence for a claim about a population.\nBusiness questions it answers:\n\nDoes a new marketing campaign increase customer engagement?\nDoes a redesigned website improve conversion rates?\nDoes a new supplier lead to fewer defective products?\nDoes training improve sales team performance?\nIs customer satisfaction different between two branches?\n\nThe answer is never “proven”; it is “the data give enough evidence” or “they do not”."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#null-and-alternative-hypotheses",
+    "href": "slides/04-2-hypothesis-testing.html#null-and-alternative-hypotheses",
+    "title": "Hypothesis testing",
+    "section": "Null and alternative hypotheses",
+    "text": "Null and alternative hypotheses\nA company claims its average delivery time is 3 days.\n\n\n\n\n\n\n\n\n\nStatement\nSymbols\n\n\n\n\nNull hypothesis \\(H_0\\)\nno difference: the mean is 3 days\n\\(H_0:\\ \\mu=3\\)\n\n\nAlternative hypothesis \\(H_a\\)\nthere is a difference: the mean is not 3 days\n\\(H_a:\\ \\mu\\neq3\\)\n\n\n\n\n\\(H_0\\) is the baseline. The burden of proof is on \\(H_a\\).\nWe either reject \\(H_0\\) or fail to reject it. We never “accept” \\(H_0\\).\nWhy? To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#key-concepts",
+    "href": "slides/04-2-hypothesis-testing.html#key-concepts",
+    "title": "Hypothesis testing",
+    "section": "Key concepts",
+    "text": "Key concepts\n\nSignificance level \\(\\alpha\\): the risk we accept of rejecting a true \\(H_0\\). Usually 0.05 or 0.01, chosen before collecting data.\nTest statistic: how far the sample result is from \\(H_0\\), in standard-error units, e.g. \\[t=\\frac{\\bar{x}-\\mu_0}{s/\\sqrt{n}}\\]\np-value: the probability of a result at least as extreme as ours, if \\(H_0\\) were true. A small p-value is strong evidence against \\(H_0\\).\n\nThe process in brief\n\n\n\nState \\(H_0\\) and \\(H_a\\).\nChoose \\(\\alpha\\).\nCollect data and compute the test statistic.\n\n\n\nFind the p-value.\nIf \\(p\\le\\alpha\\), reject \\(H_0\\); otherwise fail to reject.\nInterpret the result in context."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#critical-value-or-p-value",
@@ -1306,7 +1635,28 @@
     "href": "slides/04-2-hypothesis-testing.html#type-i-and-type-ii-errors",
     "title": "Hypothesis testing",
     "section": "Type I and Type II errors",
-    "text": "Type I and Type II errors\n\n\n\n\n\n\n\n\n\n\\(H_0\\) is true\n\\(H_0\\) is false\n\n\n\n\nReject \\(H_0\\)\nType I error (false alarm), probability \\(\\alpha\\)\ncorrect decision\n\n\nFail to reject \\(H_0\\)\ncorrect decision\nType II error (missed effect)\n\n\n\nExample: a company tests whether a new drug works.\n\nType I: it concludes the drug works when it does not, leading to recalls and damaged reputation.\nType II: it misses a drug that really works, losing revenue and a useful product.\n\nLowering \\(\\alpha\\) reduces Type I errors but makes Type II errors more likely, unless the sample is larger. ## Choosing the right test\n\n\n\n\n\n\n\n\n\nQuestion\nData\nTest\nR\n\n\n\n\nIs a mean equal to a target value?\none numerical sample\none-sample \\(t\\)\nt.test(x, mu = )\n\n\nDid the same people change?\nbefore/after pairs\npaired \\(t\\)\nt.test(x, y, paired = TRUE)\n\n\nDo two groups differ in mean?\ntwo independent samples\ntwo-sample \\(t\\)\nt.test(x, y)\n\n\nIs a proportion equal to a target?\nsuccesses out of \\(n\\)\none-sample proportion\nprop.test(x, n, p = )\n\n\nDo two proportions differ?\ntwo groups of successes\ntwo-sample proportion\nprop.test(c(x1, x2), c(n1, n2))\n\n\nAre two categorical variables related?\ncontingency table\nchi-square\nchisq.test(table)\n\n\nDo three or more groups differ in mean?\none numerical, one grouping variable\nANOVA\naov(y ~ group)\n\n\n\nWe use \\(t\\) tests because the population SD is almost never known. ## Business case: checking a target average\nA quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction. ## One-sample \\(t\\) test, two tails\nA logistics company believes its mean delivery time is 3 days. A sample of 40 deliveries gives \\(\\bar{x}=3.4\\) days, \\(s=1.37\\). Test at \\(\\alpha=0.05\\).\n\n\n\\(H_0:\\ \\mu=3 \\qquad H_a:\\ \\mu\\neq3\\)\n\\[t=\\frac{3.4-3}{1.37/\\sqrt{40}}\\approx1.84\\]\n\\(p=0.073&gt;0.05\\), so we fail to reject \\(H_0\\).\nThe data do not give enough evidence that the mean differs from 3 days.\n\nWith the raw data: t.test(times, mu = 3)."
+    "text": "Type I and Type II errors\n\n\n\n\n\n\n\n\n\n\\(H_0\\) is true\n\\(H_0\\) is false\n\n\n\n\nReject \\(H_0\\)\nType I error (false alarm), probability \\(\\alpha\\)\ncorrect decision\n\n\nFail to reject \\(H_0\\)\ncorrect decision\nType II error (missed effect)\n\n\n\nExample: a company tests whether a new drug works.\n\nType I: it concludes the drug works when it does not, leading to recalls and damaged reputation.\nType II: it misses a drug that really works, losing revenue and a useful product.\n\nLowering \\(\\alpha\\) reduces Type I errors but makes Type II errors more likely, unless the sample is larger."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#choosing-the-right-test",
+    "href": "slides/04-2-hypothesis-testing.html#choosing-the-right-test",
+    "title": "Hypothesis testing",
+    "section": "Choosing the right test",
+    "text": "Choosing the right test\n\n\n\n\n\n\n\n\n\nQuestion\nData\nTest\nR\n\n\n\n\nIs a mean equal to a target value?\none numerical sample\none-sample \\(t\\)\nt.test(x, mu = )\n\n\nDid the same people change?\nbefore/after pairs\npaired \\(t\\)\nt.test(x, y, paired = TRUE)\n\n\nDo two groups differ in mean?\ntwo independent samples\ntwo-sample \\(t\\)\nt.test(x, y)\n\n\nIs a proportion equal to a target?\nsuccesses out of \\(n\\)\none-sample proportion\nprop.test(x, n, p = )\n\n\nDo two proportions differ?\ntwo groups of successes\ntwo-sample proportion\nprop.test(c(x1, x2), c(n1, n2))\n\n\nAre two categorical variables related?\ncontingency table\nchi-square\nchisq.test(table)\n\n\nDo three or more groups differ in mean?\none numerical, one grouping variable\nANOVA\naov(y ~ group)\n\n\n\nWe use \\(t\\) tests because the population SD is almost never known."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#business-case-checking-a-target-average",
+    "href": "slides/04-2-hypothesis-testing.html#business-case-checking-a-target-average",
+    "title": "Hypothesis testing",
+    "section": "Business case: checking a target average",
+    "text": "Business case: checking a target average\nA quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#one-sample-t-test-two-tails",
+    "href": "slides/04-2-hypothesis-testing.html#one-sample-t-test-two-tails",
+    "title": "Hypothesis testing",
+    "section": "One-sample \\(t\\) test, two tails",
+    "text": "One-sample \\(t\\) test, two tails\nA logistics company believes its mean delivery time is 3 days. A sample of 40 deliveries gives \\(\\bar{x}=3.4\\) days, \\(s=1.37\\). Test at \\(\\alpha=0.05\\).\n\n\n\\(H_0:\\ \\mu=3 \\qquad H_a:\\ \\mu\\neq3\\)\n\\[t=\\frac{3.4-3}{1.37/\\sqrt{40}}\\approx1.84\\]\n\\(p=0.073&gt;0.05\\), so we fail to reject \\(H_0\\).\nThe data do not give enough evidence that the mean differs from 3 days.\n\nWith the raw data: t.test(times, mu = 3)."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-one-sample-t-test-two-tails",
@@ -1334,7 +1684,21 @@
     "href": "slides/04-2-hypothesis-testing.html#business-case-comparing-two-independent-groups",
     "title": "Hypothesis testing",
     "section": "Business case: comparing two independent groups",
-    "text": "Business case: comparing two independent groups\nA team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design. ## Two-sample \\(t\\) tests\n\n\n\n\n\n\n\n\nDesign\nExample\nR\n\n\n\n\nPaired (dependent): same people measured twice\nexam scores before and after a tutorial\nt.test(after, before, paired = TRUE)\n\n\nIndependent, equal variances (pooled)\nsalaries of male and female graduates\nt.test(x, y, var.equal = TRUE)\n\n\nIndependent, unequal variances (Welch)\nsalaries in two majors\nt.test(x, y) (Welch is R’s default)\n\n\n\n\\(H_0\\): the two population means are equal (or the mean difference is 0). ## Paired \\(t\\) test: online tutorial\nDid students who took an online tutorial score higher on the second exam than the first? \\(H_a\\): mean of (score2 − score1) \\(&gt;0\\).\n\\(p=0.0017\\): reject \\(H_0\\); scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it caused the rise."
+    "text": "Business case: comparing two independent groups\nA team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#two-sample-t-tests",
+    "href": "slides/04-2-hypothesis-testing.html#two-sample-t-tests",
+    "title": "Hypothesis testing",
+    "section": "Two-sample \\(t\\) tests",
+    "text": "Two-sample \\(t\\) tests\n\n\n\n\n\n\n\n\nDesign\nExample\nR\n\n\n\n\nPaired (dependent): same people measured twice\nexam scores before and after a tutorial\nt.test(after, before, paired = TRUE)\n\n\nIndependent, equal variances (pooled)\nsalaries of male and female graduates\nt.test(x, y, var.equal = TRUE)\n\n\nIndependent, unequal variances (Welch)\nsalaries in two majors\nt.test(x, y) (Welch is R’s default)\n\n\n\n\\(H_0\\): the two population means are equal (or the mean difference is 0)."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#paired-t-test-online-tutorial",
+    "href": "slides/04-2-hypothesis-testing.html#paired-t-test-online-tutorial",
+    "title": "Hypothesis testing",
+    "section": "Paired \\(t\\) test: online tutorial",
+    "text": "Paired \\(t\\) test: online tutorial\nDid students who took an online tutorial score higher on the second exam than the first? \\(H_a\\): mean of (score2 − score1) \\(&gt;0\\).\n\\(p=0.0017\\): reject \\(H_0\\); scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it caused the rise."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-paired-t-test-online-tutorial",
@@ -1376,7 +1740,21 @@
     "href": "slides/04-2-hypothesis-testing.html#business-case-checking-a-satisfaction-benchmark",
     "title": "Hypothesis testing",
     "section": "Business case: checking a satisfaction benchmark",
-    "text": "Business case: checking a satisfaction benchmark\nA service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected. ## Testing proportions\nA proportion is the share of a population with a trait: satisfied customers, defective items, conversions.\n\nThe data are categorical (success/failure), not continuous.\nFor large samples the binomial is approximately normal, so we use a \\(z\\) test.\nCondition: \\(np\\ge10\\) and \\(n(1-p)\\ge10\\), using the hypothesised \\(p\\).\n\n\\[z=\\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}\\]\nwhere \\(\\hat{p}\\) is the sample proportion and \\(p_0\\) the value in \\(H_0\\). ## One-sample proportion test\nA company claims 75% of customers are satisfied. In a sample of 200, 140 are satisfied (\\(\\hat{p}=0.70\\)).\n\\(H_0:\\ p=0.75 \\qquad H_a:\\ p\\neq0.75\\)\n\\(p\\approx0.10&gt;0.05\\): fail to reject \\(H_0\\). The sample does not give enough evidence that satisfaction differs from 75%."
+    "text": "Business case: checking a satisfaction benchmark\nA service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#testing-proportions",
+    "href": "slides/04-2-hypothesis-testing.html#testing-proportions",
+    "title": "Hypothesis testing",
+    "section": "Testing proportions",
+    "text": "Testing proportions\nA proportion is the share of a population with a trait: satisfied customers, defective items, conversions.\n\nThe data are categorical (success/failure), not continuous.\nFor large samples the binomial is approximately normal, so we use a \\(z\\) test.\nCondition: \\(np\\ge10\\) and \\(n(1-p)\\ge10\\), using the hypothesised \\(p\\).\n\n\\[z=\\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}\\]\nwhere \\(\\hat{p}\\) is the sample proportion and \\(p_0\\) the value in \\(H_0\\)."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#one-sample-proportion-test",
+    "href": "slides/04-2-hypothesis-testing.html#one-sample-proportion-test",
+    "title": "Hypothesis testing",
+    "section": "One-sample proportion test",
+    "text": "One-sample proportion test\nA company claims 75% of customers are satisfied. In a sample of 200, 140 are satisfied (\\(\\hat{p}=0.70\\)).\n\\(H_0:\\ p=0.75 \\qquad H_a:\\ p\\neq0.75\\)\n\\(p\\approx0.10&gt;0.05\\): fail to reject \\(H_0\\). The sample does not give enough evidence that satisfaction differs from 75%."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-one-sample-proportion-test",
@@ -1404,7 +1782,21 @@
     "href": "slides/04-2-hypothesis-testing.html#business-case-product-preference-across-age-groups",
     "title": "Hypothesis testing",
     "section": "Business case: product preference across age groups",
-    "text": "Business case: product preference across age groups\nA retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference. ## Chi-square test of independence\nAre two categorical variables related? Example: is product preference linked to age group?\n\nPut the observed counts \\(O\\) in a contingency table.\nFind the expected count for each cell if the variables were independent: \\[E=\\frac{\\text{row total}\\times\\text{column total}}{\\text{grand total}}\\]\nCompute \\(\\displaystyle\\chi^2=\\sum\\frac{(O-E)^2}{E}\\), with \\(df=(\\text{rows}-1)(\\text{columns}-1)\\).\nA large \\(\\chi^2\\) (small p-value) means the observed counts are far from independence.\n\n\\(H_0\\): the variables are independent (no association). \\(\\quad H_a\\): they are associated. ## Chi-square example: beverages and age\nObserved counts (200 customers)\n\n\n\nAge\nProduct A\nProduct B\nTotal\n\n\n\n\nUnder 30\n30\n40\n70\n\n\n30 to 50\n50\n30\n80\n\n\nOver 50\n20\n30\n50\n\n\nTotal\n100\n100\n200\n\n\n\nExpected for “Under 30, A”: \\(70\\times100/200=35\\).\n\\(\\chi^2\\approx8.43\\), \\(df=2\\), \\(p\\approx0.015&lt;0.05\\): reject \\(H_0\\). Product preference is associated with age group."
+    "text": "Business case: product preference across age groups\nA retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#chi-square-test-of-independence",
+    "href": "slides/04-2-hypothesis-testing.html#chi-square-test-of-independence",
+    "title": "Hypothesis testing",
+    "section": "Chi-square test of independence",
+    "text": "Chi-square test of independence\nAre two categorical variables related? Example: is product preference linked to age group?\n\nPut the observed counts \\(O\\) in a contingency table.\nFind the expected count for each cell if the variables were independent: \\[E=\\frac{\\text{row total}\\times\\text{column total}}{\\text{grand total}}\\]\nCompute \\(\\displaystyle\\chi^2=\\sum\\frac{(O-E)^2}{E}\\), with \\(df=(\\text{rows}-1)(\\text{columns}-1)\\).\nA large \\(\\chi^2\\) (small p-value) means the observed counts are far from independence.\n\n\\(H_0\\): the variables are independent (no association). \\(\\quad H_a\\): they are associated."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#chi-square-example-beverages-and-age",
+    "href": "slides/04-2-hypothesis-testing.html#chi-square-example-beverages-and-age",
+    "title": "Hypothesis testing",
+    "section": "Chi-square example: beverages and age",
+    "text": "Chi-square example: beverages and age\nObserved counts (200 customers)\n\n\n\nAge\nProduct A\nProduct B\nTotal\n\n\n\n\nUnder 30\n30\n40\n70\n\n\n30 to 50\n50\n30\n80\n\n\nOver 50\n20\n30\n50\n\n\nTotal\n100\n100\n200\n\n\n\nExpected for “Under 30, A”: \\(70\\times100/200=35\\).\n\\(\\chi^2\\approx8.43\\), \\(df=2\\), \\(p\\approx0.015&lt;0.05\\): reject \\(H_0\\). Product preference is associated with age group."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-chi-square-example-beverages-and-age",
@@ -1418,7 +1810,21 @@
     "href": "slides/04-2-hypothesis-testing.html#business-case-comparing-several-teaching-methods",
     "title": "Hypothesis testing",
     "section": "Business case: comparing several teaching methods",
-    "text": "Business case: comparing several teaching methods\nA training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences. ## One-way ANOVA\nCompares the means of three or more independent groups.\n\\(H_0\\): all group means are equal. \\(\\quad H_a\\): at least one mean is different.\n\nBetween-group variation (SSB): how far the group means are from the overall mean.\nWithin-group variation (SSW): how spread out the values are inside each group.\n\\[F=\\frac{MSB}{MSW}=\\frac{SSB/(k-1)}{SSW/(N-k)}\\] where \\(k\\) = number of groups and \\(N\\) = total observations.\nA large \\(F\\) (small p-value) means the groups differ more than chance would explain.\nIf significant, a post hoc test (e.g. Tukey’s HSD, TukeyHSD()) shows which groups differ. ## ANOVA example: teaching methods\n\nStudents were randomly assigned to teaching method A, B or C. Do mean test scores differ?\n\\(p&lt;0.05\\): reject \\(H_0\\). At least one teaching method gives a different mean score."
+    "text": "Business case: comparing several teaching methods\nA training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#one-way-anova",
+    "href": "slides/04-2-hypothesis-testing.html#one-way-anova",
+    "title": "Hypothesis testing",
+    "section": "One-way ANOVA",
+    "text": "One-way ANOVA\nCompares the means of three or more independent groups.\n\\(H_0\\): all group means are equal. \\(\\quad H_a\\): at least one mean is different.\n\nBetween-group variation (SSB): how far the group means are from the overall mean.\nWithin-group variation (SSW): how spread out the values are inside each group.\n\\[F=\\frac{MSB}{MSW}=\\frac{SSB/(k-1)}{SSW/(N-k)}\\] where \\(k\\) = number of groups and \\(N\\) = total observations.\nA large \\(F\\) (small p-value) means the groups differ more than chance would explain.\nIf significant, a post hoc test (e.g. Tukey’s HSD, TukeyHSD()) shows which groups differ."
+  },
+  {
+    "objectID": "slides/04-2-hypothesis-testing.html#anova-example-teaching-methods",
+    "href": "slides/04-2-hypothesis-testing.html#anova-example-teaching-methods",
+    "title": "Hypothesis testing",
+    "section": "ANOVA example: teaching methods",
+    "text": "ANOVA example: teaching methods\nStudents were randomly assigned to teaching method A, B or C. Do mean test scores differ?\n\\(p&lt;0.05\\): reject \\(H_0\\). At least one teaching method gives a different mean score."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-anova-example-teaching-methods",
@@ -1439,7 +1845,7 @@
     "href": "slides/04-2-hypothesis-testing.html#r-two-way-anova",
     "title": "Hypothesis testing",
     "section": "R: Two-way ANOVA",
-    "text": "R: Two-way ANOVA\n\nteaching &lt;- read.csv(\"data/inferential-statistics/teaching_gender.csv\")\nsummary(aov(score ~ gender * method, data = teaching))\n\n              Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngender         1 190.12  190.12  49.065 0.00219 **\nmethod         1  45.13   45.13  11.645 0.02697 * \ngender:method  1  15.13   15.13   3.903 0.11939   \nResiduals      4  15.50    3.87                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+    "text": "R: Two-way ANOVA\n\nteaching &lt;- read.csv(\"data/inferential-statistics/teaching_gender.csv\")\nsummary(aov(score ~ gender * method, data = teaching))\n\n              Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngender         1 190.13  190.13  49.065 0.00219 **\nmethod         1  45.12   45.12  11.645 0.02697 * \ngender:method  1  15.12   15.12   3.903 0.11939   \nResiduals      4  15.50    3.88                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#summary",

@@ -245,7 +245,10 @@
 <li><strong>Population:</strong> all the items we are interested in (people, products, transactions, branches…).</li>
 <li><strong>Sample:</strong> the subset of the population that we actually observe.</li>
 </ul>
-<p><strong>This part:</strong> descriptive statistics. Inference comes in Parts 3 and 4. ## Types of data and levels of measurement</p>
+<p><strong>This part:</strong> descriptive statistics. Inference comes in Parts 3 and 4.</p>
+</section>
+<section id="types-of-data-and-levels-of-measurement" class="slide level2">
+<h2>Types of data and levels of measurement</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p><strong>Categorical (qualitative):</strong> groups or labels.<br> Car brand; yes/no answers.</p>
@@ -301,8 +304,11 @@
 <ul>
 <li>which <strong>chart</strong> fits (bar chart for categories, histogram for numbers);</li>
 <li>which <strong>summary</strong> makes sense (no mean of countries; ratios such as “twice as tall” only on a ratio scale);</li>
-<li>which <strong>test</strong> to use later (chi-square for categories, t-test or ANOVA for numbers). ## Collecting data</li>
+<li>which <strong>test</strong> to use later (chi-square for categories, t-test or ANOVA for numbers).</li>
 </ul>
+</section>
+<section id="collecting-data" class="slide level2">
+<h2>Collecting data</h2>
 <p><strong>Before summarising data, ask how they were obtained.</strong></p>
 <ul>
 <li><strong>Primary data:</strong> collected for the current study (a new customer survey). Fits the question, but costs time and money.</li>
@@ -344,7 +350,10 @@
 </tr>
 </tbody>
 </table>
-<p>Only a randomised experiment supports cause-and-effect claims; an association in routine data does not. ## Census, sample and sampling methods</p>
+<p>Only a randomised experiment supports cause-and-effect claims; an association in routine data does not.</p>
+</section>
+<section id="census-sample-and-sampling-methods" class="slide level2">
+<h2>Census, sample and sampling methods</h2>
 <ul>
 <li><strong>Census:</strong> data from every unit. <strong>Sample:</strong> a selected subset. <strong>Sampling frame:</strong> the list we select from.</li>
 <li>Eligible population → frame → selected sample → respondents: these need not be the same people.</li>
@@ -390,7 +399,10 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Probability samples</strong> give every unit a known chance of selection. A large opt-in sample is still not a probability sample. ## Four sources of survey error</p>
+<p><strong>Probability samples</strong> give every unit a known chance of selection. A large opt-in sample is still not a probability sample.</p>
+</section>
+<section id="four-sources-of-survey-error" class="slide level2">
+<h2>Four sources of survey error</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -429,9 +441,15 @@
 </table>
 <ul>
 <li>Coverage, nonresponse and measurement errors are <strong>non-sampling errors</strong>: they affect a census too.</li>
-<li>Fix them with a good frame, reminders and alternative modes, neutral questions and a <strong>pilot</strong> before launch. ## Business case: a retailer’s sales records</li>
+<li>Fix them with a good frame, reminders and alternative modes, neutral questions and a <strong>pilot</strong> before launch.</li>
 </ul>
-<p>A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table. ## The student dataset</p>
+</section>
+<section id="business-case-a-retailers-sales-records" class="slide level2">
+<h2>Business case: a retailer’s sales records</h2>
+<p>A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table.</p>
+</section>
+<section id="the-student-dataset" class="slide level2">
+<h2>The student dataset</h2>
 <p>8,239 records of students: <strong>gender, age, height, weight, country, major</strong>.</p>
 <ul>
 <li>Categorical: <code>gender</code>, <code>country</code>, <code>major</code>. Numerical: <code>age</code> (years), <code>height</code> (cm), <code>weight</code> (kg).</li>
@@ -547,7 +565,10 @@
 </section>
 <section id="business-case-comparing-product-categories" class="slide level2">
 <h2>Business case: comparing product categories</h2>
-<p>A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer. ## Charts for categorical data: bar and pie</p>
+<p>A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer.</p>
+</section>
+<section id="charts-for-categorical-data-bar-and-pie" class="slide level2">
+<h2>Charts for categorical data: bar and pie</h2>
 <ul>
 <li><strong>Bar chart:</strong> bar length is proportional to the count; best for comparing categories.</li>
 <li><strong>Pie chart:</strong> slices show shares of a whole; similar slices are hard to compare, so give the table too.</li>
@@ -628,7 +649,10 @@
 <img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" width="864"></section>
 <section id="business-case-the-shape-of-order-line-sales" class="slide level2">
 <h2>Business case: the shape of order-line sales</h2>
-<p>An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set. ## Charts for numerical data: dot plot and histogram</p>
+<p>An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set.</p>
+</section>
+<section id="charts-for-numerical-data-dot-plot-and-histogram" class="slide level2">
+<h2>Charts for numerical data: dot plot and histogram</h2>
 <ul>
 <li><strong>Dot plot:</strong> one dot per observation; good for small datasets.</li>
 <li><strong>Histogram:</strong> groups values into <strong>bins</strong> and shows the count in each; works for any size.</li>
@@ -657,9 +681,15 @@
 <ul>
 <li><strong>Modes:</strong> one peak (unimodal), two (bimodal) or more (multimodal).</li>
 <li><strong>Skewness:</strong> a long tail to the right (positive) or to the left (negative). The student ages are <strong>right-skewed</strong>.</li>
-<li><strong>Outliers:</strong> values far from the rest. Investigate them; do not delete them automatically. ## Business case: discount and sales</li>
+<li><strong>Outliers:</strong> values far from the rest. Investigate them; do not delete them automatically.</li>
 </ul>
-<p>An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change. ## Scatter plot: two numerical variables</p>
+</section>
+<section id="business-case-discount-and-sales" class="slide level2">
+<h2>Business case: discount and sales</h2>
+<p>An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change.</p>
+</section>
+<section id="scatter-plot-two-numerical-variables" class="slide level2">
+<h2>Scatter plot: two numerical variables</h2>
 <p>Each point is one student: height across, weight up.</p>
 <p>Look for:</p>
 <ul>

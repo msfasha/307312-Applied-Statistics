@@ -214,7 +214,10 @@
 </section>
 <section id="business-case-predicting-credit-card-spending" class="slide level2">
 <h2>Business case: predicting credit-card spending</h2>
-<p>A lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here. ## What is regression?</p>
+<p>A lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here.</p>
+</section>
+<section id="what-is-regression" class="slide level2">
+<h2>What is regression?</h2>
 <p><strong>Regression analysis</strong> predicts a <strong>dependent variable</strong> <span class="math inline">\(Y\)</span> from one or more <strong>independent variables</strong> <span class="math inline">\(X\)</span>, and shows how <span class="math inline">\(Y\)</span> changes when one <span class="math inline">\(X\)</span> changes while the others stay fixed.</p>
 <table class="caption-top">
 <colgroup>
@@ -247,7 +250,10 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Example used today:</strong> a real-estate company predicts the selling <strong>price</strong> of houses (thousands of dollars) from their <strong>size</strong> (square feet). ## The regression line</p>
+<p><strong>Example used today:</strong> a real-estate company predicts the selling <strong>price</strong> of houses (thousands of dollars) from their <strong>size</strong> (square feet).</p>
+</section>
+<section id="the-regression-line" class="slide level2">
+<h2>The regression line</h2>
 <p><span class="math display">\[\hat{Y}=b_0+b_1X\]</span></p>
 <ul>
 <li><span class="math inline">\(b_0\)</span> = <strong>intercept</strong>: predicted <span class="math inline">\(Y\)</span> when <span class="math inline">\(X=0\)</span>.</li>
@@ -255,7 +261,10 @@
 <li><strong>Residual</strong> <span class="math inline">\(e_i=Y_i-\hat{Y}_i\)</span>: the gap between an observed and a predicted value.</li>
 </ul>
 <p><strong>Least squares:</strong> the best-fit line is the one that makes the <strong>sum of squared residuals</strong> as small as possible:</p>
-<p><span class="math display">\[\text{minimise}\quad\sum_{i=1}^{n}\left(Y_i-\hat{Y}_i\right)^2\]</span> ## The house data</p>
+<p><span class="math display">\[\text{minimise}\quad\sum_{i=1}^{n}\left(Y_i-\hat{Y}_i\right)^2\]</span></p>
+</section>
+<section id="the-house-data" class="slide level2">
+<h2>The house data</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -347,7 +356,7 @@ Residuals:
 
 Coefficients:
               Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept) -217.42188   62.32294  -3.489  0.00821 ** 
+(Intercept) -217.42187   62.32294  -3.489  0.00821 ** 
 size           0.31406    0.03794   8.278 3.41e-05 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
@@ -411,7 +420,10 @@ F-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05</code></pre>
 </tr>
 </tbody>
 </table>
-<p><strong>Fitted line:</strong> <span class="math inline">\(\widehat{\text{price}}=-217.42+0.314\times\text{size}\)</span> ## Evaluating the model and predicting</p>
+<p><strong>Fitted line:</strong> <span class="math inline">\(\widehat{\text{price}}=-217.42+0.314\times\text{size}\)</span></p>
+</section>
+<section id="evaluating-the-model-and-predicting" class="slide level2">
+<h2>Evaluating the model and predicting</h2>
 <ul>
 <li><strong><span class="math inline">\(R^2\)</span> (goodness of fit):</strong> share of the variation in <span class="math inline">\(Y\)</span> explained by the model, from 0 to 1.</li>
 <li><strong>Adjusted <span class="math inline">\(R^2\)</span>:</strong> penalises extra predictors; use it to compare models of different size.</li>
@@ -449,7 +461,10 @@ F-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05</code></pre>
 </section>
 <section id="business-case-using-several-predictors" class="slide level2">
 <h2>Business case: using several predictors</h2>
-<p>A lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment. ## Multiple regression</p>
+<p>A lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment.</p>
+</section>
+<section id="multiple-regression" class="slide level2">
+<h2>Multiple regression</h2>
 <p>Add more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).</p>
 <p>Each slope is the effect of that variable <strong>holding the others fixed</strong>. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model.</p>
 </section>

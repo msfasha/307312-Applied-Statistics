@@ -250,7 +250,10 @@
 </tr>
 </tbody>
 </table>
-<p>This lesson mostly uses the <strong>empirical</strong> approach: <span class="math inline">\(P=\dfrac{X}{T}=\dfrac{\text{ways the event occurs}}{\text{total outcomes}}\)</span>. ## Sample space and events</p>
+<p>This lesson mostly uses the <strong>empirical</strong> approach: <span class="math inline">\(P=\dfrac{X}{T}=\dfrac{\text{ways the event occurs}}{\text{total outcomes}}\)</span>.</p>
+</section>
+<section id="sample-space-and-events" class="slide level2">
+<h2>Sample space and events</h2>
 <p><strong>Random experiment:</strong> select <strong>one household at random</strong> from 1,000 surveyed households.</p>
 <div class="columns">
 <div class="column" style="width:52%;">
@@ -306,8 +309,12 @@
 <div class="fragment">
 <ul>
 <li><strong>Mutually exclusive:</strong> cannot both occur (“planned” and “not planned”).</li>
-<li><strong>Collectively exhaustive:</strong> one of them must occur (“planned” and “not planned” again). ## Conditional probability and independence</li>
+<li><strong>Collectively exhaustive:</strong> one of them must occur (“planned” and “not planned” again).</li>
 </ul>
+</div>
+</section>
+<section id="conditional-probability-and-independence" class="slide level2">
+<h2>Conditional probability and independence</h2>
 <p><strong>Conditional probability:</strong> the chance of <em>purchased</em> given <em>planned</em>. Keep only the 250 planners.</p>
 <p><span class="math display">\[P(\text{purchased}\mid\text{planned})=\frac{P(\text{planned and purchased})}{P(\text{planned})}=\frac{0.20}{0.25}=0.80\]</span></p>
 <table class="caption-top" style="width:100%;">
@@ -349,10 +356,12 @@
 <ul>
 <li><strong>Independent</strong> events: <span class="math inline">\(P(\text{purchased}\mid\text{planned})=P(\text{purchased})\)</span>. Here <span class="math inline">\(0.80\neq0.30\)</span>, so planning and buying are <strong>dependent</strong>.</li>
 <li><strong>General rule:</strong> <span class="math inline">\(P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased}\mid\text{planned})\)</span>.</li>
-<li>Only for independent events does it become <span class="math inline">\(P(\text{planned})\,P(\text{purchased})\)</span>. ## Try it in R: the TV survey</li>
+<li>Only for independent events does it become <span class="math inline">\(P(\text{planned})\,P(\text{purchased})\)</span>.</li>
 </ul>
+</section>
+<section id="try-it-in-r-the-tv-survey" class="slide level2">
+<h2>Try it in R: the TV survey</h2>
 <p><code>matrix()</code> stores the table; <code>sum(survey["yes", ])</code> adds a row, <code>sum(survey[, "yes"])</code> adds a column.</p>
-</div>
 </section>
 <section id="r-try-it-in-r-the-tv-survey" class="slide level2">
 <h2>R: Try it in R: the TV survey</h2>
@@ -428,8 +437,11 @@
 <p><strong>Summary numbers</strong></p>
 <ul>
 <li>Expected value (mean): <span class="math inline">\(E(X)=\mu=\sum x\,P(x)\)</span>, a probability-weighted average.</li>
-<li>Variance: <span class="math inline">\(\sigma^2=\sum (x-\mu)^2P(x)\)</span>; standard deviation <span class="math inline">\(\sigma=\sqrt{\sigma^2}\)</span>. ## Example: mortgages approved per week</li>
+<li>Variance: <span class="math inline">\(\sigma^2=\sum (x-\mu)^2P(x)\)</span>; standard deviation <span class="math inline">\(\sigma=\sqrt{\sigma^2}\)</span>.</li>
 </ul>
+</section>
+<section id="example-mortgages-approved-per-week" class="slide level2">
+<h2>Example: mortgages approved per week</h2>
 <p><span class="math inline">\(X\)</span> = number of home mortgages approved per week at a bank branch (textbook Table 5.1).</p>
 <table class="caption-top">
 <thead>
@@ -545,8 +557,14 @@
 </tr>
 </tbody>
 </table>
-<p>In R: <strong><code>d…</code></strong> gives <span class="math inline">\(P(X=x)\)</span> for discrete models (the density for continuous ones); <strong><code>p…</code></strong> gives <span class="math inline">\(P(X\le x)\)</span>; add <code>lower.tail = FALSE</code> for <span class="math inline">\(P(X&gt;x)\)</span>. ## Business case: an equally likely store draw</p>
-<p>A retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data. ## Discrete uniform distribution</p>
+<p>In R: <strong><code>d…</code></strong> gives <span class="math inline">\(P(X=x)\)</span> for discrete models (the density for continuous ones); <strong><code>p…</code></strong> gives <span class="math inline">\(P(X\le x)\)</span>; add <code>lower.tail = FALSE</code> for <span class="math inline">\(P(X&gt;x)\)</span>.</p>
+</section>
+<section id="business-case-an-equally-likely-store-draw" class="slide level2">
+<h2>Business case: an equally likely store draw</h2>
+<p>A retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data.</p>
+</section>
+<section id="discrete-uniform-distribution" class="slide level2">
+<h2>Discrete uniform distribution</h2>
 <p>Every whole number from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span> is equally likely.</p>
 <ul>
 <li><strong>PMF:</strong> <span class="math inline">\(P(X=x)=\dfrac{1}{b-a+1}\)</span> for integers <span class="math inline">\(a\le x\le b\)</span>.</li>
@@ -578,22 +596,31 @@
 </section>
 <section id="business-case-defective-cars-in-a-monthly-batch" class="slide level2">
 <h2>Business case: defective cars in a monthly batch</h2>
-<p>A factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability. ## Binomial distribution</p>
+<p>A factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability.</p>
+</section>
+<section id="binomial-distribution" class="slide level2">
+<h2>Binomial distribution</h2>
 <p>Counts the <strong>successes in <span class="math inline">\(n\)</span> independent trials</strong>, each with the same success probability <span class="math inline">\(p\)</span>.</p>
 <p><span class="math display">\[P(X=x)=\binom{n}{x}p^x(1-p)^{n-x},\quad F(x)=P(X\le x)=\sum_{j=0}^{\lfloor x\rfloor}\binom{n}{j}p^j(1-p)^{n-j}\]</span></p>
 <p><span class="math display">\[E(X)=np,\qquad \operatorname{Var}(X)=np(1-p).\]</span></p>
 <ul>
 <li><span class="math inline">\(n\)</span> = number of trials, <span class="math inline">\(p\)</span> = success probability on each trial.</li>
 <li><span class="math inline">\(\binom{n}{x}\)</span> (“<span class="math inline">\(n\)</span> choose <span class="math inline">\(x\)</span>”) counts the ways to place <span class="math inline">\(x\)</span> successes among <span class="math inline">\(n\)</span> trials.</li>
-<li><strong>Example:</strong> 10 fair coin tosses, exactly 2 heads: <span class="math inline">\(\binom{10}{2}(0.5)^{10}=45/1024\approx0.044\)</span>. ## Why the combination term?</li>
+<li><strong>Example:</strong> 10 fair coin tosses, exactly 2 heads: <span class="math inline">\(\binom{10}{2}(0.5)^{10}=45/1024\approx0.044\)</span>.</li>
 </ul>
+</section>
+<section id="why-the-combination-term" class="slide level2">
+<h2>Why the combination term?</h2>
 <p>Toss a fair coin three times. Each of the 8 sequences has probability <span class="math inline">\(1/8\)</span>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img data-src="../assets/inferential-statistics/binomial-three-toss-arrangements.svg" class="quarto-figure quarto-figure-center" alt="Eight equally likely three-toss sequences grouped by number of heads; HHT, HTH and THH give exactly two heads" height="380"></p>
 </figure>
 </div>
-<p><span class="math inline">\(\binom{3}{2}=3\)</span> sequences, so <span class="math inline">\(P(X=2)=3\times\frac{1}{8}=\frac{3}{8}\)</span>. ## Binomial in R: defective cars</p>
+<p><span class="math inline">\(\binom{3}{2}=3\)</span> sequences, so <span class="math inline">\(P(X=2)=3\times\frac{1}{8}=\frac{3}{8}\)</span>.</p>
+</section>
+<section id="binomial-in-r-defective-cars" class="slide level2">
+<h2>Binomial in R: defective cars</h2>
 <p>A factory’s defect rate is 2%, and it makes 80 cars a month (<span class="math inline">\(n=80\)</span>, <span class="math inline">\(p=0.02\)</span>, <span class="math inline">\(E(X)=1.6\)</span>).</p>
 <p>“Less than 2” means <span class="math inline">\(X\le1\)</span>, so we use <code>pbinom(1, ...)</code>.</p>
 </section>
@@ -625,7 +652,10 @@
 <img data-src="03-probability-foundations_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center r-stretch" width="480"></section>
 <section id="business-case-call-centre-capacity" class="slide level2">
 <h2>Business case: call-centre capacity</h2>
-<p>A call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals. ## Poisson distribution</p>
+<p>A call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals.</p>
+</section>
+<section id="poisson-distribution" class="slide level2">
+<h2>Poisson distribution</h2>
 <p>Counts <strong>events in a fixed interval</strong> of time or space. One parameter, <span class="math inline">\(\lambda\)</span>, the average count.</p>
 <p><span class="math display">\[P(X=x)=\frac{\lambda^x e^{-\lambda}}{x!},\quad F(x)=e^{-\lambda}\sum_{j=0}^{\lfloor x\rfloor}\frac{\lambda^j}{j!}\]</span></p>
 <p><span class="math display">\[E(X)=\lambda,\qquad \operatorname{Var}(X)=\lambda.\]</span></p>
@@ -644,7 +674,10 @@
 </section>
 <section id="business-case-delivery-arrival-window" class="slide level2">
 <h2>Business case: delivery arrival window</h2>
-<p>A retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data. ## Continuous uniform distribution</p>
+<p>A retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data.</p>
+</section>
+<section id="continuous-uniform-distribution" class="slide level2">
+<h2>Continuous uniform distribution</h2>
 <div class="columns">
 <div class="column" style="width:45%;">
 <p>Every value in the interval <span class="math inline">\([a,b]\)</span> is equally likely.</p>
@@ -674,7 +707,10 @@
 </section>
 <section id="business-case-time-between-atm-customers" class="slide level2">
 <h2>Business case: time between ATM customers</h2>
-<p>A bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data. ## Exponential distribution</p>
+<p>A bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data.</p>
+</section>
+<section id="exponential-distribution" class="slide level2">
+<h2>Exponential distribution</h2>
 <p>The <strong>waiting time until the next event</strong>, when events occur independently at a constant rate <span class="math inline">\(\lambda\)</span> (textbook Section 6.4).</p>
 <ul>
 <li>Right-skewed, from 0 to <span class="math inline">\(+\infty\)</span>: short waits are common.</li>
@@ -701,7 +737,10 @@
 <img data-src="03-probability-foundations_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" width="528"></section>
 <section id="business-case-exam-score-planning" class="slide level2">
 <h2>Business case: exam-score planning</h2>
-<p>A course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results. ## The normal distribution</p>
+<p>A course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results.</p>
+</section>
+<section id="the-normal-distribution" class="slide level2">
+<h2>The normal distribution</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p>The most widely used distribution in statistics (Gaussian, bell curve).</p>
@@ -764,7 +803,14 @@
 <li>Converting any normal value to <span class="math inline">\(z\)</span> lets one table of areas serve every normal distribution.</li>
 <li>The <strong>z-table</strong> gives the area to the left of <span class="math inline">\(z\)</span>, that is <span class="math inline">\(P(Z\le z)\)</span>.</li>
 </ul>
-<p><img data-src="../assets/inferential-statistics/part-01-slide-35-graphic-02.png" class="quarto-figure quarto-figure-center" alt="Part of the standard normal z-table for positive z values" height="330"> ## Normal probabilities: table and R</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/inferential-statistics/part-01-slide-35-graphic-02.png" class="quarto-figure quarto-figure-center" alt="Part of the standard normal z-table for positive z values" height="330"></p>
+</figure>
+</div>
+</section>
+<section id="normal-probabilities-table-and-r" class="slide level2">
+<h2>Normal probabilities: table and R</h2>
 <p>Exam scores are normal with mean 70 and SD 6. What is <span class="math inline">\(P(\text{score}&gt;75)\)</span>?</p>
 <div class="columns">
 <div class="column" style="width:42%;">

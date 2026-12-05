@@ -214,7 +214,10 @@
 </section>
 <section id="business-case-did-a-store-display-change-weekly-sales" class="slide level2">
 <h2>Business case: did a store display change weekly sales?</h2>
-<p>Stores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets. ## What is hypothesis testing?</p>
+<p>Stores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets.</p>
+</section>
+<section id="what-is-hypothesis-testing" class="slide level2">
+<h2>What is hypothesis testing?</h2>
 <p>A method that uses <strong>sample data</strong> to decide whether there is enough evidence for a claim about a <strong>population</strong>.</p>
 <p><strong>Business questions it answers:</strong></p>
 <ul>
@@ -224,7 +227,10 @@
 <li>Does training improve sales team performance?</li>
 <li>Is customer satisfaction different between two branches?</li>
 </ul>
-<p>The answer is never “proven”; it is “the data give enough evidence” or “they do not”. ## Null and alternative hypotheses</p>
+<p>The answer is never “proven”; it is “the data give enough evidence” or “they do not”.</p>
+</section>
+<section id="null-and-alternative-hypotheses" class="slide level2">
+<h2>Null and alternative hypotheses</h2>
 <p>A company claims its average delivery time is <strong>3 days</strong>.</p>
 <table class="caption-top">
 <colgroup>
@@ -253,12 +259,17 @@
 </tbody>
 </table>
 <ul>
-<li><p><span class="math inline">\(H_0\)</span> is the <strong>baseline</strong>. The burden of proof is on <span class="math inline">\(H_a\)</span>.</p></li>
-<li><p>We either <strong>reject</strong> <span class="math inline">\(H_0\)</span> or <strong>fail to reject</strong> it. We never “accept” <span class="math inline">\(H_0\)</span>.</p></li>
-<li><p><em>Why?</em> To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it. ## Key concepts</p></li>
-<li><p><strong>Significance level <span class="math inline">\(\alpha\)</span>:</strong> the risk we accept of rejecting a true <span class="math inline">\(H_0\)</span>. Usually 0.05 or 0.01, chosen <strong>before</strong> collecting data.</p></li>
-<li><p><strong>Test statistic:</strong> how far the sample result is from <span class="math inline">\(H_0\)</span>, in standard-error units, e.g. <span class="math display">\[t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}\]</span></p></li>
-<li><p><strong>p-value:</strong> the probability of a result at least as extreme as ours, <strong>if <span class="math inline">\(H_0\)</span> were true</strong>. A small p-value is strong evidence against <span class="math inline">\(H_0\)</span>.</p></li>
+<li><span class="math inline">\(H_0\)</span> is the <strong>baseline</strong>. The burden of proof is on <span class="math inline">\(H_a\)</span>.</li>
+<li>We either <strong>reject</strong> <span class="math inline">\(H_0\)</span> or <strong>fail to reject</strong> it. We never “accept” <span class="math inline">\(H_0\)</span>.</li>
+<li><em>Why?</em> To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it.</li>
+</ul>
+</section>
+<section id="key-concepts" class="slide level2">
+<h2>Key concepts</h2>
+<ul>
+<li><strong>Significance level <span class="math inline">\(\alpha\)</span>:</strong> the risk we accept of rejecting a true <span class="math inline">\(H_0\)</span>. Usually 0.05 or 0.01, chosen <strong>before</strong> collecting data.</li>
+<li><strong>Test statistic:</strong> how far the sample result is from <span class="math inline">\(H_0\)</span>, in standard-error units, e.g. <span class="math display">\[t=\frac{\bar{x}-\mu_0}{s/\sqrt{n}}\]</span></li>
+<li><strong>p-value:</strong> the probability of a result at least as extreme as ours, <strong>if <span class="math inline">\(H_0\)</span> were true</strong>. A small p-value is strong evidence against <span class="math inline">\(H_0\)</span>.</li>
 </ul>
 <p><strong>The process in brief</strong></p>
 <div class="columns">
@@ -354,7 +365,10 @@
 <li><strong>Type I:</strong> it concludes the drug works when it does not, leading to recalls and damaged reputation.</li>
 <li><strong>Type II:</strong> it misses a drug that really works, losing revenue and a useful product.</li>
 </ul>
-<p>Lowering <span class="math inline">\(\alpha\)</span> reduces Type I errors but makes Type II errors more likely, unless the sample is larger. ## Choosing the right test</p>
+<p>Lowering <span class="math inline">\(\alpha\)</span> reduces Type I errors but makes Type II errors more likely, unless the sample is larger.</p>
+</section>
+<section id="choosing-the-right-test" class="slide level2">
+<h2>Choosing the right test</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -415,8 +429,14 @@
 </tr>
 </tbody>
 </table>
-<p>We use <span class="math inline">\(t\)</span> tests because the population SD is almost never known. ## Business case: checking a target average</p>
-<p>A quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction. ## One-sample <span class="math inline">\(t\)</span> test, two tails</p>
+<p>We use <span class="math inline">\(t\)</span> tests because the population SD is almost never known.</p>
+</section>
+<section id="business-case-checking-a-target-average" class="slide level2">
+<h2>Business case: checking a target average</h2>
+<p>A quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction.</p>
+</section>
+<section id="one-sample-t-test-two-tails" class="slide level2">
+<h2>One-sample <span class="math inline">\(t\)</span> test, two tails</h2>
 <p>A logistics company believes its mean delivery time is <strong>3 days</strong>. A sample of 40 deliveries gives <span class="math inline">\(\bar{x}=3.4\)</span> days, <span class="math inline">\(s=1.37\)</span>. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
@@ -466,7 +486,10 @@
 </section>
 <section id="business-case-comparing-two-independent-groups" class="slide level2">
 <h2>Business case: comparing two independent groups</h2>
-<p>A team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design. ## Two-sample <span class="math inline">\(t\)</span> tests</p>
+<p>A team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design.</p>
+</section>
+<section id="two-sample-t-tests" class="slide level2">
+<h2>Two-sample <span class="math inline">\(t\)</span> tests</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -498,7 +521,10 @@
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">\(H_0\)</span>: the two population means are equal (or the mean difference is 0). ## Paired <span class="math inline">\(t\)</span> test: online tutorial</p>
+<p><span class="math inline">\(H_0\)</span>: the two population means are equal (or the mean difference is 0).</p>
+</section>
+<section id="paired-t-test-online-tutorial" class="slide level2">
+<h2>Paired <span class="math inline">\(t\)</span> test: online tutorial</h2>
 <p>Did students who took an online tutorial score higher on the second exam than the first? <span class="math inline">\(H_a\)</span>: mean of (score2 − score1) <span class="math inline">\(&gt;0\)</span>.</p>
 <p><span class="math inline">\(p=0.0017\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>; scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it <em>caused</em> the rise.</p>
 </section>
@@ -575,7 +601,10 @@ mean of x mean of y
 </section>
 <section id="business-case-checking-a-satisfaction-benchmark" class="slide level2">
 <h2>Business case: checking a satisfaction benchmark</h2>
-<p>A service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected. ## Testing proportions</p>
+<p>A service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected.</p>
+</section>
+<section id="testing-proportions" class="slide level2">
+<h2>Testing proportions</h2>
 <p>A <strong>proportion</strong> is the share of a population with a trait: satisfied customers, defective items, conversions.</p>
 <ul>
 <li>The data are <strong>categorical</strong> (success/failure), not continuous.</li>
@@ -583,7 +612,10 @@ mean of x mean of y
 <li><strong>Condition:</strong> <span class="math inline">\(np\ge10\)</span> and <span class="math inline">\(n(1-p)\ge10\)</span>, using the hypothesised <span class="math inline">\(p\)</span>.</li>
 </ul>
 <p><span class="math display">\[z=\frac{\hat{p}-p_0}{\sqrt{p_0(1-p_0)/n}}\]</span></p>
-<p>where <span class="math inline">\(\hat{p}\)</span> is the sample proportion and <span class="math inline">\(p_0\)</span> the value in <span class="math inline">\(H_0\)</span>. ## One-sample proportion test</p>
+<p>where <span class="math inline">\(\hat{p}\)</span> is the sample proportion and <span class="math inline">\(p_0\)</span> the value in <span class="math inline">\(H_0\)</span>.</p>
+</section>
+<section id="one-sample-proportion-test" class="slide level2">
+<h2>One-sample proportion test</h2>
 <p>A company claims <strong>75%</strong> of customers are satisfied. In a sample of 200, <strong>140</strong> are satisfied (<span class="math inline">\(\hat{p}=0.70\)</span>).</p>
 <p><span class="math inline">\(H_0:\ p=0.75 \qquad H_a:\ p\neq0.75\)</span></p>
 <p><span class="math inline">\(p\approx0.10&gt;0.05\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. The sample does not give enough evidence that satisfaction differs from 75%.</p>
@@ -634,7 +666,10 @@ prop 1 prop 2
 </section>
 <section id="business-case-product-preference-across-age-groups" class="slide level2">
 <h2>Business case: product preference across age groups</h2>
-<p>A retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference. ## Chi-square test of independence</p>
+<p>A retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference.</p>
+</section>
+<section id="chi-square-test-of-independence" class="slide level2">
+<h2>Chi-square test of independence</h2>
 <p>Are two <strong>categorical</strong> variables related? Example: is product preference linked to age group?</p>
 <ol type="1">
 <li>Put the <strong>observed</strong> counts <span class="math inline">\(O\)</span> in a contingency table.</li>
@@ -642,7 +677,10 @@ prop 1 prop 2
 <li>Compute <span class="math inline">\(\displaystyle\chi^2=\sum\frac{(O-E)^2}{E}\)</span>, with <span class="math inline">\(df=(\text{rows}-1)(\text{columns}-1)\)</span>.</li>
 <li>A large <span class="math inline">\(\chi^2\)</span> (small p-value) means the observed counts are far from independence.</li>
 </ol>
-<p><span class="math inline">\(H_0\)</span>: the variables are <strong>independent</strong> (no association). <span class="math inline">\(\quad H_a\)</span>: they are <strong>associated</strong>. ## Chi-square example: beverages and age</p>
+<p><span class="math inline">\(H_0\)</span>: the variables are <strong>independent</strong> (no association). <span class="math inline">\(\quad H_a\)</span>: they are <strong>associated</strong>.</p>
+</section>
+<section id="chi-square-example-beverages-and-age" class="slide level2">
+<h2>Chi-square example: beverages and age</h2>
 <p><strong>Observed counts</strong> (200 customers)</p>
 <table class="caption-top">
 <thead>
@@ -708,7 +746,10 @@ X-squared = 8.4286, df = 2, p-value = 0.01478</code></pre>
 </section>
 <section id="business-case-comparing-several-teaching-methods" class="slide level2">
 <h2>Business case: comparing several teaching methods</h2>
-<p>A training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences. ## One-way ANOVA</p>
+<p>A training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences.</p>
+</section>
+<section id="one-way-anova" class="slide level2">
+<h2>One-way ANOVA</h2>
 <p>Compares the <strong>means of three or more</strong> independent groups.</p>
 <p><span class="math inline">\(H_0\)</span>: all group means are equal. <span class="math inline">\(\quad H_a\)</span>: at least one mean is different.</p>
 <ul>
@@ -716,8 +757,11 @@ X-squared = 8.4286, df = 2, p-value = 0.01478</code></pre>
 <li><strong>Within-group</strong> variation (SSW): how spread out the values are inside each group.</li>
 <li><span class="math display">\[F=\frac{MSB}{MSW}=\frac{SSB/(k-1)}{SSW/(N-k)}\]</span> where <span class="math inline">\(k\)</span> = number of groups and <span class="math inline">\(N\)</span> = total observations.</li>
 <li>A large <span class="math inline">\(F\)</span> (small p-value) means the groups differ more than chance would explain.</li>
-<li>If significant, a <strong>post hoc</strong> test (e.g.&nbsp;Tukey’s HSD, <code>TukeyHSD()</code>) shows <em>which</em> groups differ. ## ANOVA example: teaching methods</li>
+<li>If significant, a <strong>post hoc</strong> test (e.g.&nbsp;Tukey’s HSD, <code>TukeyHSD()</code>) shows <em>which</em> groups differ.</li>
 </ul>
+</section>
+<section id="anova-example-teaching-methods" class="slide level2">
+<h2>ANOVA example: teaching methods</h2>
 <p>Students were randomly assigned to teaching method A, B or C. Do mean test scores differ?</p>
 <p><span class="math inline">\(p&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. At least one teaching method gives a different mean score.</p>
 </section>
@@ -754,10 +798,10 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(score <span class="sc">~</span> gender <span class="sc">*</span> method, <span class="at">data =</span> teaching))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>              Df Sum Sq Mean Sq F value  Pr(&gt;F)   
-gender         1 190.12  190.12  49.065 0.00219 **
-method         1  45.13   45.13  11.645 0.02697 * 
-gender:method  1  15.13   15.13   3.903 0.11939   
-Residuals      4  15.50    3.87                   
+gender         1 190.13  190.13  49.065 0.00219 **
+method         1  45.12   45.12  11.645 0.02697 * 
+gender:method  1  15.12   15.12   3.903 0.11939   
+Residuals      4  15.50    3.88                   
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
