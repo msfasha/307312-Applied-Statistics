@@ -27,6 +27,14 @@ Read each topic and run the **Try this in R** examples beside it.
 
 <div class="original-branding"><img src="../assets/descriptive-statistics/original-branding.png" alt="Institute of Analytics and University of Petra" width="230"></div>
 
+:::::: {.source-slide #business-case-sampling-model .business-case}
+
+### Business case: how much would a sample vary?
+
+A retailer wants to estimate an average from its finite set of recorded orders. Different random samples would produce different averages. Sampling distributions and standard errors describe that variation; the target population and sampling design must be stated first.
+
+::::::
+
 :::::: {.source-slide #part3-02-slide-01}
 
 ## 4.1 Statistical inference and estimation {#part3-02}
@@ -255,6 +263,15 @@ Choose a sample size, generate repeated samples and compare the population, indi
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-02-12 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-02-12}
 
 #### Try this in R {.unlisted}
@@ -293,12 +310,20 @@ c(n2_100000_reps=clt_skew(clt_means(2, 100000)), n50_1000_reps=clt_skew(clt_mean
 ::::
 
 ::::::
-
 :::::: {.source-slide #part3-02-slide-16}
 
 ### Simulating sampling variation and estimated standard error {#part3-title-02-16}
 
 ![](../assets/inferential-statistics/part-02-slide-16-graphic-02.png){width="48%" fig-alt="Illustration: Simulating sampling variation and estimated standard error"}
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-02-16 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #r-example-02-16}
 
@@ -327,6 +352,14 @@ hist(results[1,], breaks=30, col="#D4D4D4", main="Distribution of Sample Means",
 **Read the result:** The artificial population here is normal, so this illustrates sampling variation and SE rather than the CLT for a non-normal population. Compare the SD across sample means with the average estimated SE. Agreement illustrates the model; simulation is not a proof. Observations per sample and simulation repetitions are different quantities.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-estimation .business-case}
+
+### Business case: estimating a population mean
+
+A business team has a sample summary and wants an interval for a population mean. The interval quantifies sampling uncertainty under its assumptions; it does not guarantee that the true value lies inside this one realized interval.
+
 ::::::
 
 :::::: {.source-slide #part3-02-slide-03}
@@ -547,6 +580,15 @@ What is the 90% confidence interval for the true population mean weight?
 - Therefore, the 90% CI = 73.16 ± 2 = \[71.16, 75.16\]
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-02-17 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-02-17}
 
 #### Try this in R {.unlisted}
@@ -565,8 +607,8 @@ xbar + c(-1,1)*qnorm(0.95)*sigma/sqrt(n)
 **Read the result:** The two output values are the lower and upper limits in kg. This calculation depends on the slide’s stated known-population-SD setting.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-02-slide-18}
 
 ### Confidence Intervals Example {#part3-title-02-18}
@@ -599,6 +641,15 @@ What is the 90% confidence interval for the true population mean weight?
 ::: source-text
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-02-19 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-02-19}
 
 #### Try this in R {.unlisted}
@@ -616,8 +667,8 @@ What is the 90% confidence interval for the true population mean weight?
 **Read the result:** Use t when population SD is unknown under suitable assumptions. This interval can differ from the preceding known-SD normal calculation.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-02-slide-20}
 
 ### Transitioning to T-Distribution {#part3-title-02-20}
@@ -743,6 +794,15 @@ What is the 90% confidence interval for the true population mean weight?
 ::: source-text
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-02-25 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-02-25}
 
 #### Try this in R {.unlisted}
@@ -760,8 +820,8 @@ What is the 90% confidence interval for the true population mean weight?
 **Read the result:** The limits are about 69.69 to 76.19 kg. A confidence interval concerns the population mean, not the range containing 90% of individual weights.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-02-slide-26}
 
 ### Steps to Calculate the Needed Sample Size {#part3-title-02-26}
@@ -779,6 +839,14 @@ What is the 90% confidence interval for the true population mean weight?
 - **Consider practical constraints** and adjust for potential non-response.
 - **Conduct the study, analyze data, and interpret results.**
 :::
+
+::::::
+
+:::::: {.source-slide #business-case-hypothesis-testing .business-case}
+
+### Business case: comparing store displays
+
+A retailer randomly assigns stores to two display conditions and records cases sold per store per week. The question is whether average weekly sales differ between the assigned groups. Random assignment supports a treatment comparison; it does not make the stores a random sample of all supermarkets.
 
 ::::::
 
@@ -1363,6 +1431,15 @@ If the test statistic is within the rejection region, we reject the null hypothe
 - Computing t-statistic manually, t = (3.4 - 3) / (1.37 / √40) ≈ 1.84
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-22 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-22}
 
 #### Try this in R {.unlisted}
@@ -1381,8 +1458,8 @@ c(t=t_stat, df=n-1, p_value=2*pt(abs(t_stat),df=n-1,lower.tail=FALSE))
 **Read the result:** The p-value is about 0.0732, so at 5% we fail to reject the stated mean of three days. This does not prove equality.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-23}
 
 ### One Sample – One Tail Test – Upper Tail {#part3-title-03-23}
@@ -1450,6 +1527,15 @@ This setup calls for a **one-tailed (upper-tailed) t-test**, as the interest lie
 T statistic is above the critical value and P-Value is very small \< alpha, therefore we reject the null hypothesis
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-24 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-24}
 
 #### Try this in R {.unlisted}
@@ -1468,6 +1554,14 @@ c(t=t_stat, p_value=pt(t_stat,df=29,lower.tail=FALSE))
 **Read the result:** The p-value is about 9.38 × 10⁻⁷, supporting rejection under the stated model. The supplied summaries are used directly; no observations are fabricated.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-two-group-tests .business-case}
+
+### Business case: comparing two groups
+
+A manager compares an outcome between two groups. The analysis must match the design: paired observations call for within-unit differences; independent groups call for a two-sample method. Units and group definitions must be preserved.
+
 ::::::
 
 :::::: {.source-slide #part3-03-slide-25}
@@ -1640,6 +1734,15 @@ Review paired measurements, the mean difference, assumptions and interpretation.
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-27 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-27}
 
 #### Try this in R {.unlisted}
@@ -1658,8 +1761,8 @@ c(n=nrow(paired), mean_change=mean(paired$score2 - paired$score1))
 **Read the result:** Each row is one student measured twice. The unit of the paired analysis is the within-student difference, not two independent groups.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-28}
 
 ### Two Samples T-Test – Testing Dependent Groups (Paired T Test) {#part3-title-03-28}
@@ -1689,6 +1792,15 @@ Follow the analysis of paired before-and-after measurements.
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-28 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-28}
 
 #### Try this in R {.unlisted}
@@ -1706,8 +1818,8 @@ t.test(x=paired$score2, y=paired$score1, paired=TRUE,
 **Read the result:** The test supports a positive average change under its assumptions. Pairing alone does not establish that the tutorial caused that change.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-29}
 
 ### Two Samples T-Test – Testing Independent Groups (Unpaired T Test) (variance assumed to be equal) {#part3-title-03-29}
@@ -1820,6 +1932,15 @@ Follow the pooled t-test example, with its equal-variance assumption.
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-29 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-29}
 
 #### Try this in R {.unlisted}
@@ -1837,8 +1958,8 @@ c(male_mean=mean(salaries$male), female_mean=mean(salaries$female))
 **Read the result:** These are independent-group sample means. The next cell tests their difference under the specified equal-variance model.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-30}
 
 ### Two Samples T-Test – Testing Independent Groups (Unpaired T Test) (variance assumed to be equal) {#part3-title-03-30}
@@ -1868,6 +1989,15 @@ Follow the pooled t-test example, with its equal-variance assumption.
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-30 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-30}
 
 #### Try this in R {.unlisted}
@@ -1885,8 +2015,8 @@ t.test(x=salaries$male, y=salaries$female, var.equal=TRUE,
 **Read the result:** Read the estimated difference, interval and p-value together. Equal population variances and an appropriate independent sampling model are assumptions, not consequences of a small p-value.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-31}
 
 ### Two Samples T-Test – Testing Independent Groups (Unpaired T Test) (variance assumed to be NOT equal) {#part3-title-03-31}
@@ -1997,6 +2127,15 @@ Follow the unequal-variance t-test example.
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-31 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-31}
 
 #### Try this in R {.unlisted}
@@ -2015,8 +2154,8 @@ c(political_science_mean=mean(majors$political_science),
 **Read the result:** The two displayed means describe these samples. Preserve the source units and avoid interpreting a sample difference as causal.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-32}
 
 ### Two Samples T-Test – Testing Independent Groups (Unpaired T Test) (variance assumed to be NOT equal) {#part3-title-03-32}
@@ -2046,6 +2185,15 @@ Follow the unequal-variance t-test example.
 
 :::::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-32 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-32}
 
 #### Try this in R {.unlisted}
@@ -2063,6 +2211,14 @@ t.test(x=majors$political_science, y=majors$social_science,
 **Read the result:** The one-sided p-value is about 0.0182, above 0.01; fail to reject at the stated level. Do not change direction or significance level after examining the result.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-proportion-tests .business-case}
+
+### Business case: customer satisfaction rate
+
+A service team asks whether the proportion of satisfied customers meets a stated benchmark, or differs between two service groups. The response must be defined as a binary outcome, and the sampling or assignment process limits the conclusion.
+
 ::::::
 
 :::::: {.source-slide #part3-03-slide-33}
@@ -2114,6 +2270,15 @@ Where:
 
 ![](../assets/inferential-statistics/part-03-slide-36-graphic-02.png){width="69%" fig-alt="Illustration: Example"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-36 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-36}
 
 #### Try this in R {.unlisted}
@@ -2131,8 +2296,8 @@ prop.test(140,200,p=0.75,alternative="two.sided",correct=FALSE)
 **Read the result:** The sample rate is 70%. Compare p with the chosen significance level, under an appropriate independent sampling model; the result does not establish the null as true.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-37}
 
 ### Two-Samples Proportion Test {#part3-title-03-37}
@@ -2153,6 +2318,15 @@ This is a one-tailed test for comparing two proportions
 
 ![](../assets/inferential-statistics/part-03-slide-38-graphic-03.png){width="43%" fig-alt="Illustration: Example: Does the New Treatment Work?"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-38 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-38}
 
 #### Try this in R {.unlisted}
@@ -2170,6 +2344,14 @@ prop.test(c(65,50),c(100,100),alternative="greater",correct=FALSE)
 **Read the result:** The observed rates are 65% and 50%, a 15-percentage-point difference. Interpret the one-sided test under the study’s design and assumptions.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-chi-square .business-case}
+
+### Business case: category preferences by age group
+
+A retailer records product preference and age group, then asks whether the categories are associated. A chi-square test compares observed and expected counts; it does not establish that age causes a preference.
+
 ::::::
 
 :::::: {.source-slide #part3-03-slide-39}
@@ -2281,6 +2463,15 @@ The table below shows the **observed frequency** table based on the survey:
 **Task:** Perform a Chi-Square Test of Independence to determine if there\'s a significant relationship between age group and product preference.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-44 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-44}
 
 #### Try this in R {.unlisted}
@@ -2300,8 +2491,8 @@ beverages
 **Read the result:** The table contains 200 observations. This cell defines beverages for the following expected-count and test calculations.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-45}
 
 ### State the Null and the Alternative Hypothesis {#part3-title-03-45}
@@ -2324,6 +2515,15 @@ These hypotheses set up the test to evaluate whether the observed differences in
 
 ### Calculate Expected Counts in R {#part3-title-03-46}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-46 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-46}
 
 #### Try this in R {.unlisted}
@@ -2342,8 +2542,8 @@ expected
 **Read the result:** Expected counts describe the independence model, not newly observed people. Compare them with the observed table before testing.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-47}
 
 ### Calculate Chi-Square Value {#part3-title-03-47}
@@ -2382,6 +2582,15 @@ expected
 After calculating the Chi-Square statistic and comparing it with the critical value from a Chi-Square distribution table (or using p-value), you can conclude whether there is a statistically significant association between age group and product preference.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-48 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-48}
 
 #### Try this in R {.unlisted}
@@ -2399,11 +2608,20 @@ chi
 **Read the result:** The statistic is about 8.4286 on two degrees of freedom, with p≈0.0148. Under the sampling model this is evidence of association, not causation.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-49}
 
 ### Review the Calculation in R {#part3-title-03-49}
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-49 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #r-example-03-49}
 
@@ -2424,6 +2642,14 @@ c(chi_square=sum(contributions), df=unname(chi$parameter),
 **Read the result:** The contributions sum to the same chi-square statistic. Small rounding differences from the hand table are expected.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-anova .business-case}
+
+### Business case: comparing several methods
+
+A training team compares mean outcomes across several teaching methods. One-way ANOVA tests whether all group means are equal under its assumptions; a significant result says at least one mean differs, not which one.
+
 ::::::
 
 :::::: {.source-slide #part3-03-slide-50}
@@ -2547,6 +2773,15 @@ Score: The score each student received on the standardized test.
 +----------------+-----------+-----------+
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-53 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-53}
 
 #### Try this in R {.unlisted}
@@ -2566,8 +2801,8 @@ summary(aov(score~group,data=methods))
 **Read the result:** The omnibus test asks whether all population group means are equal. A rejection does not establish that every pair differs or identify one uniquely best method.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-54}
 
 ### Interpreting Results {#part3-title-03-54}
@@ -2647,6 +2882,15 @@ This leads to a **2x2 factorial design**:
 +--------+-------------+--------+--------+--------+
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-03-56 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-03-56}
 
 #### Try this in R {.unlisted}
@@ -2668,13 +2912,21 @@ summary(aov(score~gender*method,data=teaching))
 **Read the result:** Read the main-effect and interaction rows separately, conditional on independent, common-variance normal errors. Eight observations give limited information for checking these assumptions.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-03-slide-57}
 
 ### How to Select Test Type {#part3-title-03-57}
 
 ![](../assets/inferential-statistics/part-03-slide-57-graphic-00.png){width="47%" fig-alt="Illustration: How to Select Test Type"}
+
+::::::
+
+:::::: {.source-slide #business-case-regression .business-case}
+
+### Business case: explaining credit-card spending
+
+A lender studies the relationship between credit-card spending and recorded customer characteristics. The source is observational, so fitted relationships support description and prediction under model assumptions, not causal claims. The workbook does not establish reporting periods.
 
 ::::::
 
@@ -2824,6 +3076,15 @@ Location: Categorical variable indicating the neighborhood quality (1 = Low, 2 =
 +--------------+-----------+----------+
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-04-09 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-04-09}
 
 #### Try this in R {.unlisted}
@@ -2844,8 +3105,8 @@ summary(simple)
 **Read the result:** The slope is change in fitted price per square foot, in thousands of dollars. Read uncertainty and units; a fitted association is not evidence of causation.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-04-slide-10}
 
 ### Regression Statistics {#part3-title-04-10}
@@ -2920,6 +3181,15 @@ Larger values indicate the model is a good fit.
 The **p-value** for the F-test. A small value (e.g., \<0.05) indicates the model is statistically significant.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-04-11 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-04-11}
 
 #### Try this in R {.unlisted}
@@ -2937,8 +3207,8 @@ anova(simple)
 **Read the result:** The F test is conditional on the linear-model assumptions. It does not establish that the model is useful for every prediction task.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-04-slide-12}
 
 ### Coefficients Table {#part3-title-04-12}
@@ -3025,6 +3295,15 @@ Smaller P-Value  Best Predictor
 Overall Model Accuracy
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-04-14 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-04-14}
 
 #### Try this in R {.unlisted}
@@ -3044,8 +3323,8 @@ summary(multiple)
 **Read the result:** Interpret a slope while holding the other model predictors fixed. Ten houses leave very few residual degrees of freedom; this is not evidence of a reliable general prediction system.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-04-slide-15}
 
 ### Assumptions of Linear Regression {#part3-title-04-15}
@@ -3078,6 +3357,15 @@ This means that the change in the dependent variable is proportional to the chan
 To check if the relationship between the independent variable (Size) and the dependent variable (Price) is linear, we look for patterns in the residuals, a random scatter indicates a linear relationship while curves or trends suggest a non-linear relationship.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-04-16 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-04-16}
 
 #### Try this in R {.unlisted}
@@ -3096,8 +3384,8 @@ abline(h=0,lty=2)
 **Read the result:** Look for curvature, changing spread or unusual points. A diagnostic can reveal problems but cannot prove model assumptions.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-04-slide-17}
 
 ### Assumptions of Linear Regression {#part3-title-04-17}
@@ -3204,6 +3492,15 @@ Example: After fitting a regression model predicting apartment price based on ap
 +------------+--------------------+------+-------------+-----------------------+
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-04-20 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-04-20}
 
 #### Try this in R {.unlisted}
@@ -3222,8 +3519,8 @@ qqline(resid(simple))
 **Read the result:** Assess departures from the line, especially in the tails. Normality of errors is distinct from normality of the predictors.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-04-slide-21}
 
 ### Assumptions of Linear Regression {#part3-title-04-21}

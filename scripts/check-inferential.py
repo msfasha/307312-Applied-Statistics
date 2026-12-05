@@ -36,11 +36,23 @@ def check():
     assert actual=={k:v.strip() for k,v in codes.items()},'Canonical notebook R cells differ from the documented examples'
     manifest=json.loads((ROOT/'instructor/inferential-original-content-manifest.json').read_text())
     from course_sections import inferential_blocks, r_panel
+    # Runnable examples now occupy their own later slides so the PDF separates
+    # theory from R. Keep them complete and labelled without requiring them to
+    # sit inside the original source-slide position.
+    code_slides = re.findall(
+        r'^:::::: \{\.source-slide #code-example-r-example-([\d-]+) \.r-code-slide\}\n(.*?)(?=^:::::: \{\.source-slide #|\Z)',
+        source, re.M | re.S)
+    panels = {}
+    for code_key, code_slide in code_slides:
+        code_key = '-'.join(str(int(part)) for part in code_key.split('-'))
+        panel = r_panel(code_slide)
+        assert panel and '**Before running:**' in panel[0] and '**Read the result:**' in panel[0], code_key
+        assert code_key not in panels, ('Duplicate code slide', code_key)
+        panels[code_key] = code_slide
+    assert set(panels) == set(codes), 'Every explained R cell must have its own later slide'
     for key, block in (pair for text in sources.values() for pair in inferential_blocks(text)):
         panel=r_panel(block)
-        if key in codes:
-            assert panel and '**Before running:**' in panel[0] and '**Read the result:**' in panel[0],key
-        if panel:block=block[:panel.start()]+block[panel.end():]
+        assert panel is None, ('R examples must be on separate slides', key)
         if key in manifest.get('native_markdown_bodies', {}):
             assert hashlib.sha256(block.strip().encode()).hexdigest()==manifest['native_markdown_bodies'][key],('Native teaching content changed',key)
         elif key in manifest.get('authorized_visual_updates', {}):

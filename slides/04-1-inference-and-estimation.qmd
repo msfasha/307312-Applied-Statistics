@@ -26,12 +26,14 @@ knitr:
     fig.align: center
 ---
 
+## Business case: estimating from sampled orders
+
+A retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval.
+
 ## Statistical inference
 
 **Inferential statistics** draws conclusions about a **population** from a **sample**.
 
-:::: {.columns}
-::: {.column width="55%"}
 | Term | Meaning | Example |
 |:--|:--|:--|
 | **Population** | the whole group of interest | all students at the university |
@@ -43,8 +45,6 @@ knitr:
 :::
 ::: {.column width="45%"}
 ![](../assets/inferential-statistics/part-01-slide-03-graphic-02.png){width="100%" fig-alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"}
-:::
-::::
 
 ## Sampling distribution and standard error
 
@@ -76,6 +76,12 @@ For independent observations with mean $\mu$ and standard deviation $\sigma$:
 
 Start with a strongly skewed population and look at sample means for $n = 2$, $10$ and $50$.
 
+
+As $n$ grows, the histogram becomes symmetric and narrower, and the normal curve fits better.
+
+
+## R: Try it in R: the CLT
+
 ```{r}
 #| fig-width: 11
 #| fig-height: 2.7
@@ -89,7 +95,9 @@ for (n in c(2, 10, 50)) {
 }
 ```
 
-As $n$ grows, the histogram becomes symmetric and narrower, and the normal curve fits better.
+## Business case: communicating estimate uncertainty
+
+A business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee.
 
 ## Point and interval estimates
 
@@ -122,29 +130,25 @@ $$\text{confidence level} = 1-\alpha$$
 
 Sample of $n=50$ students, mean weight $\bar{x}=73.16$ kg, population SD $\sigma=8.63$ (treated as known). Find the **90%** CI.
 
-:::: {.columns}
-::: {.column width="45%"}
 1. 90% leaves 5% in each tail: $z=1.645$
 2. Margin of error: $1.645\times\dfrac{8.63}{\sqrt{50}}\approx2.0$
 3. CI: $73.16\pm2.0=[71.2,\ 75.2]$ kg
-:::
-::: {.column width="55%"}
+
+**Interpretation:** we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg.
+
+
+## R: Example: confidence interval with $z$
+
 ```{r}
 n <- 50; xbar <- 73.16; sigma <- 8.63
 z <- qnorm(0.95)                 # 1.645
 xbar + c(-1, 1) * z * sigma / sqrt(n)
 ```
-:::
-::::
-
-**Interpretation:** we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg.
 
 ## The t distribution
 
 In practice $\sigma$ is **unknown**, so we use the sample SD $s$. This adds uncertainty, and the $t$ distribution allows for it.
 
-:::: {.columns}
-::: {.column width="55%"}
 - Bell-shaped and symmetric, like $z$, but with **heavier tails**.
 - Its shape depends on the **degrees of freedom**, $df=n-1$.
 - As $n$ grows, $t$ approaches $z$.
@@ -156,29 +160,25 @@ $$\bar{x} \pm t_{df}\,\frac{s}{\sqrt{n}}$$
 :::
 ::: {.column width="45%"}
 ![](../assets/inferential-statistics/part-02-slide-20-graphic-02.png){width="100%" fig-alt="The t distribution is lower in the centre and has heavier tails than the z distribution"}
-:::
-::::
 
 ## Example: confidence interval with $t$
 
 Sample of $n=20$ students, $\bar{x}=72.94$ kg, sample SD $s=8.3946$. Find the **90%** CI.
 
-:::: {.columns}
-::: {.column width="45%"}
 1. $df=20-1=19$, so $t=1.729$
 2. Margin of error: $1.729\times\dfrac{8.3946}{\sqrt{20}}\approx3.25$
 3. CI: $72.94\pm3.25=[69.69,\ 76.19]$ kg
-:::
-::: {.column width="55%"}
+
+This interval is **wider** than the $z$ example: a smaller sample, and an estimated SD, mean more uncertainty.
+
+
+## R: Example: confidence interval with $t$
+
 ```{r}
 n <- 20; xbar <- 72.94; s <- 8.3946
 t <- qt(0.95, df = n - 1)        # 1.729
 xbar + c(-1, 1) * t * s / sqrt(n)
 ```
-:::
-::::
-
-This interval is **wider** than the $z$ example: a smaller sample, and an estimated SD, mean more uncertainty.
 
 ## How large a sample do we need?
 
@@ -191,11 +191,15 @@ Choose the confidence level and the **margin of error** $E$ you can accept, then
 
 **Example:** estimate a proportion within $\pm3$ percentage points at 95% confidence.
 
+
+Always round **up**, and allow extra for people who do not respond.
+
+
+## R: How large a sample do we need?
+
 ```{r}
 ceiling(qnorm(0.975)^2 * 0.5 * 0.5 / 0.03^2)
 ```
-
-Always round **up**, and allow extra for people who do not respond.
 
 ## Summary
 

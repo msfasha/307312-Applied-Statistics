@@ -42,8 +42,6 @@ knitr:
 
 ## Types of data and levels of measurement
 
-:::: {.columns}
-::: {.column width="45%"}
 **Categorical (qualitative):** groups or labels.<br>
 Car brand; yes/no answers.
 
@@ -59,8 +57,6 @@ Car brand; yes/no answers.
 | **Ordinal** | categorical | yes | no | meal rating: poor … delicious |
 | **Interval** | numerical | yes | no | temperature in °C |
 | **Ratio** | numerical | yes | yes | height, income, kelvin |
-:::
-::::
 
 **Why it matters:** the type and level decide
 
@@ -111,17 +107,25 @@ Only a randomised experiment supports cause-and-effect claims; an association in
 - Coverage, nonresponse and measurement errors are **non-sampling errors**: they affect a census too.
 - Fix them with a good frame, reminders and alternative modes, neutral questions and a **pilot** before launch.
 
+## Business case: a retailer’s sales records
+
+A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table.
+
 ## The student dataset
 
 8,239 records of students: **gender, age, height, weight, country, major**.
+
+
+- Categorical: `gender`, `country`, `major`. Numerical: `age` (years), `height` (cm), `weight` (kg).
+- A supplied teaching dataset, not a verified random sample. The file spells Russia as **"Russa"**; we keep that label.
+
+
+## R: The student dataset
 
 ```{r}
 students <- read.csv("data/descriptive-statistics/students.csv")
 head(students)
 ```
-
-- Categorical: `gender`, `country`, `major`. Numerical: `age` (years), `height` (cm), `weight` (kg).
-- A supplied teaching dataset, not a verified random sample. The file spells Russia as **"Russa"**; we keep that label.
 
 ## Frequency tables
 
@@ -130,6 +134,10 @@ head(students)
 | **Absolute** | the count in each category |
 | **Relative** | the proportion (or %) of the total |
 | **Cumulative** | a running total; meaningful only when categories have an order |
+
+
+
+## R: Frequency tables
 
 ```{r}
 country_counts <- table(students$country)
@@ -141,27 +149,46 @@ round(100 * prop.table(country_counts), 1)    # relative frequency, %
 
 To summarise a numerical variable in a table, group its values into **intervals (classes)**.
 
-```{r}
-age_groups <- cut(students$age, breaks = c(0, 20, 25, 30, Inf), right = FALSE)
-table(age_groups)
-```
 
 - `right = FALSE`: each interval includes its lower limit, not its upper one, so age 20 falls in `[20,25)`.
 - Intervals must not overlap and must cover every value.
 - Grouping loses detail: we no longer see individual ages.
 
+
+## R: Grouping numbers into intervals
+
+```{r}
+age_groups <- cut(students$age, breaks = c(0, 20, 25, 30, Inf), right = FALSE)
+table(age_groups)
+```
+
 ## Cross-tabulation (contingency table)
 
 A **contingency table** shows the relationship between **two categorical variables**: here, major by gender.
+
+
+These are counts. To compare groups of different sizes, use percentages: `prop.table(major_gender, margin = 2)`.
+
+
+## R: Cross-tabulation (contingency table)
 
 ```{r}
 major_gender <- table(students$major, students$gender)
 addmargins(major_gender)    # adds row and column totals
 ```
 
-These are counts. To compare groups of different sizes, use percentages: `prop.table(major_gender, margin = 2)`.
+## Business case: comparing product categories
+
+A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer.
 
 ## Charts for categorical data: bar and pie
+
+
+- **Bar chart:** bar length is proportional to the count; best for comparing categories.
+- **Pie chart:** slices show shares of a whole; similar slices are hard to compare, so give the table too.
+
+
+## R: Charts for categorical data: bar and pie
 
 ```{r}
 #| fig-width: 11
@@ -171,15 +198,17 @@ barplot(country_counts, col = "#356B8C", ylab = "Number of students", main = "Ba
 pie(country_counts, main = "Pie chart")
 ```
 
-- **Bar chart:** bar length is proportional to the count; best for comparing categories.
-- **Pie chart:** slices show shares of a whole; similar slices are hard to compare, so give the table too.
-
 ## Pareto chart
 
 A **Pareto chart** sorts the bars from largest to smallest and adds a line for the **cumulative percentage**. It shows which few categories account for most of the total.
 
-:::: {.columns}
-::: {.column width="48%"}
+
+
+Italy, Other and UK: about **89%** of the students.
+
+
+## R: Pareto chart
+
 ```{r}
 #| fig-show: hide
 counts <- sort(country_counts,
@@ -199,9 +228,6 @@ axis(4, at = seq(0, top, length.out = 5),
 round(cum_pct, 1)
 ```
 
-Italy, Other and UK: about **89%** of the students.
-:::
-::: {.column width="52%"}
 ```{r}
 #| echo: false
 #| fig-width: 6
@@ -217,10 +243,15 @@ lines(bp, cum_pct / 100 * top, type = "b",
 axis(4, at = seq(0, top, length.out = 5),
      labels = paste0(seq(0, 100, 25), "%"))
 ```
-:::
-::::
 
 ## Side-by-side bar chart: two categorical variables
+
+
+- Within each country, one bar per gender: easy to compare the two groups.
+- Bar heights are counts, so a larger country has taller bars overall.
+
+
+## R: Side-by-side bar chart: two categorical variables
 
 ```{r}
 #| fig-width: 9
@@ -230,12 +261,15 @@ barplot(table(students$gender, students$country), beside = TRUE, ylim = c(0, 170
         legend.text = TRUE, args.legend = list(x = "top", horiz = TRUE, bty = "n"))
 ```
 
-- Within each country, one bar per gender: easy to compare the two groups.
-- Bar heights are counts, so a larger country has taller bars overall.
-
 ## Line chart: change over time
 
 A **line chart** joins observations **in time order**. Time goes on the horizontal axis.
+
+
+Monthly airline passengers, 1949–1960 (R's built-in `AirPassengers`): an upward trend with a peak every summer. Never join unordered categories with a line.
+
+
+## R: Line chart: change over time
 
 ```{r}
 #| fig-width: 9
@@ -244,9 +278,18 @@ plot(AirPassengers, type = "o", pch = 16, cex = 0.4, col = "#595959",
      xlab = "Year", ylab = "Passengers (thousands)")
 ```
 
-Monthly airline passengers, 1949–1960 (R's built-in `AirPassengers`): an upward trend with a peak every summer. Never join unordered categories with a line.
+## Business case: the shape of order-line sales
+
+An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set.
 
 ## Charts for numerical data: dot plot and histogram
+
+
+- **Dot plot:** one dot per observation; good for small datasets.
+- **Histogram:** groups values into **bins** and shows the count in each; works for any size.
+
+
+## R: Charts for numerical data: dot plot and histogram
 
 ```{r}
 #| fig-width: 11
@@ -258,39 +301,25 @@ hist(students$age, breaks = seq(17.5, 64.5, by = 1), col = "#356B8C",
      xlab = "Age (years)", main = "Histogram: all 8,239 ages")
 ```
 
-- **Dot plot:** one dot per observation; good for small datasets.
-- **Histogram:** groups values into **bins** and shows the count in each; works for any size.
-
 ## Reading a histogram: shape
 
 A histogram shows the **shape, centre, spread** and any **unusual values** of a numerical variable.
 
-:::: {.columns}
-::: {.column width="50%"}
 ![](../assets/descriptive-statistics/slide-30-graphic-02.png){width="100%" fig-alt="Unimodal, bimodal and multimodal histograms"}
 :::
 ::: {.column width="50%"}
 ![](../assets/descriptive-statistics/slide-31-graphic-02.png){width="100%" fig-alt="Symmetric, positively skewed and negatively skewed histograms"}
-:::
-::::
 
 - **Modes:** one peak (unimodal), two (bimodal) or more (multimodal).
 - **Skewness:** a long tail to the right (positive) or to the left (negative). The student ages are **right-skewed**.
 - **Outliers:** values far from the rest. Investigate them; do not delete them automatically.
 
+## Business case: discount and sales
+
+An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change.
+
 ## Scatter plot: two numerical variables
 
-:::: {.columns}
-::: {.column width="58%"}
-```{r}
-#| fig-width: 6
-#| fig-height: 4
-plot(students$height, students$weight,
-     pch = 16, col = "#356B8C55",
-     xlab = "Height (cm)", ylab = "Weight (kg)")
-```
-:::
-::: {.column width="42%"}
 Each point is one student: height across, weight up.
 
 Look for:
@@ -303,8 +332,17 @@ Look for:
 Taller students tend to weigh more: a strong **positive** relationship, slightly curved.
 
 An association does not prove that one variable causes the other.
-:::
-::::
+
+
+## R: Scatter plot: two numerical variables
+
+```{r}
+#| fig-width: 6
+#| fig-height: 4
+plot(students$height, students$weight,
+     pch = 16, col = "#356B8C55",
+     xlab = "Height (cm)", ylab = "Weight (kg)")
+```
 
 ## Summary
 

@@ -26,6 +26,10 @@ knitr:
     fig.align: center
 ---
 
+## Business case: predicting credit-card spending
+
+A lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here.
+
 ## What is regression?
 
 **Regression analysis** predicts a **dependent variable** $Y$ from one or more **independent variables** $X$, and shows how $Y$ changes when one $X$ changes while the others stay fixed.
@@ -52,8 +56,6 @@ $$\text{minimise}\quad\sum_{i=1}^{n}\left(Y_i-\hat{Y}_i\right)^2$$
 
 ## The house data
 
-:::: {.columns}
-::: {.column width="33%"}
 | House | Price | Size |
 |:--:|--:|--:|
 | 1 | 250 | 1500 |
@@ -66,8 +68,10 @@ $$\text{minimise}\quad\sum_{i=1}^{n}\left(Y_i-\hat{Y}_i\right)^2$$
 | 8 | 300 | 1600 |
 | 9 | 280 | 1500 |
 | 10 | 310 | 1700 |
-:::
-::: {.column width="67%"}
+
+
+## R: The house data
+
 ```{r}
 #| fig-width: 6
 #| fig-height: 4
@@ -77,10 +81,12 @@ plot(price ~ size, data = houses, pch = 16,
      xlab = "Size (sq ft)", ylab = "Price ($000)")
 abline(simple, col = "#7a1f3d", lwd = 2)
 ```
-:::
-::::
 
 ## Fitting the model in R
+
+
+
+## R: Fitting the model in R
 
 ```{r}
 summary(simple)
@@ -107,28 +113,39 @@ summary(simple)
 - **F-test:** $H_0$: all slopes are 0. A small p-value means at least one predictor helps.
 - **$t$ test for each coefficient:** $H_0$: that slope is 0.
 
-:::: {.columns}
-::: {.column width="50%"}
 **Confidence interval for the slope**
 
-```{r}
-confint(simple)["size", ]
-```
 Each extra square foot adds between about \$227 and \$402 to the mean price (95% confidence).
 :::
 ::: {.column width="50%"}
 **Predict the price of a 1,750 sq ft house**
 
+About \$332,000.
+
+
+## R: Evaluating the model and predicting
+
+```{r}
+confint(simple)["size", ]
+```
+
 ```{r}
 predict(simple, data.frame(size = 1750))
 ```
-About \$332,000.
-:::
-::::
+
+## Business case: using several predictors
+
+A lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment.
 
 ## Multiple regression
 
 Add more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).
+
+
+Each slope is the effect of that variable **holding the others fixed**. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model.
+
+
+## R: Multiple regression
 
 ```{r}
 houses$location <- factor(houses$location)
@@ -136,8 +153,6 @@ multiple <- lm(price ~ size + bedrooms + age + location, data = houses)
 round(summary(multiple)$coefficients, 3)
 c(R2 = summary(multiple)$r.squared, adj_R2 = summary(multiple)$adj.r.squared)
 ```
-
-Each slope is the effect of that variable **holding the others fixed**. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model.
 
 ## Assumptions of linear regression
 
@@ -151,6 +166,12 @@ Each slope is the effect of that variable **holding the others fixed**. With onl
 
 ## Checking the assumptions in R
 
+
+**Look for:** a random cloud around 0 (left) and points close to the line (right). Curves, funnels or extreme points signal problems.
+
+
+## R: Checking the assumptions in R
+
 ```{r}
 #| fig-width: 11
 #| fig-height: 3.3
@@ -161,8 +182,6 @@ abline(h = 0, lty = 2)
 qqnorm(resid(simple), pch = 16, main = "Normal Q-Q plot")
 qqline(resid(simple), col = "#7a1f3d", lwd = 2)
 ```
-
-**Look for:** a random cloud around 0 (left) and points close to the line (right). Curves, funnels or extreme points signal problems.
 
 ## Summary
 

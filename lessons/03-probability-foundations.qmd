@@ -466,6 +466,14 @@ Some random processes follow a pattern that a standard distribution describes we
 
 ::::::
 
+:::::: {.source-slide #business-case-discrete-uniform .business-case}
+
+### Business case: an equally likely store draw
+
+A retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data.
+
+::::::
+
 :::::: {.source-slide #part3-01-slide-14}
 
 ### Discrete Uniform Distribution {#part3-title-01-14}
@@ -513,6 +521,25 @@ Example: Probability of rolling between 2 and 5 inclusive:
 P(2 ≤ X ≤ 5) = (5-2+1)/(6-1+1) = 4/6 = 0.667
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #discrete-uniform-cdf .course-foundation}
+
+### Discrete uniform: cumulative probabilities
+
+For integer $x$, the cumulative distribution function is $F(x)=P(X\le x)=\dfrac{\min(\max(\lfloor x\rfloor-a+1,0),b-a+1)}{b-a+1}$. It adds the equal masses from $a$ through the largest allowed integer not exceeding $x$.
+
+For the fair die, $F(3)=P(X\le3)=3/6=0.5$. The CDF is a step function because $X$ takes whole-number values.
+
+::::::
+
+:::::: {.source-slide #code-example-r-example-01-15 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-15}
 
 #### Try this in R {.unlisted}
@@ -533,6 +560,14 @@ c(three = probability[3], even = sum(probability[outcomes %in% c(2,4,6)]),
 **Read the result:** One specified face has probability 1/6, even faces 1/2 and values 2 through 5 have probability 2/3. Equal probabilities are assumed.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-binomial .business-case}
+
+### Business case: defective cars in a monthly batch
+
+A factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability.
+
 ::::::
 
 :::::: {.source-slide #part3-01-slide-16}
@@ -571,25 +606,10 @@ What is the probability that all cars produced in a month will have no defects?
 
 ![](../assets/inferential-statistics/part-01-slide-16-graphic-04.png){.compact-logo width="18%" fig-alt="Tesla logo"}
 
-:::: {.try-in-r #r-example-01-16}
 
-#### Try this in R {.unlisted}
-
-- **Purpose:** Count defective cars among the stated 80 independent cars.
-- **Before running:** `dbinom(x, size, prob)` gives an exact binomial count probability. `pbinom(q, size, prob)` gives the probability at or below cutoff q; `lower.tail=FALSE` instead gives above q. `size=80` is the trial count and `prob=0.02` is the per-car defect chance. Thus fewer than two uses cutoff 1.
-
-```{r}
-#| label: inferential-1-16
-# dbinom() gives exact counts; pbinom() gives cumulative probabilities for 80 independent cars.
-# less than 2 means X<=1; lower.tail=FALSE computes P(X>2), using the stated defect probability 0.02.
-c(exactly_2 = dbinom(2, size=80, prob=0.02), less_than_2 = pbinom(1,80,0.02),
-  more_than_2 = pbinom(2,80,0.02,lower.tail=FALSE), no_defects = dbinom(0,80,0.02))
-```
-
-**Read the result:** Interpret each labelled probability as a batch event under the independent, common-probability model; an expected count is not a guaranteed batch result.
-
-::::
 ::::::
+
+
 
 :::::: {.source-slide #part3-01-slide-17}
 
@@ -648,6 +668,52 @@ Choose the trial count and success probability; compare exact-count and cumulati
 
 :::::
 
+
+::::::
+
+
+
+
+:::::: {.source-slide #code-example-r-example-01-16 .r-code-slide}
+
+### R example
+
+:::: {.try-in-r #r-example-01-16}
+
+#### Try this in R {.unlisted}
+
+- **Purpose:** Count defective cars among the stated 80 independent cars.
+- **Before running:** `dbinom(x, size, prob)` gives an exact binomial count probability. `pbinom(q, size, prob)` gives the probability at or below cutoff q; `lower.tail=FALSE` instead gives above q. `size=80` is the trial count and `prob=0.02` is the per-car defect chance. Thus fewer than two uses cutoff 1.
+
+```{r}
+#| label: inferential-1-16
+# dbinom() gives exact counts; pbinom() gives cumulative probabilities for 80 independent cars.
+# less than 2 means X<=1; lower.tail=FALSE computes P(X>2), using the stated defect probability 0.02.
+c(exactly_2 = dbinom(2, size=80, prob=0.02), less_than_2 = pbinom(1,80,0.02),
+  more_than_2 = pbinom(2,80,0.02,lower.tail=FALSE), no_defects = dbinom(0,80,0.02))
+```
+
+**Read the result:** Interpret each labelled probability as a batch event under the independent, common-probability model; an expected count is not a guaranteed batch result.
+
+::::
+
+::::::
+
+
+:::::: {.source-slide #binomial-cdf .course-foundation}
+
+### Binomial: cumulative probabilities
+
+The CDF is $F(x)=P(X\le x)=\sum_{j=0}^{\lfloor x\rfloor}\binom{n}{j}p^j(1-p)^{n-j}$ for $0\le x\le n$. It adds the PMF values through the cutoff.
+
+For the 80-car example, “fewer than two” means $P(X<2)=F(1)$; “more than two” is $1-F(2)$.
+
+::::::
+
+:::::: {.source-slide #code-example-r-example-01-17 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-17}
 
 #### Try this in R {.unlisted}
@@ -688,6 +754,14 @@ dbinom(x = 2, size = 10, prob = 0.5)
 **Read the result:** At $n=10$, $p=0.2$ gives right skew, $p=0.5$ gives symmetry, and $p=0.8$ gives left skew. At $n=100$, $p=0.5$, the discrete shape is more bell-like and centred at $np=50$. In the ten-toss fair-coin panel, the burgundy line marks exactly two heads: probability 0.0439453, about 4.39%. Compare the axis scales as well as the shapes.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-poisson .business-case}
+
+### Business case: call-centre capacity
+
+A call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals.
+
 ::::::
 
 :::::: {.source-slide #part3-01-slide-18}
@@ -722,24 +796,10 @@ Use the Poisson Distribution to find the probability that the number of calls wi
 
 ![](../assets/inferential-statistics/part-01-slide-18-graphic-04.png){.compact-logo width="14%" fig-alt="Zain logo"}
 
-:::: {.try-in-r #r-example-01-18}
 
-#### Try this in R {.unlisted}
-
-- **Purpose:** Find the probability of exceeding the stated call-centre capacity.
-- **Before running:** `ppois(q=1100, lambda=1000, lower.tail=FALSE)` gives the chance of more than 1,100 events when the expected count is 1,000 per hour. The cutoff and rate refer to the same hour.
-
-```{r}
-#| label: inferential-1-18
-# ppois() uses the stated one-hour mean lambda=1000 under a homogeneous Poisson model.
-# lower.tail=FALSE gives P(X>1100), so exactly 1100 calls does not exceed capacity.
-ppois(1100, lambda=1000, lower.tail=FALSE)
-```
-
-**Read the result:** This is the chance of exceeding the threshold under the Poisson model; exactly 1,100 is excluded. A probability alone does not determine staffing.
-
-::::
 ::::::
+
+
 
 :::::: {.source-slide #part3-01-slide-19}
 
@@ -781,6 +841,49 @@ Set the expected count for the interval, then calculate exact-count or cumulativ
 
 :::::
 
+
+::::::
+
+
+
+
+:::::: {.source-slide #code-example-r-example-01-18 .r-code-slide}
+
+### R example
+
+:::: {.try-in-r #r-example-01-18}
+
+#### Try this in R {.unlisted}
+
+- **Purpose:** Find the probability of exceeding the stated call-centre capacity.
+- **Before running:** `ppois(q=1100, lambda=1000, lower.tail=FALSE)` gives the chance of more than 1,100 events when the expected count is 1,000 per hour. The cutoff and rate refer to the same hour.
+
+```{r}
+#| label: inferential-1-18
+# ppois() uses the stated one-hour mean lambda=1000 under a homogeneous Poisson model.
+# lower.tail=FALSE gives P(X>1100), so exactly 1100 calls does not exceed capacity.
+ppois(1100, lambda=1000, lower.tail=FALSE)
+```
+
+**Read the result:** This is the chance of exceeding the threshold under the Poisson model; exactly 1,100 is excluded. A probability alone does not determine staffing.
+
+::::
+
+::::::
+
+
+:::::: {.source-slide #poisson-cdf .course-foundation}
+
+### Poisson: cumulative probabilities
+
+The CDF is $F(x)=P(X\le x)=e^{-\lambda}\sum_{j=0}^{\lfloor x\rfloor}\dfrac{\lambda^j}{j!}$ for nonnegative $x$. For the call-centre question, exceeding 1,100 calls is $P(X>1100)=1-F(1100)$.
+
+::::::
+
+:::::: {.source-slide #code-example-r-example-01-19 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-19}
 
 #### Try this in R {.unlisted}
@@ -817,11 +920,19 @@ dpois(x = 15, lambda = 20)
 **Read the result:** The $\lambda=2$ panel is right-skewed; the $\lambda=20$ panel looks more bell-shaped. Both show **discrete Poisson probabilities**, not a continuous normal density. At $\lambda=20$, the burgundy line marks $P(X=15)\approx0.05165$, or 5.16%. Compare the different axis scales too.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-01-slide-20}
 
 ### Continuous Probabilities Distributions {#part3-title-01-20}
+
+::::::
+
+:::::: {.source-slide #business-case-continuous-uniform .business-case}
+
+### Business case: delivery arrival window
+
+A retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data.
 
 ::::::
 
@@ -878,6 +989,25 @@ A machine produces widgets with diameters uniformly distributed between 9.8mm an
 - **Quality interpretation:** under this model, 25% of widgets exceed 10.1 mm. This is not a defect rate unless 10.1 mm is the specified upper limit.
 
 
+
+::::::
+
+
+
+:::::: {.source-slide #continuous-uniform-cdf .course-foundation}
+
+### Continuous uniform: cumulative probabilities
+
+For $X\sim U(a,b)$, $F(x)=0$ when $x<a$, $F(x)=\dfrac{x-a}{b-a}$ when $a\le x\le b$, and $F(x)=1$ when $x>b$. Thus $P(c\le X\le d)=F(d)-F(c)$; an exact point has probability zero.
+
+For arrivals uniform from 8 AM to noon, $F(9)=1/4$.
+
+::::::
+
+:::::: {.source-slide #code-example-r-example-01-22 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-22}
 
 #### Try this in R {.unlisted}
@@ -915,6 +1045,14 @@ par(old_par)
 **Read the result:** Both probabilities are 0.25. Uniformity means equal-length intervals have equal probability; the midpoint is not a peak.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-exponential .business-case}
+
+### Business case: time between ATM customers
+
+A bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data.
+
 ::::::
 
 :::::: {.source-slide #probability-exponential .course-foundation}
@@ -936,6 +1074,25 @@ The **exponential distribution** models the **waiting time until the next event*
 $$P(X\le0.1)=1-e^{-20(0.1)}=1-e^{-2}=1-0.1353=0.8647$$
 
 There is an 86.47% chance that the next customer arrives within 6 minutes. On average, customers arrive $1/20$ hour, or 3 minutes, apart. The units of $\lambda$ and $x$ must match: here both use hours.
+
+
+::::::
+
+
+
+:::::: {.source-slide #exponential-summary .course-foundation}
+
+### Exponential: mean and variance
+
+For rate $\lambda$ events per unit of time, the density is $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$, and $F(x)=1-e^{-\lambda x}$. The expected wait is $E(X)=1/\lambda$ and variance is $\operatorname{Var}(X)=1/\lambda^2$.
+
+At 20 customers per hour, the mean wait is 0.05 hour (3 minutes), and variance is 0.0025 hour squared.
+
+::::::
+
+:::::: {.source-slide #code-example-r-example-01-22-1 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #r-example-01-22-1}
 
@@ -961,6 +1118,13 @@ curve(dexp(x, rate = 20), from = 0, to = 0.3, lwd = 2, add = TRUE)
 **Read the result:** About 0.8647 (86.47%) of waits are shorter than 6 minutes, matching the textbook, and 13.53% are longer. The shaded area is that probability. The model assumes independent arrivals at a constant rate, which may not hold when busy and quiet times of day are mixed together.
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-normal .business-case}
+
+### Business case: exam-score planning
+
+A course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results.
 
 ::::::
 
@@ -993,6 +1157,16 @@ Mean/ Mode and Median are the same
 :::
 
 ![](../assets/inferential-statistics/part-01-slide-23-graphic-04.png){width="32%" fig-alt="Illustration: The Normal Distribution"}
+
+::::::
+
+:::::: {.source-slide #normal-pdf-cdf-moments .course-foundation}
+
+### Normal: density, cumulative probability and moments
+
+For $X\sim N(\mu,\sigma^2)$, the density is $f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac12((x-\mu)/\sigma)^2}$. Its CDF is $F(x)=P(X\le x)=\int_{-\infty}^{x}f(t)\,dt$. The mean is $E(X)=\mu$ and variance is $\operatorname{Var}(X)=\sigma^2$.
+
+For $\mu=70$ and $\sigma=6$, the variance is 36 score-points squared.
 
 ::::::
 
@@ -1116,6 +1290,15 @@ Use the Empirical Rule to answer the following:
   - Consequently, 2.5/100 \* 280 = 7 students are above 90.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-01-28 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-28}
 
 #### Try this in R {.unlisted}
@@ -1133,8 +1316,8 @@ c(between_58_and_90 = 280*0.95, above_90 = 280*0.025)
 **Read the result:** The approximate expected counts are 266 between the limits and 7 above the upper limit. These are not observed class totals.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-01-slide-29}
 
 ### Z-Scores Uses in Statistics {#part3-title-01-29}
@@ -1170,6 +1353,15 @@ Use standard scores to determine where did Khalid achieve a better score.
 - Khalid performed better on the Python exam than Database exam since his Z-score is higher for that exam.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-01-30 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-30}
 
 #### Try this in R {.unlisted}
@@ -1187,8 +1379,8 @@ c(Python = (90-70)/10, Database = (90-80)/10)
 **Read the result:** The scores are 2 and 1 SDs above their respective means. This compares relative positions; it does not establish identical exam difficulty.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-01-slide-31}
 
 ### How to Find the Right Distribution {#part3-title-01-31}
@@ -1210,6 +1402,15 @@ Read about choosing and fitting probability distributions.
 ::::
 
 :::::
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-01-31 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #r-example-01-31}
 
@@ -1236,8 +1437,8 @@ aic
 **Read the result:** These are simulated values, not business observations. The comparison is limited to normal, logistic and Cauchy models; it does not establish a true distribution or check the data-collection design.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-01-slide-32}
 
 ::: source-text
@@ -1356,6 +1557,15 @@ To find the probability of having a score over 75, we subtract 79.67% out of the
 100 -- 79.67 = 20.33%
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-01-36 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #r-example-01-36}
 
 #### Try this in R {.unlisted}
@@ -1373,8 +1583,8 @@ pnorm(75, mean=70, sd=6, lower.tail=FALSE)
 **Read the result:** The model probability is about 0.20233, or 20.233%. A probability and its percentage use different scales.
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #part3-01-slide-37}
 
 ### Normal probabilities in R {#part3-title-01-37}
@@ -1384,6 +1594,15 @@ The average score for the MID exam in Descriptive Statistics course was 70. The 
 
 What is the probability of having a score higher than 90 in that exam?
 :::
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-r-example-01-37 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #r-example-01-37}
 
@@ -1402,5 +1621,5 @@ c(probability=p_above_90, percentage=100*p_above_90)
 **Read the result:** The result is about 0.000429, or 0.0429%. This follows the stated threshold 90; the former spreadsheet illustration used a different threshold.
 
 ::::
-::::::
 
+::::::

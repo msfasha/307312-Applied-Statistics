@@ -26,6 +26,10 @@ knitr:
     fig.align: center
 ---
 
+## Business case: summarizing order-line sales
+
+A retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers.
+
 ## Numerical measures
 
 Numbers that summarise the main features of a dataset.
@@ -39,6 +43,10 @@ Numbers that summarise the main features of a dataset.
 | **Position** | Where does a value stand among the others? | percentiles, quartiles, IQR |
 
 **Running example:** the student dataset (8,239 records).
+
+
+
+## R: Numerical measures
 
 ```{r}
 students <- read.csv("data/descriptive-statistics/students.csv")
@@ -60,16 +68,20 @@ students <- read.csv("data/descriptive-statistics/students.csv")
 
 ## Central location in R
 
+
+- Mean 22.5 > median 21 = mode 21: a few older students pull the mean up (a **right-skewed** distribution).
+- Report the median when the data are skewed or have outliers.
+- **Excel:** `AVERAGE`, `MEDIAN`, `MODE.SNGL` (or `MODE.MULT` for ties).
+
+
+## R: Central location in R
+
 ```{r}
 mean(students$age)
 median(students$age)
 age_counts <- table(students$age)
 names(age_counts)[age_counts == max(age_counts)]    # mode(s): the most frequent age
 ```
-
-- Mean 22.5 > median 21 = mode 21: a few older students pull the mean up (a **right-skewed** distribution).
-- Report the median when the data are skewed or have outliers.
-- **Excel:** `AVERAGE`, `MEDIAN`, `MODE.SNGL` (or `MODE.MULT` for ties).
 
 ## Why we also need spread
 
@@ -90,8 +102,6 @@ Five datasets with the **same mean** but very different values:
 
 Measure how far **all** observations are from the mean. Plain deviations $x_i-\bar{x}$ always sum to 0, so we remove the signs:
 
-:::: {.columns}
-::: {.column width="50%"}
 **Mean absolute deviation (MAD)**
 
 $$\text{MAD}=\frac{\sum |x_i-\bar{x}|}{n}$$
@@ -104,13 +114,20 @@ Average **absolute** distance from the mean; all distances count equally.
 $$s^2=\frac{\sum (x_i-\bar{x})^2}{n-1}, \qquad s=\sqrt{s^2}$$
 
 Squaring gives large distances more weight.
-:::
-::::
 
 - The variance is in **squared units**; the standard deviation is back in the **original units**.
 - Population versions divide by $N$ and use $\mu$ and $\sigma$. The sample uses $n-1$ so that $s^2$ is an unbiased estimate of $\sigma^2$.
 
 ## Dispersion in R
+
+
+- Ages span 46 years; a typical student is about **6 years** from the mean.
+- Range, MAD and SD are in **years**; the variance is in **years²**.
+- R's `mad()` is the *median* absolute deviation, a different measure, so we compute MAD directly.
+- **Excel:** `MAX − MIN`, `AVEDEV`, `VAR.S`, `STDEV.S` (`VAR.P`, `STDEV.P` for a population).
+
+
+## R: Dispersion in R
 
 ```{r}
 age <- students$age
@@ -120,19 +137,19 @@ c(range = diff(range(age)),
   sd = sd(age))
 ```
 
-- Ages span 46 years; a typical student is about **6 years** from the mean.
-- Range, MAD and SD are in **years**; the variance is in **years²**.
-- R's `mad()` is the *median* absolute deviation, a different measure, so we compute MAD directly.
-- **Excel:** `MAX − MIN`, `AVEDEV`, `VAR.S`, `STDEV.S` (`VAR.P`, `STDEV.P` for a population).
-
 ## Coefficient of variation (CV)
 
 To compare spread between datasets with **different means or units**, use the spread **relative to the mean**:
 
 $$CV=\frac{s}{\bar{x}} \quad(\times 100\%)$$
 
-:::: {.columns}
-::: {.column width="50%"}
+- Same SD (15.81), but DS1 varies **52.7%** of its mean and DS2 only **1.5%**.
+- **Finance:** risk per unit of return.<br>Stock A: mean 2980, SD 111.06 → CV = **3.73%**<br>Stock B: mean 9.8, SD 1.3 → CV = **13.27%**<br>Stock A is relatively more stable.
+- Use CV only for positive values on a ratio scale.
+
+
+## R: Coefficient of variation (CV)
+
 ```{r}
 DS1 <- c(10, 20, 30, 40, 50)
 DS2 <- c(1010, 1020, 1030, 1040, 1050)
@@ -140,13 +157,10 @@ c(sd_DS1 = sd(DS1), sd_DS2 = sd(DS2))
 round(c(CV_DS1 = sd(DS1) / mean(DS1),
         CV_DS2 = sd(DS2) / mean(DS2)), 4)
 ```
-:::
-::: {.column width="50%"}
-- Same SD (15.81), but DS1 varies **52.7%** of its mean and DS2 only **1.5%**.
-- **Finance:** risk per unit of return.<br>Stock A: mean 2980, SD 111.06 → CV = **3.73%**<br>Stock B: mean 9.8, SD 1.3 → CV = **13.27%**<br>Stock A is relatively more stable.
-- Use CV only for positive values on a ratio scale.
-:::
-::::
+
+## Business case: discount and sales moving together
+
+An analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect.
 
 ## Covariance
 
@@ -157,20 +171,22 @@ $$\text{cov}(x,y)=\frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{n-1}$$
 - **Positive:** $x$ and $y$ move in the same direction. **Negative:** opposite directions. **Near 0:** no linear relationship.
 - **Limitation:** the value depends on the units, so its size is hard to interpret.
 
+
+Changing metres to centimetres multiplies the covariance by 100, but the correlation does not change.
+
+
+## R: Covariance
+
 ```{r}
 height_m <- c(1.6, 1.7, 1.8); weight <- c(55, 68, 74)
 c(cov_m = cov(height_m, weight), cov_cm = cov(100 * height_m, weight),
   cor_m = cor(height_m, weight), cor_cm = cor(100 * height_m, weight))
 ```
 
-Changing metres to centimetres multiplies the covariance by 100, but the correlation does not change.
-
 ## The correlation coefficient
 
 $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}, \qquad -1 \le r \le +1$$
 
-:::: {.columns}
-::: {.column width="50%"}
 | | Covariance | Correlation |
 |:--|:--|:--|
 | Shows | direction | direction **and** strength |
@@ -180,21 +196,25 @@ $$r=\frac{\text{cov}(x,y)}{s_x\,s_y}, \qquad -1 \le r \le +1$$
 Close to ±1: a strong linear relationship. Close to 0: no **linear** relationship (there may still be a curve).
 :::
 ::: {.column width="50%"}
+
+- Height and weight: **0.94**, strong and positive.
+- Height and age: **−0.01**, no linear relationship.
+- **Excel:** `COVARIANCE.S`, `CORREL`.
+
+
+## R: The correlation coefficient
+
 ```{r}
 cor(students$height, students$weight)
 cor(students$height, students$age)
 ```
 
-- Height and weight: **0.94**, strong and positive.
-- Height and age: **−0.01**, no linear relationship.
-- **Excel:** `COVARIANCE.S`, `CORREL`.
-:::
-::::
+## Business case: an uneven sales distribution
+
+A manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values.
 
 ## Skewness
 
-:::: {.columns}
-::: {.column width="55%"}
 ![](../assets/descriptive-statistics/slide-66-graphic-03.png){width="100%" fig-alt="Symmetric, right-skewed and left-skewed histograms with the positions of the mean, median and mode"}
 
 | Skewness | Shape | Mean vs median |
@@ -206,6 +226,12 @@ cor(students$height, students$age)
 Rule of thumb: |skewness| < 0.5 fairly symmetric; 0.5–1 moderate; > 1 highly skewed. **Excel:** `SKEW`.
 :::
 ::: {.column width="45%"}
+
+Ages are **highly right-skewed**: most students are 18–25, with a long tail of older students.
+
+
+## R: Skewness
+
 ```{r}
 #| fig-width: 5
 #| fig-height: 2.6
@@ -215,23 +241,31 @@ hist(students$age, breaks = 40,
      xlab = "Age (years)")
 ```
 
-Ages are **highly right-skewed**: most students are 18–25, with a long tail of older students.
-:::
-::::
+## Business case: comparing sales thresholds
+
+A team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one.
 
 ## Percentiles and quartiles
 
 - The **$p$th percentile** is the value below which $p$% of the data fall. A score at the 80th percentile beats 80% of the scores.
 - **Quartiles** split the sorted data into four equal parts: $Q_1$ = 25th, $Q_2$ = median = 50th, $Q_3$ = 75th percentile.
 
+
+- 90% of the students are 186 cm or shorter.
+- The middle half of the heights lies between 163 and 180 cm.
+- **Excel:** `PERCENTILE.INC`, `QUARTILE.INC` (the `.EXC` versions use a slightly different rule).
+
+
+## R: Percentiles and quartiles
+
 ```{r}
 quantile(students$height, probs = 0.90)
 quantile(students$height, probs = c(0.25, 0.50, 0.75))
 ```
 
-- 90% of the students are 186 cm or shorter.
-- The middle half of the heights lies between 163 and 180 cm.
-- **Excel:** `PERCENTILE.INC`, `QUARTILE.INC` (the `.EXC` versions use a slightly different rule).
+## Business case: comparing groups of order lines
+
+A manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison.
 
 ## Boxplots
 
@@ -246,6 +280,13 @@ A **boxplot** (box-and-whisker plot) displays a distribution with its **five-num
 
 ## Comparing groups with boxplots
 
+
+- Male students are taller than female students on average: the whole box is higher.
+- Turkish and Russian male students have similar medians and spreads.
+
+
+## R: Comparing groups with boxplots
+
 ```{r}
 #| fig-width: 11
 #| fig-height: 3.0
@@ -257,13 +298,16 @@ boxplot(height ~ country, data = males, col = "#D4D4D4",
         ylab = "Height (cm)", main = "Male students")
 ```
 
-- Male students are taller than female students on average: the whole box is higher.
-- Turkish and Russian male students have similar medians and spreads.
-
 ## The IQR and potential outliers
 
 - **Interquartile range:** $IQR=Q_3-Q_1$, the spread of the middle 50%. Unlike the range, it ignores extreme values.
 - **Fences:** values below $Q_1-1.5\,IQR$ or above $Q_3+1.5\,IQR$ are **potential outliers**.
+
+
+429 ages are above 27.5. They are not errors: the age distribution is strongly right-skewed. **Investigate flagged values; do not delete them automatically.**
+
+
+## R: The IQR and potential outliers
 
 ```{r}
 q <- quantile(students$age, probs = c(0.25, 0.75))
@@ -273,12 +317,8 @@ fences
 sum(students$age < fences["lower"] | students$age > fences["upper"])
 ```
 
-429 ages are above 27.5. They are not errors: the age distribution is strongly right-skewed. **Investigate flagged values; do not delete them automatically.**
-
 ## Outliers: impact and handling
 
-:::: {.columns}
-::: {.column width="50%"}
 **Why they matter**
 
 - Pull the **mean** and inflate the **SD** and **range**.
@@ -303,8 +343,6 @@ sum(students$age < fences["lower"] | students$age > fences["upper"])
 | Keep and explain | valid, important observations |
 
 Always **document** what you did and why.
-:::
-::::
 
 ## Summary
 

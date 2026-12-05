@@ -94,6 +94,13 @@ a fact, number or notation that a deck also shows, update the deck by hand. Deck
 chunks run during the website render and read data from `data/`. Check every slide
 for overflow after editing: print with `?print-pdf` in headless Chrome and inspect.
 
+For each probability model, open with a relevant business case, teach the model
+and its distribution properties, then show its R example on a later, dedicated
+slide. Use the same case-first structure for the broad descriptive and inferential
+topics. Keep R code on separate slides after the related theory throughout all six
+classroom decks; allow slide counts to grow as needed. The canonical lecture notes
+follow the same order, and their notebook exports are regenerated from those QMDs.
+
 ## Student downloads (GitHub Release, for networks that block GitHub Pages)
 
 Some university networks block `msfasha.github.io` but not github.com. `README.md` is the

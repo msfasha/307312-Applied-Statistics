@@ -186,6 +186,14 @@ Curtesy of: Introduction to statistical analysis with R, Matheus Khol
 
 {{< include _includes/data-collection-and-surveys.qmd >}}
 
+:::::: {.source-slide #business-case-tables-charts .business-case}
+
+### Business case: a retailer’s sales records
+
+The fictitious Superstore dataset contains order-line records. A manager wants to describe which categories appear in the records and how sales vary across categories. First identify the observational unit and the available fields; counts of lines, orders and customers answer different questions.
+
+::::::
+
 :::::: {.source-slide #slide-13}
 
 ## Descriptive Statistics Tools {#source-title-13}
@@ -231,6 +239,15 @@ In the next section, we present tables examples using students dataset.
 
 ![](../assets/descriptive-statistics/slide-16-graphic-01.png){width="100%" fig-alt="Illustration: Introducing Students Dataset"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-16 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-16}
 
 #### Try this in R — Example 1: Import and inspect the student data {#import-and-inspect-the-student-data .unlisted}
@@ -268,8 +285,8 @@ head(students)
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-17}
 
 ### Frequency Distribution Tables  {#source-title-17}
@@ -290,6 +307,15 @@ Frequency Types:
 **Frequency of Students by Country**
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-17 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-17}
 
 #### Try this in R — Example 2: Frequency tables and percentages {#frequency-tables-and-percentages .unlisted}
@@ -307,8 +333,8 @@ country_counts
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-18}
 
 ### Converting Numerical Values into Categorical {#source-title-18}
@@ -324,6 +350,15 @@ country_counts
 ::: source-text
 **Converting age into age groups**
 :::
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-18 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #try-r-18}
 
@@ -341,8 +376,8 @@ table(age_groups)
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-19}
 
 ### Cross-tabulation or Contingency Tables {#source-title-19}
@@ -354,6 +389,15 @@ Used to show the **relationship between two categorical variables**.
 
 Major by Gender in our example.
 :::
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-19 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #try-r-19}
 
@@ -371,8 +415,8 @@ addmargins(major_gender)
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-20}
 
 ## Data Visualization {#source-title-20}
@@ -414,6 +458,15 @@ Bar Chart, Pie Chart, Pareto Plots, Side by Side Bars Chart
 We need to construct a frequency table first.
 :::
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-23 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-23}
 
 #### Try this in R — Example 5: Bar chart of category frequencies {#bar-chart-of-category-frequencies .unlisted}
@@ -429,8 +482,8 @@ barplot(table(students$country), las = 2, col = "#356B8C", ylab = "Number of stu
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-24}
 
 ### Pie Chart: Visualizing Proportions {#source-title-24}
@@ -442,6 +495,15 @@ barplot(table(students$country), las = 2, col = "#356B8C", ylab = "Number of stu
 :::
 
 ![](../assets/descriptive-statistics/slide-24-graphic-02.png){width="51%" fig-alt="Illustration: Pie Chart: Visualizing Proportions"}
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-24 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #try-r-24}
 
@@ -458,8 +520,8 @@ pie(table(students$country))
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-25}
 
 ### Pareto Charts: Two Graphs in a Single Chart {#source-title-25}
@@ -485,6 +547,15 @@ pie(table(students$country))
 - Side-by-side chart allows viewers to quickly and easily compare the values of different variables and identify patterns or trends in the data.
 :::
 
+
+:::
+
+
+
+:::::: {.source-slide #code-example-try-r-26 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-26}
 
 #### Try this in R — Example 7: Grouped bars for two categorical variables {#grouped-bars-for-two-categorical-variables .unlisted}
@@ -501,8 +572,8 @@ barplot(table(students$gender, students$country), beside = TRUE, legend.text = T
 ```
 
 ::::
-:::
 
+::::::
 :::::: {.source-slide #slide-added-line-chart}
 
 ### Line charts: change over time {#line-charts}
@@ -519,6 +590,15 @@ barplot(table(students$gender, students$country), beside = TRUE, legend.text = T
 - **Source:** R's built-in [AirPassengers dataset](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html); historical international airline passenger totals, not student data.
 
 - **R:** `plot()` draws the stored monthly series supplied as `x`; `type = "o"` overlays points and lines. `pch = 16` gives filled circles; `cex = 0.4` shrinks them. `col` sets colour; `xlab`, `ylab` and `main` label the axes and title.
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-added-line-chart .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #try-r-added-line-chart}
 
@@ -542,8 +622,8 @@ plot(x = AirPassengers, type = "o", pch = 16, cex = 0.4,
 - **Try independently:** Identify one interval of decline despite the overall upward pattern. Why would a histogram of these totals fail to show when the declines occurred?
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-27}
 
 ### Visualizing Quantitative Data, Frequency Distributions and Histograms {#source-title-27}
@@ -565,6 +645,15 @@ plot(x = AirPassengers, type = "o", pch = 16, cex = 0.4,
 - This is a one-variable display: stack height counts repeats, rather than measuring a second variable as a scatterplot does.
 
 - **R:** `<-` assigns a result; `$age` selects ages. `head(x = students$age, n = 30)` takes the first 30. `stripchart()` plots these values as `x`; `method = "stack"` stacks repeats and `offset = 0.7` spaces dots. `pch = 16` gives filled circles; `col`, `xlab` and `main` set colour, axis label and title.
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-added-dot-plot .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #try-r-added-dot-plot}
 
@@ -588,8 +677,8 @@ stripchart(x = age_small, method = "stack", offset = 0.7, pch = 16,
 - **Try independently:** Which age has the tallest stack? Count the dots and compare with `table(age_small)`: `table()` counts each distinct age. Why would this display become crowded for all 8,239 records?
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-28}
 
 ### Histograms {#source-title-28}
@@ -599,6 +688,15 @@ stripchart(x = age_small, method = "stack", offset = 0.7, pch = 16,
 - Histograms group numeric responses into bins and display the frequency of responses in each.
 - The x-axis of a histogram reflects the range of values of a numeric variable, while the y-axis can reflect either the frequencies (counts) or relative frequencies.
 :::
+
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-28 .r-code-slide}
+
+### R example
 
 :::: {.try-in-r #try-r-28}
 
@@ -616,8 +714,8 @@ hist(students$age, breaks = seq(min(students$age) - 0.5, max(students$age) + 0.5
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-29}
 
 ### Histograms {#source-title-29}
@@ -697,6 +795,15 @@ Consider for instance, how:
 
 ![](../assets/descriptive-statistics/slide-33-graphic-02.png){width="56%" fig-alt="Illustration: Scotter Plots"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-33 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-33}
 
 #### Try this in R — Example 9: Scatterplot of height and weight {#scatterplot-of-height-and-weight .unlisted}
@@ -713,13 +820,21 @@ plot(students$height, students$weight, pch = 16, col = "#356B8C",
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-34}
 
 ### Relations between Two Variables {#source-title-34}
 
 ![](../assets/descriptive-statistics/slide-34-graphic-01.png){width="100%" fig-alt="Illustration: Relations between Two Variables"}
+
+::::::
+
+:::::: {.source-slide #business-case-numerical-measures .business-case}
+
+### Business case: a typical order-line sale
+
+A retail analyst needs a concise description of order-line sales before comparing groups. The mean, median and mode answer different questions about a typical value; the unit is an order line, not an order or customer.
 
 ::::::
 
@@ -812,6 +927,15 @@ Note: In Excel you can filter out rows by converting a Range to a Table and usin
 
 ![](../assets/descriptive-statistics/slide-42-graphic-02.png){width="43%" fig-alt="Illustration: Practical Exercise"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-42 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-42}
 
 #### Try this in R — Example 10: Mean, median and modes {#mean-median-and-modes .unlisted}
@@ -830,6 +954,14 @@ names(age_counts)[age_counts == max(age_counts)]
 ```
 
 ::::
+
+::::::
+:::::: {.source-slide #business-case-dispersion .business-case}
+
+### Business case: consistency of order-line sales
+
+Two product groups can have similar typical sales but different spread. Measures of dispersion help a manager describe how variable order-line sales are; they do not explain why the variation occurs.
+
 ::::::
 
 :::::: {.source-slide #slide-43}
@@ -974,6 +1106,15 @@ Note: In Excel you can filter out rows by converting a Range to a Table and usin
 
 ![](../assets/descriptive-statistics/slide-50-graphic-02.png){width="43%" fig-alt="Illustration: Practical Exercise"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-50 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-50}
 
 #### Try this in R — Example 11: Range, mean absolute deviation, variance and standard deviation {#range-mean-absolute-deviation-variance-and-standard-deviation .unlisted}
@@ -991,8 +1132,8 @@ c(range = diff(range(age)), mean_absolute_deviation = mean(abs(age - mean(age)))
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-51}
 
 ### Practical Exercise: using Excel’s data analysis tools option {#source-title-51}
@@ -1090,6 +1231,15 @@ Select: Data \> Data Analysis \> Descriptive Statistics \> OK.
 
 **As percentages:** DS1 = **52.70%**; DS2 = **1.54%**. These calculations use the unrounded sample standard deviation.
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-55 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-55}
 
 #### Try this in R — Example 12: Coefficient of variation {#coefficient-of-variation .unlisted}
@@ -1107,8 +1257,8 @@ c(DS1 = sd(DS1) / mean(DS1), DS2 = sd(DS2) / mean(DS2))
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-56}
 
 ### Coefficient of Variation Uses in Finance {#source-title-56}
@@ -1120,6 +1270,14 @@ c(DS1 = sd(DS1) / mean(DS1), DS2 = sd(DS2) / mean(DS2))
 :::
 
 {{< include _includes/diagrams/56-cv-finance.qmd >}}
+
+::::::
+
+:::::: {.source-slide #business-case-association .business-case}
+
+### Business case: discount and sales association
+
+An analyst examines whether discount and sales move together across fictitious Superstore order lines. Association can describe a pattern, but these observational records do not establish that discounts cause sales to change.
 
 ::::::
 
@@ -1263,6 +1421,15 @@ Use the students.xlsx file:
 
 ![](../assets/descriptive-statistics/slide-63-graphic-02.png){width="100%" fig-alt="Illustration: Practical Exercise"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-63 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-63}
 
 #### Try this in R — Example 13: Covariance and Pearson correlation {#covariance-and-pearson-correlation .unlisted}
@@ -1281,8 +1448,8 @@ cor(students$height, students$age, use = "complete.obs")
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-64}
 
 ### Practical Exercise {#source-title-64}
@@ -1292,6 +1459,14 @@ We can also use the Data Analysis add-in for this purpose.
 :::
 
 ![](../assets/descriptive-statistics/slide-64-graphic-02.png){width="100%" fig-alt="Illustration: Practical Exercise"}
+
+::::::
+
+:::::: {.source-slide #business-case-distribution-shape .business-case}
+
+### Business case: unusual order-line sales
+
+A retailer reviews the distribution of order-line sales to understand its shape, skewness and unusual values. An unusual value is a prompt to investigate its source and business meaning, not an automatic reason to delete it.
 
 ::::::
 
@@ -1357,6 +1532,15 @@ Symmetry and Skewness
 
 ![](../assets/descriptive-statistics/slide-68-graphic-02.png){width="51%" fig-alt="Illustration: Practical Example"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-68 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-68}
 
 #### Try this in R — Example 14: Skewness of age {#skewness-of-age .unlisted}
@@ -1371,8 +1555,8 @@ e1071::skewness(students$age)
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-69}
 
 ### Practical Exercise: using Excel’s data analysis tools option {#source-title-69}
@@ -1382,6 +1566,14 @@ Select: Data \> Data Analysis \> Descriptive Statistics \> OK.
 :::
 
 ![](../assets/descriptive-statistics/slide-69-graphic-02.png){width="56%" fig-alt="Illustration: Practical Exercise: using Excel’s data analysis tools option"}
+
+::::::
+
+:::::: {.source-slide #business-case-percentiles-boxplots .business-case}
+
+### Business case: comparing customer order lines
+
+A manager wants to compare the spread and middle half of order-line sales between groups. Percentiles, quartiles and boxplots provide a compact comparison; the group definitions and observation unit must remain clear.
 
 ::::::
 
@@ -1420,6 +1612,15 @@ Select: Data \> Data Analysis \> Descriptive Statistics \> OK.
 
 ![](../assets/descriptive-statistics/slide-72-graphic-03.png){width="69%" fig-alt="Illustration: Practical Exercise"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-72 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-72}
 
 #### Try this in R — Example 15: The 90th percentile {#the-90th-percentile .unlisted}
@@ -1434,8 +1635,8 @@ quantile(students$height, probs = 0.90)
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-73}
 
 ### Quartiles {#source-title-73}
@@ -1461,6 +1662,15 @@ A Quartile divides a sorted data set into 4 equal parts, so that each part repre
 
 ![](../assets/descriptive-statistics/slide-74-graphic-03.png){width="43%" fig-alt="Illustration: Practical Exercise"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-74 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-74}
 
 #### Try this in R — Example 16: First and second quartiles {#first-and-second-quartiles .unlisted}
@@ -1475,8 +1685,8 @@ quantile(students$height, probs = c(0.25, 0.50))
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-75}
 
 ### Boxplots – Box and Whiskers Plots {#source-title-75}
@@ -1504,6 +1714,15 @@ Use the students.xlsx file:
 
 ![](../assets/descriptive-statistics/slide-76-graphic-02.png){width="49%" fig-alt="Illustration: Practical Exercise"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-76 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-76}
 
 #### Try this in R — Example 17: Boxplots and group comparisons {#boxplots-and-group-comparisons .unlisted}
@@ -1522,8 +1741,8 @@ boxplot(height ~ country, data = males, ylab = "Height (cm)", col = "#D4D4D4")
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-78}
 
 ### The Interquartile Range (IQR) {#source-title-78}
@@ -1557,6 +1776,15 @@ We should always follow up our outlier analysis by studying the resulting outlie
 
 ![](../assets/descriptive-statistics/slide-79-graphic-02.png){width="84%" fig-alt="Illustration: Using the IQR to Find Outliers"}
 
+
+::::::
+
+
+
+:::::: {.source-slide #code-example-try-r-79 .r-code-slide}
+
+### R example
+
 :::: {.try-in-r #try-r-79}
 
 #### Try this in R — Example 18: Use IQR fences to flag potential outliers {#use-iqr-fences-to-flag-potential-outliers .unlisted}
@@ -1577,8 +1805,8 @@ sum(students$age < lower | students$age > upper)
 ```
 
 ::::
-::::::
 
+::::::
 :::::: {.source-slide #slide-81}
 
 ### Impacts of Outliers {#source-title-81}
