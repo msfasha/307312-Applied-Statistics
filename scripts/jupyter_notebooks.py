@@ -63,17 +63,59 @@ def notebook(name, sources):
         raise ValueError('Missing YAML header: '+name)
     config = yaml.safe_load(match[1])
     body = expand_includes(name, original[match.end():], sources)
-    front = yaml.safe_dump({'jupyter': {'kernelspec': KERNEL}}, sort_keys=False)
-    with tempfile.TemporaryDirectory(prefix='course-jupyter-') as tmp:
-        source = Path(tmp)/'source.qmd'
-        output = Path(tmp)/'source.ipynb'
-        source.write_text('---\n'+front+'---\n\n'+body)
-        subprocess.run(['quarto', 'convert', str(source), '--output', str(output)],
-                       check=True, capture_output=True, text=True)
-        result = json.loads(output.read_text())
+    # Split the canonical source directly. `quarto convert` treats the course's
+    # many text-only `.source-slide` Divs as presentation content and drops some
+    # of them from notebooks. Converting each Markdown section separately keeps
+    # every slide while still letting Pandoc normalize tables and math.
+    chunks = list(re.finditer(r'^(`{3,})\{r\}\s*\n(.*?)^\1\s*$', body, re.M | re.S))
+    if not chunks and re.search(r'^```\{r', body, re.M):
+        raise ValueError('Unrecognized R cell fence: '+name)
+
+    def markdown_cell(source):
+        # Quarto fenced Divs only group/style slides. Flatten their wrappers for
+        # Jupyter but retain all enclosed teaching text and images.
+        source = re.sub(r'^:{3,}[^\n]*\n?', '', source, flags=re.M)
+        source = re.sub(r'^<!--.*?-->\s*$', '', source, flags=re.M | re.S)
+        if not source.strip():
+            return None
+        converted = subprocess.run(
+            ['quarto', 'pandoc', '--from=markdown', '--to=gfm+tex_math_dollars', '--wrap=none'],
+            input=source, text=True, capture_output=True, check=True).stdout
+        if not converted.strip():
+            return None
+        # Teaching navigation opens the published material rather than
+        # attempting to open non-existent local HTML beside the notebook.
+        def link(m):
+            target = m[1]
+            if re.match(r'(?:[a-z]+:|/|#)', target):
+                return m[0]
+            path, sep, fragment = target.partition('#')
+            if not path.endswith(('.qmd', '.html')):
+                return m[0]
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
+            if resolved.endswith('.qmd'):
+                resolved = resolved[:-4]+'.html'
+            return ']('+PUBLIC+resolved+(sep+fragment if sep else '')+')'
+        converted = re.sub(r'\]\(([^\s)]+)\)', link, converted)
+        return dict(cell_type='markdown', metadata={}, source=converted.splitlines(True))
+
+    cells = []
+    cursor = 0
+    expected = []
+    for match in chunks:
+        cell = markdown_cell(body[cursor:match.start()])
+        if cell:
+            cells.append(cell)
+        code = match[2]
+        expected.append(code)
+        cells.append(dict(cell_type='code', metadata={}, source=code.splitlines(True),
+                          execution_count=None, outputs=[]))
+        cursor = match.end()
+    cell = markdown_cell(body[cursor:])
+    if cell:
+        cells.append(cell)
 
     # Keep presentation YAML out of students' reading cells.
-    cells = [c for c in result['cells'] if not cell_text(c).startswith('---\n')]
     title = config.get('title', Path(name).stem)
     intro = (f'# {title}\n\n'
              'R Jupyter version of the course material. Select an **R** kernel in Positron '
@@ -81,57 +123,38 @@ def notebook(name, sources):
              'Keep the complete course folder, data and images together.\n\n'
              'Generated from the matching QMD; make teaching edits in the QMD and regenerate. '
              'The published HTML/PDF retains the full course styling.\n')
-    result['cells'] = [dict(cell_type='markdown', metadata={}, source=intro.splitlines(True)),
-                       dict(cell_type='code', metadata={'tags': ['course-root-setup']},
-                            source=SETUP.splitlines(True), execution_count=None, outputs=[])]
-    expected = re.findall(r'^```\{r[^\n]*\}\n(.*?)^```\s*$', body, re.M | re.S)
+    cells = [dict(cell_type='markdown', metadata={}, source=intro.splitlines(True)),
+             dict(cell_type='code', metadata={'tags': ['course-root-setup']},
+                  source=SETUP.splitlines(True), execution_count=None, outputs=[]), *cells]
     actual = []
-    for cell in cells:
-        text = cell_text(cell)
+    for i, cell in enumerate(cells):
         if cell['cell_type'] == 'code':
-            # Quarto moves options to metadata; restore the exact source cell,
-            # including comments/options, so code fidelity can be checked.
-            code = expected[len(actual)]
+            if 'course-root-setup' in cell['metadata'].get('tags', []):
+                continue
+            code = cell_text(cell)
             stripped = lambda s: re.sub(r'^#\|[^\n]*\n?', '', s, flags=re.M).strip()
-            if stripped(text) != stripped(code):
-                raise ValueError('Quarto changed teaching code: '+name)
+            if stripped(code) != stripped(expected[len(actual)]):
+                raise ValueError('Markdown conversion changed teaching code: '+name)
             actual.append(code)
-            cell['source'] = code.splitlines(True)
             cell['metadata']['course_source_cell'] = len(actual)
             if re.search(r'^#\|\s*eval:\s*false\s*$', code, re.M):
                 # Jupyter Run All does not honour knitr's eval:false.
-                cell = dict(cell_type='markdown', metadata=cell['metadata'], source=(
+                cells[i] = dict(cell_type='markdown', metadata=cell['metadata'], source=(
                     '**Manual setup — run once in the R Console if needed.** '
-                    'This cell is excluded from Run All.\n\n```r\n'+code+'```\n').splitlines(True))
-            result['cells'].append(cell)
-        elif cell['cell_type'] == 'markdown' and text.strip():
-            # Fenced divs can span code cells. Their styling wrappers are not
-            # notebook content; remove only wrappers, preserving their contents.
-            text = re.sub(r'^:{3,}[^\n]*\n?', '', text, flags=re.M)
-            text = re.sub(r'^```\{=html\}\n(.*?)^```', r'\1', text, flags=re.M | re.S)
-            text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
-            converted = subprocess.run(
-                ['quarto', 'pandoc', '--from=markdown', '--to=gfm+tex_math_dollars', '--wrap=none'],
-                input=text, text=True, capture_output=True, check=True).stdout
-            # Teaching navigation opens the published material rather than
-            # attempting to open non-existent local HTML beside the notebook.
-            def link(m):
-                target = m[1]
-                if re.match(r'(?:[a-z]+:|/|#)', target):
-                    return m[0]
-                path, sep, fragment = target.partition('#')
-                if not path.endswith(('.qmd', '.html')):
-                    return m[0]
-                resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
-                if resolved.endswith('.qmd'):
-                    resolved = resolved[:-4]+'.html'
-                return ']('+PUBLIC+resolved+(sep+fragment if sep else '')+')'
-            converted = re.sub(r'\]\(([^\s)]+)\)', link, converted)
-            cell['source'] = converted.splitlines(True)
-            result['cells'].append(cell)
+                    'Run this in the R Console only if needed.\n\n```r\n'+code+'```\n').splitlines(True))
     if actual != expected:
         raise ValueError('Missing teaching cells: '+name)
-    result['nbformat_minor'] = 5
+    # Every source heading must survive conversion. This catches missing
+    # text-only slides even when all executable R chunks are present.
+    source_headings = [re.sub(r'\s+\{[^}]*\}$', '', h) for h in
+                       re.findall(r'^#{1,6}\s+(.+?)\s*$', body, re.M)]
+    normalize_heading = lambda s: re.sub(r'\W+', '', s.casefold())
+    notebook_text = normalize_heading('\n'.join(cell_text(c) for c in cells))
+    missing = [heading for heading in source_headings
+               if normalize_heading(heading) not in notebook_text]
+    if missing:
+        raise ValueError(f'Missing source headings in {name}: '+', '.join(missing[:5]))
+    result = {'cells': cells, 'nbformat': 4, 'nbformat_minor': 5}
     for i, cell in enumerate(result['cells']):
         cell['id'] = f'course-{i:03d}'
     result['metadata'] = {
