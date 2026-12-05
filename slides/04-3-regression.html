@@ -212,6 +212,10 @@
 </div>
 
 </section>
+<section id="business-case-predicting-credit-card-spending" class="slide level2">
+<h2>Business case: predicting credit-card spending</h2>
+<p>A lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here.</p>
+</section>
 <section id="what-is-regression" class="slide level2">
 <h2>What is regression?</h2>
 <p><strong>Regression analysis</strong> predicts a <strong>dependent variable</strong> <span class="math inline">\(Y\)</span> from one or more <strong>independent variables</strong> <span class="math inline">\(X\)</span>, and shows how <span class="math inline">\(Y\)</span> changes when one <span class="math inline">\(X\)</span> changes while the others stay fixed.</p>
@@ -261,8 +265,6 @@
 </section>
 <section id="the-house-data" class="slide level2">
 <h2>The house data</h2>
-<div class="columns">
-<div class="column" style="width:33%;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -324,25 +326,23 @@
 </tr>
 </tbody>
 </table>
-</div><div class="column" style="width:67%;">
+</section>
+<section id="r-the-house-data" class="slide level2">
+<h2>R: The house data</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>houses <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/houses.csv"</span>)</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a>simple <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size, <span class="at">data =</span> houses)</span>
 <span id="cb1-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(price <span class="sc">~</span> size, <span class="at">data =</span> houses, <span class="at">pch =</span> <span class="dv">16</span>,</span>
 <span id="cb1-4"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Size (sq ft)"</span>, <span class="at">ylab =</span> <span class="st">"Price ($000)"</span>)</span>
 <span id="cb1-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(simple, <span class="at">col =</span> <span class="st">"#7a1f3d"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center" width="576"></p>
-</figure>
+
 </div>
-</div>
-</div>
-</div></div>
-</section>
+<img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="576"></section>
 <section id="fitting-the-model-in-r" class="slide level2">
 <h2>Fitting the model in R</h2>
+</section>
+<section id="r-fitting-the-model-in-r" class="slide level2">
+<h2>R: Fitting the model in R</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(simple)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -430,9 +430,12 @@ F-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05</code></pre>
 <li><strong>F-test:</strong> <span class="math inline">\(H_0\)</span>: all slopes are 0. A small p-value means at least one predictor helps.</li>
 <li><strong><span class="math inline">\(t\)</span> test for each coefficient:</strong> <span class="math inline">\(H_0\)</span>: that slope is 0.</li>
 </ul>
-<div class="columns">
-<div class="column" style="width:50%;">
 <p><strong>Confidence interval for the slope</strong></p>
+<p>Each extra square foot adds between about $227 and $402 to the mean price (95% confidence). ::: ::: {.column width=“50%”} <strong>Predict the price of a 1,750 sq ft house</strong></p>
+<p>About $332,000.</p>
+</section>
+<section id="r-evaluating-the-model-and-predicting" class="slide level2">
+<h2>R: Evaluating the model and predicting</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(simple)[<span class="st">"size"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -440,9 +443,6 @@ F-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05</code></pre>
 0.2265748 0.4015502 </code></pre>
 </div>
 </div>
-<p>Each extra square foot adds between about $227 and $402 to the mean price (95% confidence).</p>
-</div><div class="column" style="width:50%;">
-<p><strong>Predict the price of a 1,750 sq ft house</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(simple, <span class="fu">data.frame</span>(<span class="at">size =</span> <span class="dv">1750</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -450,12 +450,18 @@ F-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05</code></pre>
 332.1875 </code></pre>
 </div>
 </div>
-<p>About $332,000.</p>
-</div></div>
+</section>
+<section id="business-case-using-several-predictors" class="slide level2">
+<h2>Business case: using several predictors</h2>
+<p>A lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment.</p>
 </section>
 <section id="multiple-regression" class="slide level2">
 <h2>Multiple regression</h2>
 <p>Add more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).</p>
+<p>Each slope is the effect of that variable <strong>holding the others fixed</strong>. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model.</p>
+</section>
+<section id="r-multiple-regression" class="slide level2">
+<h2>R: Multiple regression</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>houses<span class="sc">$</span>location <span class="ot">&lt;-</span> <span class="fu">factor</span>(houses<span class="sc">$</span>location)</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a>multiple <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> size <span class="sc">+</span> bedrooms <span class="sc">+</span> age <span class="sc">+</span> location, <span class="at">data =</span> houses)</span>
@@ -475,7 +481,6 @@ location3   -142.360     39.276  -3.625    0.022</code></pre>
 0.9817747 0.9589930 </code></pre>
 </div>
 </div>
-<p>Each slope is the effect of that variable <strong>holding the others fixed</strong>. With only 10 houses and 6 coefficients, these estimates are very uncertain: an illustration, not a reliable pricing model.</p>
 </section>
 <section id="assumptions-of-linear-regression" class="slide level2">
 <h2>Assumptions of linear regression</h2>
@@ -523,6 +528,10 @@ location3   -142.360     39.276  -3.625    0.022</code></pre>
 </section>
 <section id="checking-the-assumptions-in-r" class="slide level2">
 <h2>Checking the assumptions in R</h2>
+<p><strong>Look for:</strong> a random cloud around 0 (left) and points close to the line (right). Curves, funnels or extreme points signal problems.</p>
+</section>
+<section id="r-checking-the-assumptions-in-r" class="slide level2">
+<h2>R: Checking the assumptions in R</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(simple), <span class="fu">resid</span>(simple), <span class="at">pch =</span> <span class="dv">16</span>,</span>
@@ -532,8 +541,7 @@ location3   -142.360     39.276  -3.625    0.022</code></pre>
 <span id="cb12-6"><a aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">resid</span>(simple), <span class="at">col =</span> <span class="st">"#7a1f3d"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"><p><strong>Look for:</strong> a random cloud around 0 (left) and points close to the line (right). Curves, funnels or extreme points signal problems.</p>
-</section>
+<img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <ul>

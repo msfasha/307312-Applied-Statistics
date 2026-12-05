@@ -212,6 +212,10 @@
 </div>
 
 </section>
+<section id="business-case-summarizing-order-line-sales" class="slide level2">
+<h2>Business case: summarizing order-line sales</h2>
+<p>A retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers.</p>
+</section>
 <section id="numerical-measures" class="slide level2">
 <h2>Numerical measures</h2>
 <p>Numbers that summarise the main features of a dataset.</p>
@@ -257,6 +261,9 @@
 </tbody>
 </table>
 <p><strong>Running example:</strong> the student dataset (8,239 records).</p>
+</section>
+<section id="r-numerical-measures" class="slide level2">
+<h2>R: Numerical measures</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/descriptive-statistics/students.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -303,6 +310,14 @@
 </section>
 <section id="central-location-in-r" class="slide level2">
 <h2>Central location in R</h2>
+<ul>
+<li>Mean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a <strong>right-skewed</strong> distribution).</li>
+<li>Report the median when the data are skewed or have outliers.</li>
+<li><strong>Excel:</strong> <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE.SNGL</code> (or <code>MODE.MULT</code> for ties).</li>
+</ul>
+</section>
+<section id="r-central-location-in-r" class="slide level2">
+<h2>R: Central location in R</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(students<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -318,11 +333,6 @@
 <pre><code>[1] "21"</code></pre>
 </div>
 </div>
-<ul>
-<li>Mean 22.5 &gt; median 21 = mode 21: a few older students pull the mean up (a <strong>right-skewed</strong> distribution).</li>
-<li>Report the median when the data are skewed or have outliers.</li>
-<li><strong>Excel:</strong> <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE.SNGL</code> (or <code>MODE.MULT</code> for ties).</li>
-</ul>
 </section>
 <section id="why-we-also-need-spread" class="slide level2">
 <h2>Why we also need spread</h2>
@@ -389,16 +399,11 @@
 <section id="mad-variance-and-standard-deviation" class="slide level2">
 <h2>MAD, variance and standard deviation</h2>
 <p>Measure how far <strong>all</strong> observations are from the mean. Plain deviations <span class="math inline">\(x_i-\bar{x}\)</span> always sum to 0, so we remove the signs:</p>
-<div class="columns">
-<div class="column" style="width:50%;">
 <p><strong>Mean absolute deviation (MAD)</strong></p>
 <p><span class="math display">\[\text{MAD}=\frac{\sum |x_i-\bar{x}|}{n}\]</span></p>
-<p>Average <strong>absolute</strong> distance from the mean; all distances count equally.</p>
-</div><div class="column" style="width:50%;">
-<p><strong>Sample variance and standard deviation</strong></p>
+<p>Average <strong>absolute</strong> distance from the mean; all distances count equally. ::: ::: {.column width=“50%”} <strong>Sample variance and standard deviation</strong></p>
 <p><span class="math display">\[s^2=\frac{\sum (x_i-\bar{x})^2}{n-1}, \qquad s=\sqrt{s^2}\]</span></p>
 <p>Squaring gives large distances more weight.</p>
-</div></div>
 <ul>
 <li>The variance is in <strong>squared units</strong>; the standard deviation is back in the <strong>original units</strong>.</li>
 <li>Population versions divide by <span class="math inline">\(N\)</span> and use <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. The sample uses <span class="math inline">\(n-1\)</span> so that <span class="math inline">\(s^2\)</span> is an unbiased estimate of <span class="math inline">\(\sigma^2\)</span>.</li>
@@ -406,6 +411,15 @@
 </section>
 <section id="dispersion-in-r" class="slide level2">
 <h2>Dispersion in R</h2>
+<ul>
+<li>Ages span 46 years; a typical student is about <strong>6 years</strong> from the mean.</li>
+<li>Range, MAD and SD are in <strong>years</strong>; the variance is in <strong>years²</strong>.</li>
+<li>R’s <code>mad()</code> is the <em>median</em> absolute deviation, a different measure, so we compute MAD directly.</li>
+<li><strong>Excel:</strong> <code>MAX − MIN</code>, <code>AVEDEV</code>, <code>VAR.S</code>, <code>STDEV.S</code> (<code>VAR.P</code>, <code>STDEV.P</code> for a population).</li>
+</ul>
+</section>
+<section id="r-dispersion-in-r" class="slide level2">
+<h2>R: Dispersion in R</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>age <span class="ot">&lt;-</span> students<span class="sc">$</span>age</span>
 <span id="cb8-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">range =</span> <span class="fu">diff</span>(<span class="fu">range</span>(age)),</span>
@@ -417,19 +431,19 @@
 46.000000  2.902923 36.785568  6.065111 </code></pre>
 </div>
 </div>
-<ul>
-<li>Ages span 46 years; a typical student is about <strong>6 years</strong> from the mean.</li>
-<li>Range, MAD and SD are in <strong>years</strong>; the variance is in <strong>years²</strong>.</li>
-<li>R’s <code>mad()</code> is the <em>median</em> absolute deviation, a different measure, so we compute MAD directly.</li>
-<li><strong>Excel:</strong> <code>MAX − MIN</code>, <code>AVEDEV</code>, <code>VAR.S</code>, <code>STDEV.S</code> (<code>VAR.P</code>, <code>STDEV.P</code> for a population).</li>
-</ul>
 </section>
 <section id="coefficient-of-variation-cv" class="slide level2">
 <h2>Coefficient of variation (CV)</h2>
 <p>To compare spread between datasets with <strong>different means or units</strong>, use the spread <strong>relative to the mean</strong>:</p>
 <p><span class="math display">\[CV=\frac{s}{\bar{x}} \quad(\times 100\%)\]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
+<ul>
+<li>Same SD (15.81), but DS1 varies <strong>52.7%</strong> of its mean and DS2 only <strong>1.5%</strong>.</li>
+<li><strong>Finance:</strong> risk per unit of return.<br>Stock A: mean 2980, SD 111.06 → CV = <strong>3.73%</strong><br>Stock B: mean 9.8, SD 1.3 → CV = <strong>13.27%</strong><br>Stock A is relatively more stable.</li>
+<li>Use CV only for positive values on a ratio scale.</li>
+</ul>
+</section>
+<section id="r-coefficient-of-variation-cv" class="slide level2">
+<h2>R: Coefficient of variation (CV)</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a>DS1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>)</span>
 <span id="cb10-2"><a aria-hidden="true" tabindex="-1"></a>DS2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1010</span>, <span class="dv">1020</span>, <span class="dv">1030</span>, <span class="dv">1040</span>, <span class="dv">1050</span>)</span>
@@ -445,13 +459,10 @@
 0.5270 0.0154 </code></pre>
 </div>
 </div>
-</div><div class="column" style="width:50%;">
-<ul>
-<li>Same SD (15.81), but DS1 varies <strong>52.7%</strong> of its mean and DS2 only <strong>1.5%</strong>.</li>
-<li><strong>Finance:</strong> risk per unit of return.<br>Stock A: mean 2980, SD 111.06 → CV = <strong>3.73%</strong><br>Stock B: mean 9.8, SD 1.3 → CV = <strong>13.27%</strong><br>Stock A is relatively more stable.</li>
-<li>Use CV only for positive values on a ratio scale.</li>
-</ul>
-</div></div>
+</section>
+<section id="business-case-discount-and-sales-moving-together" class="slide level2">
+<h2>Business case: discount and sales moving together</h2>
+<p>An analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect.</p>
 </section>
 <section id="covariance" class="slide level2">
 <h2>Covariance</h2>
@@ -461,6 +472,10 @@
 <li><strong>Positive:</strong> <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> move in the same direction. <strong>Negative:</strong> opposite directions. <strong>Near 0:</strong> no linear relationship.</li>
 <li><strong>Limitation:</strong> the value depends on the units, so its size is hard to interpret.</li>
 </ul>
+<p>Changing metres to centimetres multiplies the covariance by 100, but the correlation does not change.</p>
+</section>
+<section id="r-covariance" class="slide level2">
+<h2>R: Covariance</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>height_m <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.6</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>); weight <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">55</span>, <span class="dv">68</span>, <span class="dv">74</span>)</span>
 <span id="cb14-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cov_m =</span> <span class="fu">cov</span>(height_m, weight), <span class="at">cov_cm =</span> <span class="fu">cov</span>(<span class="dv">100</span> <span class="sc">*</span> height_m, weight),</span>
@@ -470,13 +485,10 @@
  0.9500000 95.0000000  0.9781175  0.9781175 </code></pre>
 </div>
 </div>
-<p>Changing metres to centimetres multiplies the covariance by 100, but the correlation does not change.</p>
 </section>
 <section id="the-correlation-coefficient" class="slide level2">
 <h2>The correlation coefficient</h2>
 <p><span class="math display">\[r=\frac{\text{cov}(x,y)}{s_x\,s_y}, \qquad -1 \le r \le +1\]</span></p>
-<div class="columns">
-<div class="column" style="width:50%;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -503,8 +515,15 @@
 </tr>
 </tbody>
 </table>
-<p>Close to ±1: a strong linear relationship. Close to 0: no <strong>linear</strong> relationship (there may still be a curve).</p>
-</div><div class="column" style="width:50%;">
+<p>Close to ±1: a strong linear relationship. Close to 0: no <strong>linear</strong> relationship (there may still be a curve). ::: ::: {.column width=“50%”}</p>
+<ul>
+<li>Height and weight: <strong>0.94</strong>, strong and positive.</li>
+<li>Height and age: <strong>−0.01</strong>, no linear relationship.</li>
+<li><strong>Excel:</strong> <code>COVARIANCE.S</code>, <code>CORREL</code>.</li>
+</ul>
+</section>
+<section id="r-the-correlation-coefficient" class="slide level2">
+<h2>R: The correlation coefficient</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(students<span class="sc">$</span>height, students<span class="sc">$</span>weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -515,19 +534,15 @@
 <pre><code>[1] -0.01318906</code></pre>
 </div>
 </div>
-<ul>
-<li>Height and weight: <strong>0.94</strong>, strong and positive.</li>
-<li>Height and age: <strong>−0.01</strong>, no linear relationship.</li>
-<li><strong>Excel:</strong> <code>COVARIANCE.S</code>, <code>CORREL</code>.</li>
-</ul>
-</div></div>
+</section>
+<section id="business-case-an-uneven-sales-distribution" class="slide level2">
+<h2>Business case: an uneven sales distribution</h2>
+<p>A manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values.</p>
 </section>
 <section id="skewness" class="slide level2">
 <h2>Skewness</h2>
-<div class="columns">
-<div class="column" style="width:55%;">
-<p><img data-src="../assets/descriptive-statistics/slide-66-graphic-03.png" style="width:100.0%" alt="Symmetric, right-skewed and left-skewed histograms with the positions of the mean, median and mode"></p>
-<table class="caption-top">
+
+<img data-src="../assets/descriptive-statistics/slide-66-graphic-03.png" style="width:100.0%" alt="Symmetric, right-skewed and left-skewed histograms with the positions of the mean, median and mode" class="r-stretch"><table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Skewness</th>
@@ -553,8 +568,11 @@
 </tr>
 </tbody>
 </table>
-<p>Rule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. <strong>Excel:</strong> <code>SKEW</code>.</p>
-</div><div class="column" style="width:45%;">
+<p>Rule of thumb: |skewness| &lt; 0.5 fairly symmetric; 0.5–1 moderate; &gt; 1 highly skewed. <strong>Excel:</strong> <code>SKEW</code>. ::: ::: {.column width=“45%”}</p>
+<p>Ages are <strong>highly right-skewed</strong>: most students are 18–25, with a long tail of older students.</p>
+</section>
+<section id="r-skewness" class="slide level2">
+<h2>R: Skewness</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>e1071<span class="sc">::</span><span class="fu">skewness</span>(students<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -563,23 +581,25 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(students<span class="sc">$</span>age, <span class="at">breaks =</span> <span class="dv">40</span>,</span>
 <span id="cb22-2"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"#356B8C"</span>, <span class="at">main =</span> <span class="st">""</span>,</span>
 <span id="cb22-3"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Age (years)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="02-2-numerical-measures_files/figure-revealjs/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center" width="480"></p>
-</figure>
+
 </div>
-</div>
-</div>
-<p>Ages are <strong>highly right-skewed</strong>: most students are 18–25, with a long tail of older students.</p>
-</div></div>
+<img data-src="02-2-numerical-measures_files/figure-revealjs/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center r-stretch" width="480"></section>
+<section id="business-case-comparing-sales-thresholds" class="slide level2">
+<h2>Business case: comparing sales thresholds</h2>
+<p>A team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one.</p>
 </section>
 <section id="percentiles-and-quartiles" class="slide level2">
 <h2>Percentiles and quartiles</h2>
 <ul>
-<li>The <strong><span class="math inline">\(p\)</span>th percentile</strong> is the value below which <span class="math inline">\(p\)</span>% of the data fall. A score at the 80th percentile beats 80% of the scores.</li>
-<li><strong>Quartiles</strong> split the sorted data into four equal parts: <span class="math inline">\(Q_1\)</span> = 25th, <span class="math inline">\(Q_2\)</span> = median = 50th, <span class="math inline">\(Q_3\)</span> = 75th percentile.</li>
+<li><p>The <strong><span class="math inline">\(p\)</span>th percentile</strong> is the value below which <span class="math inline">\(p\)</span>% of the data fall. A score at the 80th percentile beats 80% of the scores.</p></li>
+<li><p><strong>Quartiles</strong> split the sorted data into four equal parts: <span class="math inline">\(Q_1\)</span> = 25th, <span class="math inline">\(Q_2\)</span> = median = 50th, <span class="math inline">\(Q_3\)</span> = 75th percentile.</p></li>
+<li><p>90% of the students are 186 cm or shorter.</p></li>
+<li><p>The middle half of the heights lies between 163 and 180 cm.</p></li>
+<li><p><strong>Excel:</strong> <code>PERCENTILE.INC</code>, <code>QUARTILE.INC</code> (the <code>.EXC</code> versions use a slightly different rule).</p></li>
 </ul>
+</section>
+<section id="r-percentiles-and-quartiles" class="slide level2">
+<h2>R: Percentiles and quartiles</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(students<span class="sc">$</span>height, <span class="at">probs =</span> <span class="fl">0.90</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -592,11 +612,10 @@
 163 171 180 </code></pre>
 </div>
 </div>
-<ul>
-<li>90% of the students are 186 cm or shorter.</li>
-<li>The middle half of the heights lies between 163 and 180 cm.</li>
-<li><strong>Excel:</strong> <code>PERCENTILE.INC</code>, <code>QUARTILE.INC</code> (the <code>.EXC</code> versions use a slightly different rule).</li>
-</ul>
+</section>
+<section id="business-case-comparing-groups-of-order-lines" class="slide level2">
+<h2>Business case: comparing groups of order lines</h2>
+<p>A manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison.</p>
 </section>
 <section id="boxplots" class="slide level2">
 <h2>Boxplots</h2>
@@ -611,6 +630,13 @@
 </section>
 <section id="comparing-groups-with-boxplots" class="slide level2">
 <h2>Comparing groups with boxplots</h2>
+<ul>
+<li>Male students are taller than female students on average: the whole box is higher.</li>
+<li>Turkish and Russian male students have similar medians and spreads.</li>
+</ul>
+</section>
+<section id="r-comparing-groups-with-boxplots" class="slide level2">
+<h2>R: Comparing groups with boxplots</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(height <span class="sc">~</span> gender, <span class="at">data =</span> students, <span class="at">col =</span> <span class="st">"#D4D4D4"</span>,</span>
@@ -620,17 +646,17 @@
 <span id="cb27-6"><a aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Height (cm)"</span>, <span class="at">main =</span> <span class="st">"Male students"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="02-2-numerical-measures_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"><ul>
-<li>Male students are taller than female students on average: the whole box is higher.</li>
-<li>Turkish and Russian male students have similar medians and spreads.</li>
-</ul>
-</section>
+<img data-src="02-2-numerical-measures_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
 <section id="the-iqr-and-potential-outliers" class="slide level2">
 <h2>The IQR and potential outliers</h2>
 <ul>
 <li><strong>Interquartile range:</strong> <span class="math inline">\(IQR=Q_3-Q_1\)</span>, the spread of the middle 50%. Unlike the range, it ignores extreme values.</li>
 <li><strong>Fences:</strong> values below <span class="math inline">\(Q_1-1.5\,IQR\)</span> or above <span class="math inline">\(Q_3+1.5\,IQR\)</span> are <strong>potential outliers</strong>.</li>
 </ul>
+<p>429 ages are above 27.5. They are not errors: the age distribution is strongly right-skewed. <strong>Investigate flagged values; do not delete them automatically.</strong></p>
+</section>
+<section id="r-the-iqr-and-potential-outliers" class="slide level2">
+<h2>R: The IQR and potential outliers</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">quantile</span>(students<span class="sc">$</span>age, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.75</span>))</span>
 <span id="cb28-2"><a aria-hidden="true" tabindex="-1"></a>iqr <span class="ot">&lt;-</span> <span class="fu">unname</span>(q[<span class="dv">2</span>] <span class="sc">-</span> q[<span class="dv">1</span>])</span>
@@ -645,12 +671,9 @@
 <pre><code>[1] 429</code></pre>
 </div>
 </div>
-<p>429 ages are above 27.5. They are not errors: the age distribution is strongly right-skewed. <strong>Investigate flagged values; do not delete them automatically.</strong></p>
 </section>
 <section id="outliers-impact-and-handling" class="slide level2">
 <h2>Outliers: impact and handling</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
 <p><strong>Why they matter</strong></p>
 <ul>
 <li>Pull the <strong>mean</strong> and inflate the <strong>SD</strong> and <strong>range</strong>.</li>
@@ -661,10 +684,8 @@
 <ul>
 <li>boxplots, histograms, scatter plots;</li>
 <li><span class="math inline">\(z\)</span>-scores: <span class="math inline">\(|z|=\left|\dfrac{x-\bar{x}}{s}\right|\)</span> above 2 or 3;</li>
-<li>the IQR fences.</li>
+<li>the IQR fences. ::: ::: {.column width=“50%”} <strong>How to handle them</strong></li>
 </ul>
-</div><div class="column" style="width:50%;">
-<p><strong>How to handle them</strong></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -700,7 +721,6 @@
 </tbody>
 </table>
 <p>Always <strong>document</strong> what you did and why.</p>
-</div></div>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>

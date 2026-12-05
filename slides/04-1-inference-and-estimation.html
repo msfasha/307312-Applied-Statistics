@@ -212,11 +212,13 @@
 </div>
 
 </section>
+<section id="business-case-estimating-from-sampled-orders" class="slide level2">
+<h2>Business case: estimating from sampled orders</h2>
+<p>A retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval.</p>
+</section>
 <section id="statistical-inference" class="slide level2">
 <h2>Statistical inference</h2>
 <p><strong>Inferential statistics</strong> draws conclusions about a <strong>population</strong> from a <strong>sample</strong>.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -253,10 +255,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Three main tools:</strong> estimation, hypothesis testing and regression.</p>
-</div><div class="column" style="width:45%;">
-<p><img data-src="../assets/inferential-statistics/part-01-slide-03-graphic-02.png" style="width:100.0%" alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"></p>
-</div></div>
+<p><strong>Three main tools:</strong> estimation, hypothesis testing and regression. ::: ::: {.column width=“45%”} <img data-src="../assets/inferential-statistics/part-01-slide-03-graphic-02.png" style="width:100.0%" alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"></p>
 </section>
 <section id="sampling-distribution-and-standard-error" class="slide level2">
 <h2>Sampling distribution and standard error</h2>
@@ -310,6 +309,10 @@
 <section id="try-it-in-r-the-clt" class="slide level2">
 <h2>Try it in R: the CLT</h2>
 <p>Start with a strongly skewed population and look at sample means for <span class="math inline">\(n = 2\)</span>, <span class="math inline">\(10\)</span> and <span class="math inline">\(50\)</span>.</p>
+<p>As <span class="math inline">\(n\)</span> grows, the histogram becomes symmetric and narrower, and the normal curve fits better.</p>
+</section>
+<section id="r-try-it-in-r-the-clt" class="slide level2">
+<h2>R: Try it in R: the CLT</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">307312</span>)</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
@@ -321,7 +324,10 @@
 <span id="cb1-8"><a aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="04-1-inference-and-estimation_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"><p>As <span class="math inline">\(n\)</span> grows, the histogram becomes symmetric and narrower, and the normal curve fits better.</p>
+<img data-src="04-1-inference-and-estimation_files/figure-revealjs/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
+<section id="business-case-communicating-estimate-uncertainty" class="slide level2">
+<h2>Business case: communicating estimate uncertainty</h2>
+<p>A business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee.</p>
 </section>
 <section id="point-and-interval-estimates" class="slide level2">
 <h2>Point and interval estimates</h2>
@@ -376,14 +382,15 @@
 <section id="example-confidence-interval-with-z" class="slide level2">
 <h2>Example: confidence interval with <span class="math inline">\(z\)</span></h2>
 <p>Sample of <span class="math inline">\(n=50\)</span> students, mean weight <span class="math inline">\(\bar{x}=73.16\)</span> kg, population SD <span class="math inline">\(\sigma=8.63\)</span> (treated as known). Find the <strong>90%</strong> CI.</p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <ol type="1">
 <li>90% leaves 5% in each tail: <span class="math inline">\(z=1.645\)</span></li>
 <li>Margin of error: <span class="math inline">\(1.645\times\dfrac{8.63}{\sqrt{50}}\approx2.0\)</span></li>
 <li>CI: <span class="math inline">\(73.16\pm2.0=[71.2,\ 75.2]\)</span> kg</li>
 </ol>
-</div><div class="column" style="width:55%;">
+<p><strong>Interpretation:</strong> we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg.</p>
+</section>
+<section id="r-example-confidence-interval-with-z" class="slide level2">
+<h2>R: Example: confidence interval with <span class="math inline">\(z\)</span></h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">50</span>; xbar <span class="ot">&lt;-</span> <span class="fl">73.16</span>; sigma <span class="ot">&lt;-</span> <span class="fl">8.63</span></span>
 <span id="cb2-2"><a aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.95</span>)                 <span class="co"># 1.645</span></span>
@@ -392,14 +399,10 @@
 <pre><code>[1] 71.15251 75.16749</code></pre>
 </div>
 </div>
-</div></div>
-<p><strong>Interpretation:</strong> we are 90% confident that the mean weight of all students is between about 71.2 and 75.2 kg.</p>
 </section>
 <section id="the-t-distribution" class="slide level2">
 <h2>The t distribution</h2>
 <p>In practice <span class="math inline">\(\sigma\)</span> is <strong>unknown</strong>, so we use the sample SD <span class="math inline">\(s\)</span>. This adds uncertainty, and the <span class="math inline">\(t\)</span> distribution allows for it.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
 <ul>
 <li>Bell-shaped and symmetric, like <span class="math inline">\(z\)</span>, but with <strong>heavier tails</strong>.</li>
 <li>Its shape depends on the <strong>degrees of freedom</strong>, <span class="math inline">\(df=n-1\)</span>.</li>
@@ -408,23 +411,21 @@
 </ul>
 <p><span class="math display">\[\bar{x} \pm t_{df}\,\frac{s}{\sqrt{n}}\]</span></p>
 <ul>
-<li>R: <code>qt(0.95, df = 19)</code> gives the 90% critical value for <span class="math inline">\(n=20\)</span>: <strong>1.729</strong>.</li>
+<li>R: <code>qt(0.95, df = 19)</code> gives the 90% critical value for <span class="math inline">\(n=20\)</span>: <strong>1.729</strong>. ::: ::: {.column width=“45%”} <img data-src="../assets/inferential-statistics/part-02-slide-20-graphic-02.png" style="width:100.0%" alt="The t distribution is lower in the centre and has heavier tails than the z distribution"></li>
 </ul>
-</div><div class="column" style="width:45%;">
-<p><img data-src="../assets/inferential-statistics/part-02-slide-20-graphic-02.png" style="width:100.0%" alt="The t distribution is lower in the centre and has heavier tails than the z distribution"></p>
-</div></div>
 </section>
 <section id="example-confidence-interval-with-t" class="slide level2">
 <h2>Example: confidence interval with <span class="math inline">\(t\)</span></h2>
 <p>Sample of <span class="math inline">\(n=20\)</span> students, <span class="math inline">\(\bar{x}=72.94\)</span> kg, sample SD <span class="math inline">\(s=8.3946\)</span>. Find the <strong>90%</strong> CI.</p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <ol type="1">
 <li><span class="math inline">\(df=20-1=19\)</span>, so <span class="math inline">\(t=1.729\)</span></li>
 <li>Margin of error: <span class="math inline">\(1.729\times\dfrac{8.3946}{\sqrt{20}}\approx3.25\)</span></li>
 <li>CI: <span class="math inline">\(72.94\pm3.25=[69.69,\ 76.19]\)</span> kg</li>
 </ol>
-</div><div class="column" style="width:55%;">
+<p>This interval is <strong>wider</strong> than the <span class="math inline">\(z\)</span> example: a smaller sample, and an estimated SD, mean more uncertainty.</p>
+</section>
+<section id="r-example-confidence-interval-with-t" class="slide level2">
+<h2>R: Example: confidence interval with <span class="math inline">\(t\)</span></h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">20</span>; xbar <span class="ot">&lt;-</span> <span class="fl">72.94</span>; s <span class="ot">&lt;-</span> <span class="fl">8.3946</span></span>
 <span id="cb4-2"><a aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>)        <span class="co"># 1.729</span></span>
@@ -433,8 +434,6 @@
 <pre><code>[1] 69.69426 76.18574</code></pre>
 </div>
 </div>
-</div></div>
-<p>This interval is <strong>wider</strong> than the <span class="math inline">\(z\)</span> example: a smaller sample, and an estimated SD, mean more uncertainty.</p>
 </section>
 <section id="how-large-a-sample-do-we-need" class="slide level2">
 <h2>How large a sample do we need?</h2>
@@ -466,13 +465,16 @@
 </tbody>
 </table>
 <p><strong>Example:</strong> estimate a proportion within <span class="math inline">\(\pm3\)</span> percentage points at 95% confidence.</p>
+<p>Always round <strong>up</strong>, and allow extra for people who do not respond.</p>
+</section>
+<section id="r-how-large-a-sample-do-we-need" class="slide level2">
+<h2>R: How large a sample do we need?</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling</span>(<span class="fu">qnorm</span>(<span class="fl">0.975</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.5</span> <span class="sc">*</span> <span class="fl">0.5</span> <span class="sc">/</span> <span class="fl">0.03</span><span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1068</code></pre>
 </div>
 </div>
-<p>Always round <strong>up</strong>, and allow extra for people who do not respond.</p>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>

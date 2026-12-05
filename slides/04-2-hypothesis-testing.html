@@ -212,6 +212,10 @@
 </div>
 
 </section>
+<section id="business-case-did-a-store-display-change-weekly-sales" class="slide level2">
+<h2>Business case: did a store display change weekly sales?</h2>
+<p>Stores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets.</p>
+</section>
 <section id="what-is-hypothesis-testing" class="slide level2">
 <h2>What is hypothesis testing?</h2>
 <p>A method that uses <strong>sample data</strong> to decide whether there is enough evidence for a claim about a <strong>population</strong>.</p>
@@ -268,20 +272,14 @@
 <li><strong>p-value:</strong> the probability of a result at least as extreme as ours, <strong>if <span class="math inline">\(H_0\)</span> were true</strong>. A small p-value is strong evidence against <span class="math inline">\(H_0\)</span>.</li>
 </ul>
 <p><strong>The process in brief</strong></p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <ol type="1">
 <li>State <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_a\)</span>.</li>
 <li>Choose <span class="math inline">\(\alpha\)</span>.</li>
-<li>Collect data and compute the test statistic.</li>
-</ol>
-</div><div class="column" style="width:55%;">
-<ol start="4" type="1">
+<li>Collect data and compute the test statistic. ::: ::: {.column width=“55%”}</li>
 <li>Find the p-value.</li>
 <li><strong>If <span class="math inline">\(p\le\alpha\)</span>, reject <span class="math inline">\(H_0\)</span></strong>; otherwise fail to reject.</li>
 <li>Interpret the result in context.</li>
 </ol>
-</div></div>
 </section>
 <section id="critical-value-or-p-value" class="slide level2">
 <h2>Critical value or p-value?</h2>
@@ -317,13 +315,16 @@
 </tr>
 </tbody>
 </table>
+<p><strong>One-tailed or two-tailed?</strong> Use <span class="math inline">\(\neq\)</span> in <span class="math inline">\(H_a\)</span> for “different” (two tails); use <span class="math inline">\(&gt;\)</span> or <span class="math inline">\(&lt;\)</span> for a stated direction (one tail).</p>
+</section>
+<section id="r-critical-value-or-p-value" class="slide level2">
+<h2>R: Critical value or p-value?</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">39</span>)    <span class="co"># two-tailed critical value at alpha = 0.05</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.022691</code></pre>
 </div>
 </div>
-<p><strong>One-tailed or two-tailed?</strong> Use <span class="math inline">\(\neq\)</span> in <span class="math inline">\(H_a\)</span> for “different” (two tails); use <span class="math inline">\(&gt;\)</span> or <span class="math inline">\(&lt;\)</span> for a stated direction (one tail).</p>
 </section>
 <section id="type-i-and-type-ii-errors" class="slide level2">
 <h2>Type I and Type II errors</h2>
@@ -424,16 +425,20 @@
 </table>
 <p>We use <span class="math inline">\(t\)</span> tests because the population SD is almost never known.</p>
 </section>
+<section id="business-case-checking-a-target-average" class="slide level2">
+<h2>Business case: checking a target average</h2>
+<p>A quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction.</p>
+</section>
 <section id="one-sample-t-test-two-tails" class="slide level2">
 <h2>One-sample <span class="math inline">\(t\)</span> test, two tails</h2>
 <p>A logistics company believes its mean delivery time is <strong>3 days</strong>. A sample of 40 deliveries gives <span class="math inline">\(\bar{x}=3.4\)</span> days, <span class="math inline">\(s=1.37\)</span>. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <p><span class="math inline">\(H_0:\ \mu=3 \qquad H_a:\ \mu\neq3\)</span></p>
 <p><span class="math display">\[t=\frac{3.4-3}{1.37/\sqrt{40}}\approx1.84\]</span></p>
 <p><span class="math inline">\(p=0.073&gt;0.05\)</span>, so we <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>.</p>
-<p>The data do not give enough evidence that the mean differs from 3 days.</p>
-</div><div class="column" style="width:55%;">
+<p>The data do not give enough evidence that the mean differs from 3 days. ::: ::: {.column width=“55%”} With the raw data: <code>t.test(times, mu = 3)</code>.</p>
+</section>
+<section id="r-one-sample-t-test-two-tails" class="slide level2">
+<h2>R: One-sample <span class="math inline">\(t\)</span> test, two tails</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">40</span>; xbar <span class="ot">&lt;-</span> <span class="fl">3.4</span>; s <span class="ot">&lt;-</span> <span class="fl">1.37375</span></span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>t_stat <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">/</span> (s <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
@@ -445,18 +450,16 @@
 1.84154477 0.07315655 </code></pre>
 </div>
 </div>
-<p>With the raw data: <code>t.test(times, mu = 3)</code>.</p>
-</div></div>
 </section>
 <section id="one-sample-t-test-one-tail" class="slide level2">
 <h2>One-sample <span class="math inline">\(t\)</span> test, one tail</h2>
 <p>A factory believes its daily output is <strong>more than 500 units</strong>. Over 30 days: <span class="math inline">\(\bar{x}=520\)</span>, <span class="math inline">\(s^2=340.07\)</span>. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
-<div class="columns">
-<div class="column" style="width:45%;">
 <p><span class="math inline">\(H_0:\ \mu\le500 \qquad H_a:\ \mu&gt;500\)</span> (upper tail)</p>
 <p><span class="math display">\[t=\frac{520-500}{\sqrt{340.07/30}}\approx5.94\]</span></p>
 <p><span class="math inline">\(p&lt;0.001\)</span>, so we <strong>reject</strong> <span class="math inline">\(H_0\)</span>: mean output is above 500 units.</p>
-</div><div class="column" style="width:55%;">
+</section>
+<section id="r-one-sample-t-test-one-tail" class="slide level2">
+<h2>R: One-sample <span class="math inline">\(t\)</span> test, one tail</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>t_stat <span class="ot">&lt;-</span> (<span class="dv">520</span> <span class="sc">-</span> <span class="dv">500</span>) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fl">340.07</span> <span class="sc">/</span> <span class="dv">30</span>)</span>
 <span id="cb5-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t =</span> t_stat, <span class="at">critical =</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">29</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -469,7 +472,10 @@
 <pre><code>[1] 9.383092e-07</code></pre>
 </div>
 </div>
-</div></div>
+</section>
+<section id="business-case-comparing-two-independent-groups" class="slide level2">
+<h2>Business case: comparing two independent groups</h2>
+<p>A team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design.</p>
 </section>
 <section id="two-sample-t-tests" class="slide level2">
 <h2>Two-sample <span class="math inline">\(t\)</span> tests</h2>
@@ -509,6 +515,10 @@
 <section id="paired-t-test-online-tutorial" class="slide level2">
 <h2>Paired <span class="math inline">\(t\)</span> test: online tutorial</h2>
 <p>Did students who took an online tutorial score higher on the second exam than the first? <span class="math inline">\(H_a\)</span>: mean of (score2 − score1) <span class="math inline">\(&gt;0\)</span>.</p>
+<p><span class="math inline">\(p=0.0017\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>; scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it <em>caused</em> the rise.</p>
+</section>
+<section id="r-paired-t-test-online-tutorial" class="slide level2">
+<h2>R: Paired <span class="math inline">\(t\)</span> test: online tutorial</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>paired <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/paired_scores.csv"</span>)</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(paired<span class="sc">$</span>score2, paired<span class="sc">$</span>score1, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -526,11 +536,14 @@ mean difference
        2.866667 </code></pre>
 </div>
 </div>
-<p><span class="math inline">\(p=0.0017\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>; scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it <em>caused</em> the rise.</p>
 </section>
 <section id="independent-t-test-graduate-salaries" class="slide level2">
 <h2>Independent <span class="math inline">\(t\)</span> test: graduate salaries</h2>
 <p>Is the mean annual salary of male and female graduates different? Two-tailed, <span class="math inline">\(\alpha=0.05\)</span>, variances assumed equal.</p>
+<p><span class="math inline">\(p&lt;0.001\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Mean salaries of male and female graduates differ.</p>
+</section>
+<section id="r-independent-t-test-graduate-salaries" class="slide level2">
+<h2>R: Independent <span class="math inline">\(t\)</span> test: graduate salaries</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>salaries <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/graduate_salaries.csv"</span>)</span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(salaries<span class="sc">$</span>male, salaries<span class="sc">$</span>female, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -548,11 +561,14 @@ mean of x mean of y
  46465.25  36323.47 </code></pre>
 </div>
 </div>
-<p><span class="math inline">\(p&lt;0.001\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Mean salaries of male and female graduates differ.</p>
 </section>
 <section id="welch-t-test-two-majors" class="slide level2">
 <h2>Welch <span class="math inline">\(t\)</span> test: two majors</h2>
 <p>Do female political science graduates earn <strong>more</strong> than social science graduates? One-tailed, <span class="math inline">\(\alpha=0.01\)</span>, unequal variances.</p>
+<p><span class="math inline">\(p=0.018&gt;0.01\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. Not enough evidence at the 1% level that political science salaries are higher.</p>
+</section>
+<section id="r-welch-t-test-two-majors" class="slide level2">
+<h2>R: Welch <span class="math inline">\(t\)</span> test: two majors</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>majors <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/female_major_salaries.csv"</span>)</span>
 <span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(majors<span class="sc">$</span>political_science, majors<span class="sc">$</span>social_science,</span>
@@ -571,7 +587,10 @@ mean of x mean of y
  34882.24  32108.72 </code></pre>
 </div>
 </div>
-<p><span class="math inline">\(p=0.018&gt;0.01\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. Not enough evidence at the 1% level that political science salaries are higher.</p>
+</section>
+<section id="business-case-checking-a-satisfaction-benchmark" class="slide level2">
+<h2>Business case: checking a satisfaction benchmark</h2>
+<p>A service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected.</p>
 </section>
 <section id="testing-proportions" class="slide level2">
 <h2>Testing proportions</h2>
@@ -588,6 +607,10 @@ mean of x mean of y
 <h2>One-sample proportion test</h2>
 <p>A company claims <strong>75%</strong> of customers are satisfied. In a sample of 200, <strong>140</strong> are satisfied (<span class="math inline">\(\hat{p}=0.70\)</span>).</p>
 <p><span class="math inline">\(H_0:\ p=0.75 \qquad H_a:\ p\neq0.75\)</span></p>
+<p><span class="math inline">\(p\approx0.10&gt;0.05\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. The sample does not give enough evidence that satisfaction differs from 75%.</p>
+</section>
+<section id="r-one-sample-proportion-test" class="slide level2">
+<h2>R: One-sample proportion test</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="dv">140</span>, <span class="dv">200</span>, <span class="at">p =</span> <span class="fl">0.75</span>, <span class="at">correct =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -604,12 +627,15 @@ sample estimates:
 0.7 </code></pre>
 </div>
 </div>
-<p><span class="math inline">\(p\approx0.10&gt;0.05\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. The sample does not give enough evidence that satisfaction differs from 75%.</p>
 </section>
 <section id="two-sample-proportion-test" class="slide level2">
 <h2>Two-sample proportion test</h2>
 <p>A new treatment helped <strong>65 of 100</strong> patients; the standard treatment helped <strong>50 of 100</strong>.</p>
 <p><span class="math inline">\(H_0:\ p_1=p_2 \qquad H_a:\ p_1&gt;p_2\)</span></p>
+<p><span class="math inline">\(p\approx0.016&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. The new treatment has a higher success rate.</p>
+</section>
+<section id="r-two-sample-proportion-test" class="slide level2">
+<h2>R: Two-sample proportion test</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">50</span>), <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">100</span>), <span class="at">alternative =</span> <span class="st">"greater"</span>, <span class="at">correct =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -626,7 +652,10 @@ prop 1 prop 2
   0.65   0.50 </code></pre>
 </div>
 </div>
-<p><span class="math inline">\(p\approx0.016&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. The new treatment has a higher success rate.</p>
+</section>
+<section id="business-case-product-preference-across-age-groups" class="slide level2">
+<h2>Business case: product preference across age groups</h2>
+<p>A retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference.</p>
 </section>
 <section id="chi-square-test-of-independence" class="slide level2">
 <h2>Chi-square test of independence</h2>
@@ -641,8 +670,6 @@ prop 1 prop 2
 </section>
 <section id="chi-square-example-beverages-and-age" class="slide level2">
 <h2>Chi-square example: beverages and age</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
 <p><strong>Observed counts</strong> (200 customers)</p>
 <table class="caption-top">
 <thead>
@@ -681,7 +708,10 @@ prop 1 prop 2
 </tbody>
 </table>
 <p>Expected for “Under 30, A”: <span class="math inline">\(70\times100/200=35\)</span>.</p>
-</div><div class="column" style="width:55%;">
+<p><span class="math inline">\(\chi^2\approx8.43\)</span>, <span class="math inline">\(df=2\)</span>, <span class="math inline">\(p\approx0.015&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Product preference is associated with age group.</p>
+</section>
+<section id="r-chi-square-example-beverages-and-age" class="slide level2">
+<h2>R: Chi-square example: beverages and age</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>beverages <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">30</span>),</span>
 <span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>                    <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
@@ -702,8 +732,10 @@ data:  beverages
 X-squared = 8.4286, df = 2, p-value = 0.01478</code></pre>
 </div>
 </div>
-</div></div>
-<p><span class="math inline">\(\chi^2\approx8.43\)</span>, <span class="math inline">\(df=2\)</span>, <span class="math inline">\(p\approx0.015&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Product preference is associated with age group.</p>
+</section>
+<section id="business-case-comparing-several-teaching-methods" class="slide level2">
+<h2>Business case: comparing several teaching methods</h2>
+<p>A training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences.</p>
 </section>
 <section id="one-way-anova" class="slide level2">
 <h2>One-way ANOVA</h2>
@@ -720,6 +752,10 @@ X-squared = 8.4286, df = 2, p-value = 0.01478</code></pre>
 <section id="anova-example-teaching-methods" class="slide level2">
 <h2>ANOVA example: teaching methods</h2>
 <p>Students were randomly assigned to teaching method A, B or C. Do mean test scores differ?</p>
+<p><span class="math inline">\(p&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. At least one teaching method gives a different mean score.</p>
+</section>
+<section id="r-anova-example-teaching-methods" class="slide level2">
+<h2>R: ANOVA example: teaching methods</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>methods <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/teaching_methods.csv"</span>)</span>
 <span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(score <span class="sc">~</span> group, <span class="at">data =</span> methods, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -738,11 +774,14 @@ Residuals   12   87.2    7.27
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<p><span class="math inline">\(p&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. At least one teaching method gives a different mean score.</p>
 </section>
 <section id="two-way-anova" class="slide level2">
 <h2>Two-way ANOVA</h2>
 <p>Two grouping factors at once. Does exam score depend on <strong>teaching method</strong> (traditional vs online), <strong>gender</strong>, or their <strong>interaction</strong>?</p>
+<p>Each row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration.</p>
+</section>
+<section id="r-two-way-anova" class="slide level2">
+<h2>R: Two-way ANOVA</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>teaching <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/teaching_gender.csv"</span>)</span>
 <span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(score <span class="sc">~</span> gender <span class="sc">*</span> method, <span class="at">data =</span> teaching))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -756,7 +795,6 @@ Residuals      4  15.50    3.88
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<p>Each row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration.</p>
 </section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>

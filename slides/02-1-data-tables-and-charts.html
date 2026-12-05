@@ -249,57 +249,12 @@
 </section>
 <section id="types-of-data-and-levels-of-measurement" class="slide level2">
 <h2>Types of data and levels of measurement</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
 <p><strong>Categorical (qualitative):</strong> groups or labels.<br> Car brand; yes/no answers.</p>
 <p><strong>Numerical (quantitative):</strong> numbers we can measure.</p>
 <ul>
 <li><strong>Discrete:</strong> counted values, such as the number of children.</li>
-<li><strong>Continuous:</strong> measured on a scale, such as weight or height.</li>
+<li><strong>Continuous:</strong> measured on a scale, such as weight or height. ::: ::: {.column width=“55%”} | Level | Type | Order? | True zero? | Example | |:–|:–|:–:|:–:|:–| | <strong>Nominal</strong> | categorical | no | no | season, country | | <strong>Ordinal</strong> | categorical | yes | no | meal rating: poor … delicious | | <strong>Interval</strong> | numerical | yes | no | temperature in °C | | <strong>Ratio</strong> | numerical | yes | yes | height, income, kelvin |</li>
 </ul>
-</div><div class="column" style="width:55%;">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Level</th>
-<th style="text-align: left;">Type</th>
-<th style="text-align: center;">Order?</th>
-<th style="text-align: center;">True zero?</th>
-<th style="text-align: left;">Example</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Nominal</strong></td>
-<td style="text-align: left;">categorical</td>
-<td style="text-align: center;">no</td>
-<td style="text-align: center;">no</td>
-<td style="text-align: left;">season, country</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Ordinal</strong></td>
-<td style="text-align: left;">categorical</td>
-<td style="text-align: center;">yes</td>
-<td style="text-align: center;">no</td>
-<td style="text-align: left;">meal rating: poor … delicious</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Interval</strong></td>
-<td style="text-align: left;">numerical</td>
-<td style="text-align: center;">yes</td>
-<td style="text-align: center;">no</td>
-<td style="text-align: left;">temperature in °C</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Ratio</strong></td>
-<td style="text-align: left;">numerical</td>
-<td style="text-align: center;">yes</td>
-<td style="text-align: center;">yes</td>
-<td style="text-align: left;">height, income, kelvin</td>
-</tr>
-</tbody>
-</table>
-</div></div>
 <p><strong>Why it matters:</strong> the type and level decide</p>
 <ul>
 <li>which <strong>chart</strong> fits (bar chart for categories, histogram for numbers);</li>
@@ -444,9 +399,20 @@
 <li>Fix them with a good frame, reminders and alternative modes, neutral questions and a <strong>pilot</strong> before launch.</li>
 </ul>
 </section>
+<section id="business-case-a-retailers-sales-records" class="slide level2">
+<h2>Business case: a retailer’s sales records</h2>
+<p>A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table.</p>
+</section>
 <section id="the-student-dataset" class="slide level2">
 <h2>The student dataset</h2>
 <p>8,239 records of students: <strong>gender, age, height, weight, country, major</strong>.</p>
+<ul>
+<li>Categorical: <code>gender</code>, <code>country</code>, <code>major</code>. Numerical: <code>age</code> (years), <code>height</code> (cm), <code>weight</code> (kg).</li>
+<li>A supplied teaching dataset, not a verified random sample. The file spells Russia as <strong>“Russa”</strong>; we keep that label.</li>
+</ul>
+</section>
+<section id="r-the-student-dataset" class="slide level2">
+<h2>R: The student dataset</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>students <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/descriptive-statistics/students.csv"</span>)</span>
 <span id="cb1-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(students)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -460,10 +426,6 @@
 6   Male  19    189   85.8   Italy      Political Science</code></pre>
 </div>
 </div>
-<ul>
-<li>Categorical: <code>gender</code>, <code>country</code>, <code>major</code>. Numerical: <code>age</code> (years), <code>height</code> (cm), <code>weight</code> (kg).</li>
-<li>A supplied teaching dataset, not a verified random sample. The file spells Russia as <strong>“Russa”</strong>; we keep that label.</li>
-</ul>
 </section>
 <section id="frequency-tables" class="slide level2">
 <h2>Frequency tables</h2>
@@ -493,6 +455,9 @@
 </tr>
 </tbody>
 </table>
+</section>
+<section id="r-frequency-tables" class="slide level2">
+<h2>R: Frequency tables</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>country_counts <span class="ot">&lt;-</span> <span class="fu">table</span>(students<span class="sc">$</span>country)</span>
 <span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>country_counts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -512,6 +477,14 @@
 <section id="grouping-numbers-into-intervals" class="slide level2">
 <h2>Grouping numbers into intervals</h2>
 <p>To summarise a numerical variable in a table, group its values into <strong>intervals (classes)</strong>.</p>
+<ul>
+<li><code>right = FALSE</code>: each interval includes its lower limit, not its upper one, so age 20 falls in <code>[20,25)</code>.</li>
+<li>Intervals must not overlap and must cover every value.</li>
+<li>Grouping loses detail: we no longer see individual ages.</li>
+</ul>
+</section>
+<section id="r-grouping-numbers-into-intervals" class="slide level2">
+<h2>R: Grouping numbers into intervals</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>age_groups <span class="ot">&lt;-</span> <span class="fu">cut</span>(students<span class="sc">$</span>age, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb7-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(age_groups)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -521,15 +494,14 @@
     1246     6167      433      393 </code></pre>
 </div>
 </div>
-<ul>
-<li><code>right = FALSE</code>: each interval includes its lower limit, not its upper one, so age 20 falls in <code>[20,25)</code>.</li>
-<li>Intervals must not overlap and must cover every value.</li>
-<li>Grouping loses detail: we no longer see individual ages.</li>
-</ul>
 </section>
 <section id="cross-tabulation-contingency-table" class="slide level2">
 <h2>Cross-tabulation (contingency table)</h2>
 <p>A <strong>contingency table</strong> shows the relationship between <strong>two categorical variables</strong>: here, major by gender.</p>
+<p>These are counts. To compare groups of different sizes, use percentages: <code>prop.table(major_gender, margin = 2)</code>.</p>
+</section>
+<section id="r-cross-tabulation-contingency-table" class="slide level2">
+<h2>R: Cross-tabulation (contingency table)</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>major_gender <span class="ot">&lt;-</span> <span class="fu">table</span>(students<span class="sc">$</span>major, students<span class="sc">$</span>gender)</span>
 <span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(major_gender)    <span class="co"># adds row and column totals</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -545,26 +517,34 @@
   Sum                          4110 4129 8239</code></pre>
 </div>
 </div>
-<p>These are counts. To compare groups of different sizes, use percentages: <code>prop.table(major_gender, margin = 2)</code>.</p>
+</section>
+<section id="business-case-comparing-product-categories" class="slide level2">
+<h2>Business case: comparing product categories</h2>
+<p>A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer.</p>
 </section>
 <section id="charts-for-categorical-data-bar-and-pie" class="slide level2">
 <h2>Charts for categorical data: bar and pie</h2>
+<ul>
+<li><strong>Bar chart:</strong> bar length is proportional to the count; best for comparing categories.</li>
+<li><strong>Pie chart:</strong> slices show shares of a whole; similar slices are hard to compare, so give the table too.</li>
+</ul>
+</section>
+<section id="r-charts-for-categorical-data-bar-and-pie" class="slide level2">
+<h2>R: Charts for categorical data: bar and pie</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
 <span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(country_counts, <span class="at">col =</span> <span class="st">"#356B8C"</span>, <span class="at">ylab =</span> <span class="st">"Number of students"</span>, <span class="at">main =</span> <span class="st">"Bar chart"</span>)</span>
 <span id="cb11-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">pie</span>(country_counts, <span class="at">main =</span> <span class="st">"Pie chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"><ul>
-<li><strong>Bar chart:</strong> bar length is proportional to the count; best for comparing categories.</li>
-<li><strong>Pie chart:</strong> slices show shares of a whole; similar slices are hard to compare, so give the table too.</li>
-</ul>
-</section>
+<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
 <section id="pareto-chart" class="slide level2">
 <h2>Pareto chart</h2>
 <p>A <strong>Pareto chart</strong> sorts the bars from largest to smallest and adds a line for the <strong>cumulative percentage</strong>. It shows which few categories account for most of the total.</p>
-<div class="columns">
-<div class="column" style="width:48%;">
+<p>Italy, Other and UK: about <strong>89%</strong> of the students.</p>
+</section>
+<section id="r-pareto-chart" class="slide level2">
+<h2>R: Pareto chart</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">sort</span>(country_counts,</span>
 <span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>               <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
@@ -585,44 +565,50 @@
   33.9   66.6   88.9   96.0  100.0 </code></pre>
 </div>
 </div>
-<p>Italy, Other and UK: about <strong>89%</strong> of the students.</p>
-</div><div class="column" style="width:52%;">
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center" width="576"></p>
-</figure>
-</div>
-</div>
-</div>
-</div></div>
-</section>
+
+<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center r-stretch" width="576"></section>
 <section id="side-by-side-bar-chart-two-categorical-variables" class="slide level2">
 <h2>Side-by-side bar chart: two categorical variables</h2>
+<ul>
+<li>Within each country, one bar per gender: easy to compare the two groups.</li>
+<li>Bar heights are counts, so a larger country has taller bars overall.</li>
+</ul>
+</section>
+<section id="r-side-by-side-bar-chart-two-categorical-variables" class="slide level2">
+<h2>R: Side-by-side bar chart: two categorical variables</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(students<span class="sc">$</span>gender, students<span class="sc">$</span>country), <span class="at">beside =</span> <span class="cn">TRUE</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1700</span>),</span>
 <span id="cb15-2"><a aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#356B8C"</span>, <span class="st">"#C47735"</span>), <span class="at">ylab =</span> <span class="st">"Number of students"</span>,</span>
 <span id="cb15-3"><a aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.text =</span> <span class="cn">TRUE</span>, <span class="at">args.legend =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="st">"top"</span>, <span class="at">horiz =</span> <span class="cn">TRUE</span>, <span class="at">bty =</span> <span class="st">"n"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center r-stretch" width="864"><ul>
-<li>Within each country, one bar per gender: easy to compare the two groups.</li>
-<li>Bar heights are counts, so a larger country has taller bars overall.</li>
-</ul>
-</section>
+<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center r-stretch" width="864"></section>
 <section id="line-chart-change-over-time" class="slide level2">
 <h2>Line chart: change over time</h2>
 <p>A <strong>line chart</strong> joins observations <strong>in time order</strong>. Time goes on the horizontal axis.</p>
+<p>Monthly airline passengers, 1949–1960 (R’s built-in <code>AirPassengers</code>): an upward trend with a peak every summer. Never join unordered categories with a line.</p>
+</section>
+<section id="r-line-chart-change-over-time" class="slide level2">
+<h2>R: Line chart: change over time</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(AirPassengers, <span class="at">type =</span> <span class="st">"o"</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">0.4</span>, <span class="at">col =</span> <span class="st">"#595959"</span>,</span>
 <span id="cb16-2"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Year"</span>, <span class="at">ylab =</span> <span class="st">"Passengers (thousands)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" width="864"><p>Monthly airline passengers, 1949–1960 (R’s built-in <code>AirPassengers</code>): an upward trend with a peak every summer. Never join unordered categories with a line.</p>
+<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" width="864"></section>
+<section id="business-case-the-shape-of-order-line-sales" class="slide level2">
+<h2>Business case: the shape of order-line sales</h2>
+<p>An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set.</p>
 </section>
 <section id="charts-for-numerical-data-dot-plot-and-histogram" class="slide level2">
 <h2>Charts for numerical data: dot plot and histogram</h2>
+<ul>
+<li><strong>Dot plot:</strong> one dot per observation; good for small datasets.</li>
+<li><strong>Histogram:</strong> groups values into <strong>bins</strong> and shows the count in each; works for any size.</li>
+</ul>
+</section>
+<section id="r-charts-for-numerical-data-dot-plot-and-histogram" class="slide level2">
+<h2>R: Charts for numerical data: dot plot and histogram</h2>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
 <span id="cb17-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(<span class="fu">head</span>(students<span class="sc">$</span>age, <span class="dv">30</span>), <span class="at">method =</span> <span class="st">"stack"</span>, <span class="at">offset =</span> <span class="fl">0.7</span>, <span class="at">pch =</span> <span class="dv">16</span>,</span>
@@ -631,43 +617,23 @@
 <span id="cb17-5"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Age (years)"</span>, <span class="at">main =</span> <span class="st">"Histogram: all 8,239 ages"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"><ul>
-<li><strong>Dot plot:</strong> one dot per observation; good for small datasets.</li>
-<li><strong>Histogram:</strong> groups values into <strong>bins</strong> and shows the count in each; works for any size.</li>
-</ul>
-</section>
+<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
 <section id="reading-a-histogram-shape" class="slide level2">
 <h2>Reading a histogram: shape</h2>
 <p>A histogram shows the <strong>shape, centre, spread</strong> and any <strong>unusual values</strong> of a numerical variable.</p>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><img data-src="../assets/descriptive-statistics/slide-30-graphic-02.png" style="width:100.0%" alt="Unimodal, bimodal and multimodal histograms"></p>
-</div><div class="column" style="width:50%;">
-<p><img data-src="../assets/descriptive-statistics/slide-31-graphic-02.png" style="width:100.0%" alt="Symmetric, positively skewed and negatively skewed histograms"></p>
-</div></div>
+<p><img data-src="../assets/descriptive-statistics/slide-30-graphic-02.png" style="width:100.0%" alt="Unimodal, bimodal and multimodal histograms"> ::: ::: {.column width=“50%”} <img data-src="../assets/descriptive-statistics/slide-31-graphic-02.png" style="width:100.0%" alt="Symmetric, positively skewed and negatively skewed histograms"></p>
 <ul>
 <li><strong>Modes:</strong> one peak (unimodal), two (bimodal) or more (multimodal).</li>
 <li><strong>Skewness:</strong> a long tail to the right (positive) or to the left (negative). The student ages are <strong>right-skewed</strong>.</li>
 <li><strong>Outliers:</strong> values far from the rest. Investigate them; do not delete them automatically.</li>
 </ul>
 </section>
+<section id="business-case-discount-and-sales" class="slide level2">
+<h2>Business case: discount and sales</h2>
+<p>An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change.</p>
+</section>
 <section id="scatter-plot-two-numerical-variables" class="slide level2">
 <h2>Scatter plot: two numerical variables</h2>
-<div class="columns">
-<div class="column" style="width:58%;">
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(students<span class="sc">$</span>height, students<span class="sc">$</span>weight,</span>
-<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#356B8C55"</span>,</span>
-<span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Height (cm)"</span>, <span class="at">ylab =</span> <span class="st">"Weight (kg)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center" width="576"></p>
-</figure>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:42%;">
 <p>Each point is one student: height across, weight up.</p>
 <p>Look for:</p>
 <ul>
@@ -678,8 +644,16 @@
 </ul>
 <p>Taller students tend to weigh more: a strong <strong>positive</strong> relationship, slightly curved.</p>
 <p>An association does not prove that one variable causes the other.</p>
-</div></div>
 </section>
+<section id="r-scatter-plot-two-numerical-variables" class="slide level2">
+<h2>R: Scatter plot: two numerical variables</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(students<span class="sc">$</span>height, students<span class="sc">$</span>weight,</span>
+<span id="cb18-2"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#356B8C55"</span>,</span>
+<span id="cb18-3"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Height (cm)"</span>, <span class="at">ylab =</span> <span class="st">"Weight (kg)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="02-1-data-tables-and-charts_files/figure-revealjs/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center r-stretch" width="576"></section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <table class="caption-top">
