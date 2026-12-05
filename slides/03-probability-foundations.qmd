@@ -40,11 +40,12 @@ knitr:
 | **Subjective** | personal judgement | a manager thinks a product has a 0.6 chance of success |
 
 This lesson mostly uses the **empirical** approach: $P=\dfrac{X}{T}=\dfrac{\text{ways the event occurs}}{\text{total outcomes}}$.
-
 ## Sample space and events
 
 **Random experiment:** select **one household at random** from 1,000 surveyed households.
 
+:::: {.columns}
+::: {.column width="52%"}
 - **Outcome:** one possible result (one household).
 - **Sample space:** the set of all possible outcomes (the 1,000 households). 1,000 is the *sample size*.
 - **Event:** a subset of the sample space, e.g. the 250 households that planned to purchase.
@@ -60,7 +61,8 @@ This lesson mostly uses the **empirical** approach: $P=\dfrac{X}{T}=\dfrac{\text
 | **Total** | **300** | **700** | **1,000** |
 
 Events: **planned** = planned to purchase, **purchased** = actually purchased.
-
+:::
+::::
 ## Marginal, joint and "or"
 
 - **Marginal (simple):** one event, read from a table margin.
@@ -75,7 +77,6 @@ Events: **planned** = planned to purchase, **purchased** = actually purchased.
 
 - **Mutually exclusive:** cannot both occur (“planned” and “not planned”).
 - **Collectively exhaustive:** one of them must occur (“planned” and “not planned” again).
-
 ## Conditional probability and independence
 
 **Conditional probability:** the chance of *purchased* given *planned*. Keep only the 250 planners.
@@ -91,12 +92,10 @@ $$P(\text{purchased}\mid\text{planned})=\frac{P(\text{planned and purchased})}{P
 - **Independent** events: $P(\text{purchased}\mid\text{planned})=P(\text{purchased})$. Here $0.80\neq0.30$, so planning and buying are **dependent**.
 - **General rule:** $P(\text{planned and purchased})=P(\text{planned})\,P(\text{purchased}\mid\text{planned})$.
 - Only for independent events does it become $P(\text{planned})\,P(\text{purchased})$.
-
 ## Try it in R: the TV survey
 
 
 `matrix()` stores the table; `sum(survey["yes", ])` adds a row, `sum(survey[, "yes"])` adds a column.
-
 
 ## R: Try it in R: the TV survey
 
@@ -122,7 +121,6 @@ A **random variable** records the numerical result of a random process. Its valu
 | Probability of one exact value | can be positive | always 0 |
 | Probabilities come from | adding values | area under a curve |
 | Examples | mortgages approved per week, defective items | height, delivery time, weight |
-
 ## Probability distributions
 
 A **probability distribution** lists every possible value of a random variable with its probability.
@@ -137,7 +135,6 @@ A **probability distribution** lists every possible value of a random variable w
 
 - Expected value (mean): $E(X)=\mu=\sum x\,P(x)$, a probability-weighted average.
 - Variance: $\sigma^2=\sum (x-\mu)^2P(x)$; standard deviation $\sigma=\sqrt{\sigma^2}$.
-
 ## Example: mortgages approved per week
 
 $X$ = number of home mortgages approved per week at a bank branch (textbook Table 5.1).
@@ -150,7 +147,6 @@ $X$ = number of home mortgages approved per week at a bank branch (textbook Tabl
 - $P(X\le2)=0.10+0.10+0.20=0.40$
 - $E(X)=2.8$ approvals per week (long-run average)
 - $\sigma=\sqrt{2.46}\approx1.57$
-
 
 ## R: Example: mortgages approved per week
 
@@ -176,19 +172,17 @@ c(total       = sum(p),
 | Exponential | continuous | waiting time until the next event | time between ATM customers | `pexp` |
 | Normal | continuous | bell-shaped measurements | exam scores, heights | `pnorm` |
 
-R uses the same four prefixes for each distribution: **`d`** gives a probability for a discrete model or a density for a continuous model; **`p`** gives a cumulative probability; **`q`** finds a quantile; and **`r`** generates random values. Set `lower.tail = FALSE` in a `p` function to get the probability above the cutoff.
-
+In R: **`d…`** gives $P(X=x)$ for discrete models (the density for continuous ones); **`p…`** gives $P(X\le x)$; add `lower.tail = FALSE` for $P(X>x)$.
 ## Business case: an equally likely store draw
 
 A retailer draws one of six numbered branch cards to assign a mystery-shopper visit. Assuming a fair draw, find the chance of selecting one named branch and the long-run average branch number. This is an illustrative design, not observed store data.
-
 ## Discrete uniform distribution
 
 Every whole number from $a$ to $b$ is equally likely.
 
 - **PMF:** $P(X=x)=\dfrac{1}{b-a+1}$ for integers $a\le x\le b$.
 - **CDF:** $F(x)=P(X\le x)=\dfrac{\min(\max(\lfloor x\rfloor-a+1,0),b-a+1)}{b-a+1}$.
-- **Mean:** $E(X)=\dfrac{a+b}{2}$. **Variance:** $\operatorname{Var}(X)=\dfrac{(b-a+1)^2-1}{12}$.
+- **Mean:** $E(X)=\dfrac{a+b}{2}$. **Variance:** $\operatorname{Var}(X)=\dfrac{(b-a+1)^2-1}{12}$.$
 
 **Fair die** ($a=1$, $b=6$):
 
@@ -196,7 +190,6 @@ Every whole number from $a$ to $b$ is equally likely.
 - $P(\text{even})=3/6=0.5$
 - $P(2\le X\le5)=4/6\approx0.667$
 - $E(X)=3.5$
-
 
 ## R: Discrete uniform distribution
 
@@ -212,7 +205,6 @@ c(three       = p[3],
 ## Business case: defective cars in a monthly batch
 
 A factory reports a 2% defect chance per car. For 80 cars, management asks for the chance of exactly two defects, fewer than two, more than two, or none. The calculation assumes independent cars with the same defect probability.
-
 ## Binomial distribution
 
 Counts the **successes in $n$ independent trials**, each with the same success probability $p$.
@@ -224,7 +216,6 @@ $$E(X)=np,\qquad \operatorname{Var}(X)=np(1-p).$$
 - $n$ = number of trials, $p$ = success probability on each trial.
 - $\binom{n}{x}$ ("$n$ choose $x$") counts the ways to place $x$ successes among $n$ trials.
 - **Example:** 10 fair coin tosses, exactly 2 heads: $\binom{10}{2}(0.5)^{10}=45/1024\approx0.044$.
-
 ## Why the combination term?
 
 Toss a fair coin three times. Each of the 8 sequences has probability $1/8$.
@@ -232,30 +223,31 @@ Toss a fair coin three times. Each of the 8 sequences has probability $1/8$.
 ![](../assets/inferential-statistics/binomial-three-toss-arrangements.svg){height="380" fig-align="center" fig-alt="Eight equally likely three-toss sequences grouped by number of heads; HHT, HTH and THH give exactly two heads"}
 
 $\binom{3}{2}=3$ sequences, so $P(X=2)=3\times\frac{1}{8}=\frac{3}{8}$.
-
 ## Binomial in R: defective cars
 
 A factory's defect rate is 2%, and it makes 80 cars a month ($n=80$, $p=0.02$, $E(X)=1.6$).
 
 "Less than 2" means $X\le1$, so we use `pbinom(1, ...)`.
 
-
-## R: Binomial in R: defective cars
+## R: Binomial in R: defective cars (1)
 
 ```{r}
 n <- 80      # cars (trials)
 p <- 0.02    # defect probability
 
-c(exactly_2   = dbinom(x = 2, size = n, prob = p),
-  less_than_2 = pbinom(q = 1, size = n, prob = p),
-  more_than_2 = pbinom(q = 2, size = n, prob = p, lower.tail = FALSE),
-  none        = dbinom(x = 0, size = n, prob = p))
+c(exactly_2   = dbinom(2, n, p),
+  less_than_2 = pbinom(1, n, p),
+  more_than_2 = pbinom(2, n, p, lower.tail = FALSE),
+  none        = dbinom(0, n, p))
 ```
+
+
+## R: Binomial in R: defective cars (2)
 
 ```{r}
 #| fig-width: 5
 #| fig-height: 3.8
-barplot(dbinom(x = 0:8, size = n, prob = p),
+barplot(dbinom(0:8, n, p),
         names.arg = 0:8,
         col = "#7a1f3d",
         xlab = "Defective cars")
@@ -264,7 +256,6 @@ barplot(dbinom(x = 0:8, size = n, prob = p),
 ## Business case: call-centre capacity
 
 A call centre averages 1,000 calls per hour and can handle 1,100. Estimate the chance calls exceed capacity in an hour, assuming a stable rate and independent arrivals.
-
 ## Poisson distribution
 
 Counts **events in a fixed interval** of time or space. One parameter, $\lambda$, the average count.
@@ -280,19 +271,19 @@ Assumes events are independent and occur at a constant rate.
 
 About 0.1%: exceeding capacity in a given hour is rare under this model.
 
-
 ## R: Poisson distribution
 
 ```{r}
-ppois(q = 1100, lambda = 1000, lower.tail = FALSE)   # P(X > 1100)
+ppois(1100, lambda = 1000, lower.tail = FALSE)   # P(X > 1100)
 ```
 
 ## Business case: delivery arrival window
 
 A retailer plans for deliveries between 8 AM and noon. Under a uniform planning model, estimate the chance of arrival before 9 AM. Equal chances across equal-length intervals are a model assumption to assess against data.
-
 ## Continuous uniform distribution
 
+:::: {.columns}
+::: {.column width="45%"}
 Every value in the interval $[a,b]$ is equally likely.
 
 - **PDF:** $f(x)=\dfrac{1}{b-a}$ for $a\le x\le b$. **CDF:** $F(x)=0$ below $a$, $(x-a)/(b-a)$ on $[a,b]$, and 1 above $b$.
@@ -306,21 +297,20 @@ Every value in the interval $[a,b]$ is equally likely.
 :::
 ::: {.column width="55%"}
 $P(X>10.1)=1-P(X\le10.1)$, the complement rule.
-
+:::
+::::
 
 ## R: Continuous uniform distribution
 
 ```{r}
 # punif(q, min, max) gives P(X <= q)
-c(before_9   = punif(q = 9, min = 8, max = 12),
-  above_10.1 = punif(q = 10.1, min = 9.8, max = 10.2,
-                     lower.tail = FALSE))
+c(before_9   = punif(9, 8, 12),
+  above_10.1 = 1 - punif(10.1, 9.8, 10.2))
 ```
 
 ## Business case: time between ATM customers
 
 A bank averages 20 ATM customers per hour and wants to plan around the wait for the next arrival. Under a constant-rate model, estimate the chance a customer arrives within six minutes. Check this rate assumption against arrival data.
-
 ## Exponential distribution
 
 The **waiting time until the next event**, when events occur independently at a constant rate $\lambda$ (textbook Section 6.4).
@@ -334,14 +324,13 @@ The **waiting time until the next event**, when events occur independently at a 
 
 $1-e^{-20(0.1)}=1-0.1353=0.8647$
 
-
 ## R: Exponential distribution
 
 ```{r}
 #| fig-width: 5.5
 #| fig-height: 2.8
-pexp(q = 0.1, rate = 20)   # P(X <= 0.1 hour)
-curve(dexp(x = x, rate = 20), from = 0, to = 0.3,
+pexp(0.1, rate = 20)   # P(X <= 0.1 hour)
+curve(dexp(x, rate = 20), from = 0, to = 0.3,
       lwd = 2, col = "#7a1f3d",
       xlab = "Hours until next customer",
       ylab = "Density")
@@ -350,9 +339,10 @@ curve(dexp(x = x, rate = 20), from = 0, to = 0.3,
 ## Business case: exam-score planning
 
 A course team models exam scores with mean 70 and standard deviation 6 to estimate the share exceeding a threshold. This is a model scenario; check the observed score shape and sampling conditions before interpreting probabilities as actual course results.
-
 ## The normal distribution
 
+:::: {.columns}
+::: {.column width="55%"}
 The most widely used distribution in statistics (Gaussian, bell curve).
 
 - Symmetric and bell-shaped; mean = median = mode.
@@ -367,7 +357,8 @@ The most widely used distribution in statistics (Gaussian, bell curve).
 :::
 ::: {.column width="45%"}
 ![](../assets/inferential-statistics/part-01-slide-25-graphic-01.png){width="100%" fig-alt="Normal curve with 68%, 95% and 99.7% of the area within one, two and three standard deviations of the mean"}
-
+:::
+::::
 ## Empirical rule example
 
 A class of 280 students has exam mean 74 and standard deviation 8.
@@ -377,7 +368,6 @@ A class of 280 students has exam mean 74 and standard deviation 8.
 
 
 These are approximate expected counts from the normal model, not observed totals.
-
 
 ## R: Empirical rule example
 
@@ -398,7 +388,6 @@ The number of standard deviations a value lies above (positive) or below (negati
 
 Relative to each class, he did better in Python ($z=2$) than in Database ($z=1$).
 
-
 ## R: The z-score
 
 ```{r}
@@ -412,11 +401,12 @@ c(Python = (90 - 70) / 10, Database = (90 - 80) / 10)
 - The **z-table** gives the area to the left of $z$, that is $P(Z\le z)$.
 
 ![](../assets/inferential-statistics/part-01-slide-35-graphic-02.png){height="330" fig-align="center" fig-alt="Part of the standard normal z-table for positive z values"}
-
 ## Normal probabilities: table and R
 
 Exam scores are normal with mean 70 and SD 6. What is $P(\text{score}>75)$?
 
+:::: {.columns}
+::: {.column width="42%"}
 **With the z-table**
 
 1. $z=\dfrac{75-70}{6}=0.83$
@@ -429,40 +419,40 @@ Exam scores are normal with mean 70 and SD 6. What is $P(\text{score}>75)$?
 
 
 A score above 90 is very rare: about 0.04%.
+:::
+::::
 
 R gives the exact area; the table result differs slightly because $z$ is rounded to 0.83.
-
-
-## Four R functions for a normal distribution
-
-Let exam scores follow a normal model with mean 70 and standard deviation 6. R's function prefixes distinguish density, cumulative probability, quantile and random-value questions.
-
-| Function | What it returns | Question here |
-|:--|:--|:--|
-| `dnorm()` | Density at a value | What is the curve's height at 75? |
-| `pnorm()` | Cumulative probability | What share scores at or below 75? |
-| `qnorm()` | Quantile | What score marks the 95th percentile? |
-| `rnorm()` | Random values | What scores might a random sample produce? |
-
-
-`dnorm()` returns a **density**, not the probability of an exact score. `pnorm()` returns the area to the left of 75. `qnorm()` returns the score with 95% of the model below it. `rnorm()` generates five example scores.
-
-
-## R: Four R functions for a normal distribution
-
-```{r}
-set.seed(307312)  # make the simulated values repeatable
-c(density_at_75 = dnorm(x = 75, mean = 70, sd = 6),
-  probability_at_or_below_75 = pnorm(q = 75, mean = 70, sd = 6),
-  percentile_95 = qnorm(p = 0.95, mean = 70, sd = 6))
-rnorm(n = 5, mean = 70, sd = 6)
-```
 
 ## R: Normal probabilities: table and R
 
 ```{r}
-pnorm(q = 75, mean = 70, sd = 6, lower.tail = FALSE)
-pnorm(q = 90, mean = 70, sd = 6, lower.tail = FALSE)
+pnorm(75, mean = 70, sd = 6, lower.tail = FALSE)
+pnorm(90, mean = 70, sd = 6, lower.tail = FALSE)
+```
+
+## Four R functions for a normal distribution
+
+Let exam scores follow a normal model with mean 70 and standard deviation 6. The R prefixes distinguish four questions.
+
+| Function | What it returns | Question here |
+|:--|:--|:--|
+| `dnorm()` | Density at a value | What is the curve height at 75? |
+| `pnorm()` | Cumulative probability | What share is at or below 75? |
+| `qnorm()` | Quantile | What score marks the 95th percentile? |
+| `rnorm()` | Random values | What scores might a sample produce? |
+
+
+`dnorm()` returns a density, not the probability of an exact score. `pnorm()` returns area to the left; `qnorm()` returns a score; `rnorm()` generates example values.
+
+## R: Four R functions for a normal distribution
+
+```{r}
+set.seed(307312)
+c(density_at_75 = dnorm(x = 75, mean = 70, sd = 6),
+  probability_at_or_below_75 = pnorm(q = 75, mean = 70, sd = 6),
+  percentile_95 = qnorm(p = 0.95, mean = 70, sd = 6))
+rnorm(n = 5, mean = 70, sd = 6)
 ```
 
 ## Summary
