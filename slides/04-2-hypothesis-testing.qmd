@@ -29,6 +29,7 @@ knitr:
 ## Business case: did a store display change weekly sales?
 
 Stores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets.
+
 ## What is hypothesis testing?
 
 A method that uses **sample data** to decide whether there is enough evidence for a claim about a **population**.
@@ -42,6 +43,7 @@ A method that uses **sample data** to decide whether there is enough evidence fo
 - Is customer satisfaction different between two branches?
 
 The answer is never "proven"; it is "the data give enough evidence" or "they do not".
+
 ## Null and alternative hypotheses
 
 A company claims its average delivery time is **3 days**.
@@ -54,6 +56,7 @@ A company claims its average delivery time is **3 days**.
 - $H_0$ is the **baseline**. The burden of proof is on $H_a$.
 - We either **reject** $H_0$ or **fail to reject** it. We never "accept" $H_0$.
 - *Why?* To show "all students live in Amman" we would need to check everyone; one student who lives elsewhere is enough to reject it.
+
 ## Key concepts
 
 - **Significance level $\alpha$:** the risk we accept of rejecting a true $H_0$. Usually 0.05 or 0.01, chosen **before** collecting data.
@@ -75,6 +78,7 @@ A company claims its average delivery time is **3 days**.
 6. Interpret the result in context.
 :::
 ::::
+
 ## Critical value or p-value?
 
 Both approaches always give the **same decision**.
@@ -107,6 +111,7 @@ qt(0.975, df = 39)    # two-tailed critical value at alpha = 0.05
 - **Type II:** it misses a drug that really works, losing revenue and a useful product.
 
 Lowering $\alpha$ reduces Type I errors but makes Type II errors more likely, unless the sample is larger.
+
 ## Choosing the right test
 
 | Question | Data | Test | R |
@@ -120,9 +125,11 @@ Lowering $\alpha$ reduces Type I errors but makes Type II errors more likely, un
 | Do three or more groups differ in mean? | one numerical, one grouping variable | ANOVA | `aov(y ~ group)` |
 
 We use $t$ tests because the population SD is almost never known.
+
 ## Business case: checking a target average
 
 A quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction.
+
 ## One-sample $t$ test, two tails
 
 A logistics company believes its mean delivery time is **3 days**. A sample of 40 deliveries gives $\bar{x}=3.4$ days, $s=1.37$. Test at $\alpha=0.05$.
@@ -173,6 +180,7 @@ pt(t_stat, df = 29, lower.tail = FALSE)   # p-value
 ## Business case: comparing two independent groups
 
 A team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design.
+
 ## Two-sample $t$ tests
 
 | Design | Example | R |
@@ -182,6 +190,7 @@ A team compares a numeric outcome across two independently assigned groups. Welc
 | **Independent, unequal variances** (Welch) | salaries in two majors | `t.test(x, y)` (Welch is R's default) |
 
 $H_0$: the two population means are equal (or the mean difference is 0).
+
 ## Paired $t$ test: online tutorial
 
 Did students who took an online tutorial score higher on the second exam than the first? $H_a$: mean of (score2 − score1) $>0$.
@@ -228,6 +237,7 @@ t.test(majors$political_science, majors$social_science,
 ## Business case: checking a satisfaction benchmark
 
 A service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected.
+
 ## Testing proportions
 
 A **proportion** is the share of a population with a trait: satisfied customers, defective items, conversions.
@@ -239,6 +249,7 @@ A **proportion** is the share of a population with a trait: satisfied customers,
 $$z=\frac{\hat{p}-p_0}{\sqrt{p_0(1-p_0)/n}}$$
 
 where $\hat{p}$ is the sample proportion and $p_0$ the value in $H_0$.
+
 ## One-sample proportion test
 
 A company claims **75%** of customers are satisfied. In a sample of 200, **140** are satisfied ($\hat{p}=0.70$).
@@ -272,6 +283,7 @@ prop.test(c(65, 50), c(100, 100), alternative = "greater", correct = FALSE)
 ## Business case: product preference across age groups
 
 A retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference.
+
 ## Chi-square test of independence
 
 Are two **categorical** variables related? Example: is product preference linked to age group?
@@ -283,6 +295,7 @@ Are two **categorical** variables related? Example: is product preference linked
 4. A large $\chi^2$ (small p-value) means the observed counts are far from independence.
 
 $H_0$: the variables are **independent** (no association). $\quad H_a$: they are **associated**.
+
 ## Chi-square example: beverages and age
 
 **Observed counts** (200 customers)
@@ -311,6 +324,7 @@ test
 ## Business case: comparing several teaching methods
 
 A training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences.
+
 ## One-way ANOVA
 
 Compares the **means of three or more** independent groups.
@@ -322,6 +336,7 @@ $H_0$: all group means are equal. $\quad H_a$: at least one mean is different.
 - $$F=\frac{MSB}{MSW}=\frac{SSB/(k-1)}{SSW/(N-k)}$$ where $k$ = number of groups and $N$ = total observations.
 - A large $F$ (small p-value) means the groups differ more than chance would explain.
 - If significant, a **post hoc** test (e.g. Tukey's HSD, `TukeyHSD()`) shows *which* groups differ.
+
 ## ANOVA example: teaching methods
 
 Students were randomly assigned to teaching method A, B or C. Do mean test scores differ?

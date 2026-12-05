@@ -39,6 +39,7 @@ knitr:
 - **Sample:** the subset of the population that we actually observe.
 
 **This part:** descriptive statistics. Inference comes in Parts 3 and 4.
+
 ## Types of data and levels of measurement
 
 :::: {.columns}
@@ -66,6 +67,7 @@ Car brand; yes/no answers.
 - which **chart** fits (bar chart for categories, histogram for numbers);
 - which **summary** makes sense (no mean of countries; ratios such as "twice as tall" only on a ratio scale);
 - which **test** to use later (chi-square for categories, t-test or ANOVA for numbers).
+
 ## Collecting data
 
 **Before summarising data, ask how they were obtained.**
@@ -81,6 +83,7 @@ Car brand; yes/no answers.
 | **Designed experiment** | whether an intervention **causes** a change | needs controlled, ethical random assignment |
 
 Only a randomised experiment supports cause-and-effect claims; an association in routine data does not.
+
 ## Census, sample and sampling methods
 
 - **Census:** data from every unit. **Sample:** a selected subset. **Sampling frame:** the list we select from.
@@ -95,6 +98,7 @@ Only a randomised experiment supports cause-and-effect claims; an association in
 | Nonprobability | convenience, volunteers, experts | useful for pilots; not representative |
 
 **Probability samples** give every unit a known chance of selection. A large opt-in sample is still not a probability sample.
+
 ## Four sources of survey error
 
 | Error | Question to ask | Bank example |
@@ -106,9 +110,11 @@ Only a randomised experiment supports cause-and-effect claims; an association in
 
 - Coverage, nonresponse and measurement errors are **non-sampling errors**: they affect a census too.
 - Fix them with a good frame, reminders and alternative modes, neutral questions and a **pilot** before launch.
+
 ## Business case: a retailer’s sales records
 
 A manager begins with fictitious Superstore order-line records and asks which product categories appear most often. Clarify whether the unit is a line, an order or a customer before building a table.
+
 ## The student dataset
 
 8,239 records of students: **gender, age, height, weight, country, major**.
@@ -174,6 +180,7 @@ addmargins(major_gender)    # adds row and column totals
 ## Business case: comparing product categories
 
 A retail team wants to compare the category mix in its order-line records. A bar chart makes category counts easier to compare; the records are fictitious and do not represent a real retailer.
+
 ## Charts for categorical data: bar and pie
 
 
@@ -276,6 +283,7 @@ plot(AirPassengers, type = "o", pch = 16, cex = 0.4, col = "#595959",
 ## Business case: the shape of order-line sales
 
 An analyst wants to see the distribution of sales values across order lines. A dot plot shows individual values for a small set; a histogram summarizes shape and frequency for a larger set.
+
 ## Charts for numerical data: dot plot and histogram
 
 
@@ -310,9 +318,11 @@ A histogram shows the **shape, centre, spread** and any **unusual values** of a 
 - **Modes:** one peak (unimodal), two (bimodal) or more (multimodal).
 - **Skewness:** a long tail to the right (positive) or to the left (negative). The student ages are **right-skewed**.
 - **Outliers:** values far from the rest. Investigate them; do not delete them automatically.
+
 ## Business case: discount and sales
 
 An analyst checks whether discount and sales are associated across order lines. This is observational data, so a pattern does not show that changing a discount causes sales to change.
+
 ## Scatter plot: two numerical variables
 
 Each point is one student: height across, weight up.

@@ -29,6 +29,7 @@ knitr:
 ## Business case: summarizing order-line sales
 
 A retailer needs a typical sales value and a measure of variation before comparing product groups. The unit is an order line; counts and summaries should not be described as orders or customers.
+
 ## Numerical measures
 
 Numbers that summarise the main features of a dataset.
@@ -63,6 +64,7 @@ students <- read.csv("data/descriptive-statistics/students.csv")
 - Mean = 113 / 7 = **\$16.14**, although most values are about \$3.
 - Sorted: 1, 1, 2, **3**, 3, 3, 100, so the median = **\$3**. Mode = **\$3**.
 - One extreme value pulls the mean; the median stays put.
+
 ## Central location in R
 
 
@@ -93,6 +95,7 @@ Five datasets with the **same mean** but very different values:
 
 - **Range** = maximum − minimum: the simplest measure of dispersion.
 - It uses only two values, so one outlier changes it: for \$1, \$2, \$3, \$3, \$3, \$1, \$100 the range is \$99.
+
 ## MAD, variance and standard deviation
 
 Measure how far **all** observations are from the mean. Plain deviations $x_i-\bar{x}$ always sum to 0, so we remove the signs:
@@ -116,6 +119,7 @@ Squaring gives large distances more weight.
 
 - The variance is in **squared units**; the standard deviation is back in the **original units**.
 - Population versions divide by $N$ and use $\mu$ and $\sigma$. The sample uses $n-1$ so that $s^2$ is an unbiased estimate of $\sigma^2$.
+
 ## Dispersion in R
 
 
@@ -157,6 +161,7 @@ round(c(CV_DS1 = sd(DS1) / mean(DS1),
 ## Business case: discount and sales moving together
 
 An analyst measures whether discount and sales vary together across fictitious Superstore lines. Covariance depends on measurement units and association does not establish a causal discount effect.
+
 ## Covariance
 
 Do two numerical variables move together **linearly**?
@@ -209,6 +214,7 @@ cor(students$height, students$age)
 ## Business case: an uneven sales distribution
 
 A manager checks whether a small number of unusually large order-line values create a long right tail. Shape measures summarize the distribution; they do not identify the cause of extreme values.
+
 ## Skewness
 
 :::: {.columns}
@@ -243,6 +249,7 @@ hist(students$age, breaks = 40,
 ## Business case: comparing sales thresholds
 
 A team wants a threshold that separates a chosen share of order-line sales from the rest. Percentiles and quartiles describe positions in the observed data; they do not imply a service target unless the business sets one.
+
 ## Percentiles and quartiles
 
 - The **$p$th percentile** is the value below which $p$% of the data fall. A score at the 80th percentile beats 80% of the scores.
@@ -263,6 +270,7 @@ quantile(students$height, probs = c(0.25, 0.50, 0.75))
 ## Business case: comparing groups of order lines
 
 A manager compares order-line sales across product groups using medians, quartiles and potential outliers. Group sizes and the order-line unit should accompany the visual comparison.
+
 ## Boxplots
 
 A **boxplot** (box-and-whisker plot) displays a distribution with its **five-number summary**: minimum, $Q_1$, median, $Q_3$, maximum.
@@ -273,6 +281,7 @@ A **boxplot** (box-and-whisker plot) displays a distribution with its **five-num
 - The **whiskers** reach the most extreme values within 1.5 IQR of the box.
 - Points beyond the whiskers are **potential outliers**.
 - A median off-centre in the box, or one long whisker, signals **skewness**.
+
 ## Comparing groups with boxplots
 
 
@@ -340,6 +349,7 @@ sum(students$age < fences["lower"] | students$age > fences["upper"])
 Always **document** what you did and why.
 :::
 ::::
+
 ## Summary
 
 | Purpose | Measures | R |

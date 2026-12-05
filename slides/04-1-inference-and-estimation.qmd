@@ -29,6 +29,7 @@ knitr:
 ## Business case: estimating from sampled orders
 
 A retailer wants to estimate an average from a finite set of recorded orders. A sample can differ from the full frame, so the sampling design and target population come before the confidence interval.
+
 ## Statistical inference
 
 **Inferential statistics** draws conclusions about a **population** from a **sample**.
@@ -48,6 +49,7 @@ A retailer wants to estimate an average from a finite set of recorded orders. A 
 ![](../assets/inferential-statistics/part-01-slide-03-graphic-02.png){width="100%" fig-alt="A sample is drawn from the population; inferential statistics reasons from the sample back to the population"}
 :::
 ::::
+
 ## Sampling distribution and standard error
 
 A statistic changes from sample to sample. Its **sampling distribution** is the distribution of its values over repeated random samples of the same size $n$.
@@ -62,6 +64,7 @@ A statistic changes from sample to sample. Its **sampling distribution** is the 
 | Gets smaller with larger $n$? | no | yes, as $1/\sqrt{n}$ |
 
 **Sample size vs repetitions:** $n$ is the number of observations in *one* sample. Repeating the sampling many times only shows the sampling distribution more clearly.
+
 ## The Central Limit Theorem
 
 For independent observations with mean $\mu$ and standard deviation $\sigma$:
@@ -72,6 +75,7 @@ For independent observations with mean $\mu$ and standard deviation $\sigma$:
 - There is no universal "large enough" $n$. Strong skewness or extreme values need a larger $n$.
 - If the population is already normal, $\bar{X}$ is exactly normal for every $n$.
 - This is why the normal distribution appears in confidence intervals and tests for means.
+
 ## Try it in R: the CLT
 
 Start with a strongly skewed population and look at sample means for $n = 2$, $10$ and $50$.
@@ -97,6 +101,7 @@ for (n in c(2, 10, 50)) {
 ## Business case: communicating estimate uncertainty
 
 A business team reports a sample average and wants to describe uncertainty around it. The interval reflects repeated-sampling uncertainty under assumptions; one interval is not a guarantee.
+
 ## Point and interval estimates
 
 **Question:** what is the mean weight of all students at the university? We weigh a random sample of 50.
@@ -108,6 +113,7 @@ A business team reports a sample average and wants to describe uncertainty aroun
 ![](../assets/inferential-statistics/part-02-slide-09-graphic-02.png){width="50%" fig-align="center" fig-alt="Normal curve with a 95% confidence interval from the lower limit x-bar minus 1.96 s over root n to the upper limit x-bar plus 1.96 s over root n"}
 
 $$\text{CI} = \text{point estimate} \pm \text{margin of error} = \bar{x} \pm z\,\frac{\sigma}{\sqrt{n}}$$
+
 ## Confidence level and significance level
 
 $$\text{confidence level} = 1-\alpha$$
@@ -122,6 +128,7 @@ $$\text{confidence level} = 1-\alpha$$
 
 - It describes the **method in the long run**, not a 95% chance for one particular interval.
 - Higher confidence means a **wider** interval.
+
 ## Example: confidence interval with $z$
 
 Sample of $n=50$ students, mean weight $\bar{x}=73.16$ kg, population SD $\sigma=8.63$ (treated as known). Find the **90%** CI.
@@ -159,6 +166,7 @@ $$\bar{x} \pm t_{df}\,\frac{s}{\sqrt{n}}$$
 ![](../assets/inferential-statistics/part-02-slide-20-graphic-02.png){width="100%" fig-alt="The t distribution is lower in the centre and has heavier tails than the z distribution"}
 :::
 ::::
+
 ## Example: confidence interval with $t$
 
 Sample of $n=20$ students, $\bar{x}=72.94$ kg, sample SD $s=8.3946$. Find the **90%** CI.

@@ -29,6 +29,7 @@ knitr:
 ## Business case: predicting credit-card spending
 
 A lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here.
+
 ## What is regression?
 
 **Regression analysis** predicts a **dependent variable** $Y$ from one or more **independent variables** $X$, and shows how $Y$ changes when one $X$ changes while the others stay fixed.
@@ -40,6 +41,7 @@ A lender examines spending alongside customer characteristics in an observationa
 | Other types | | logistic, polynomial, ridge, lasso |
 
 **Example used today:** a real-estate company predicts the selling **price** of houses (thousands of dollars) from their **size** (square feet).
+
 ## The regression line
 
 $$\hat{Y}=b_0+b_1X$$
@@ -51,6 +53,7 @@ $$\hat{Y}=b_0+b_1X$$
 **Least squares:** the best-fit line is the one that makes the **sum of squared residuals** as small as possible:
 
 $$\text{minimise}\quad\sum_{i=1}^{n}\left(Y_i-\hat{Y}_i\right)^2$$
+
 ## The house data
 
 | House | Price | Size |
@@ -100,6 +103,7 @@ summary(simple)
 | F-statistic | 68.5, $p=0.000034$ | the model as a whole is significant |
 
 **Fitted line:** $\widehat{\text{price}}=-217.42+0.314\times\text{size}$
+
 ## Evaluating the model and predicting
 
 - **$R^2$ (goodness of fit):** share of the variation in $Y$ explained by the model, from 0 to 1.
@@ -136,6 +140,7 @@ predict(simple, data.frame(size = 1750))
 ## Business case: using several predictors
 
 A lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment.
+
 ## Multiple regression
 
 Add more predictors: bedrooms, age, and location (1 = low, 2 = medium, 3 = high).
@@ -161,6 +166,7 @@ c(R2 = summary(multiple)$r.squared, adj_R2 = summary(multiple)$adj.r.squared)
 | **Constant variance** | residual spread is the same for all fitted values | residuals vs fitted: no funnel shape |
 | **Normal errors** | residuals are roughly normal | normal Q-Q plot: points near the line |
 | **No multicollinearity** | predictors are not highly correlated with each other | variance inflation factor (VIF) below 5 to 10 |
+
 ## Checking the assumptions in R
 
 
