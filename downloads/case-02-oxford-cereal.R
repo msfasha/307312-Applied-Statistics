@@ -1,4 +1,4 @@
-# 307312 Applied Statistics — Extended Case 2 — Oxford Cereal
+# 307312 Applied Statistics for Business — Extended Case 2 — Oxford Cereal
 # Run sections in order from the course root folder containing data/.
 # Download the complete course ZIP for the required CSV files.
 # Explanations and output interpretation are in the matching course notebook.

@@ -1,4 +1,4 @@
-# 307312 Applied Statistics — Practical 2 — Superstore order size
+# 307312 Applied Statistics for Business — Practical 2 — Superstore order size
 # Run sections in order from the course root folder containing data/.
 # Download the complete course ZIP for the required CSV files.
 # Explanations and output interpretation are in the matching course notebook.
