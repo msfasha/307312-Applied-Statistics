@@ -28,7 +28,18 @@ knitr:
 
 ## Business case: Ma'roof Coffee checks its decisions
 
-Ma'roof Coffee collects data every day: delivery times, drink preparation times, branch sales and customer surveys. Hypothesis testing helps the managers decide whether a difference they see is real evidence or could be chance. All Ma'roof numbers on these slides are illustrative teaching data.
+:::: {.columns}
+::: {.column width="45%"}
+Ma'roof Coffee collects data every day: pack weights, delivery times, drink preparation times, branch sales and customer surveys.
+
+Hypothesis testing helps the managers decide whether a difference they see is real evidence or could be chance.
+
+All Ma'roof numbers on these slides are illustrative teaching data.
+:::
+::: {.column width="55%"}
+![](../assets/maroof/quality-check.jpg){width="100%" fig-alt="A Ma'roof quality checker inspects boxes of coffee packs with a checklist and magnifying glass"}
+:::
+::::
 
 ## What is hypothesis testing?
 
