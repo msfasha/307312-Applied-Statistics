@@ -1,85 +1,113 @@
 #!/usr/bin/env python3
-"""Publish the course in one step: the only command needed to release a change.
+"""Publish the course: python3 scripts/publish.py -m "message"
 
-    python3 scripts/publish.py -m "Part 3: add the exponential practice"
-
-From the course folder, on branch main, it:
-
-1. brings main up to date with GitHub (fast-forward only);
-2. exports the newest PowerPoint decks in decks/pptx/ to PDF and copies their R scripts
-   (scripts/deck_sources.py);
-3. builds and checks everything: notebooks, website, lecture-note PDFs, both ZIPs
-   (scripts/build-course.py);
-4. refreshes the README student links;
-5. commits the changed course files and pushes main to GitHub;
-6. deploys the website and attaches the student downloads to the GitHub Release
-   (scripts/publish-course.py), then checks the live files (scripts/verify-live-course.py).
-
-Untracked files are never added automatically; the script lists them so you can decide.
-Use --no-deploy to stop after the push.
+1. Exports each Material/*.pptx to PDF when the deck is newer than its PDF (LibreOffice).
+2. Builds the student downloads in _build/release/: slide PDFs, one ZIP per Excel practical
+   (students.xlsx only, never the solutions) and the extended applications.
+3. Commits the README, scripts and Material (no .pptx, no solutions) and pushes main.
+4. Uploads the downloads to the GitHub Release "materials" and removes any older asset.
+5. Checks every README download link.
+Use --dry-run to stop after step 2.
 """
+import argparse, shutil, subprocess, sys, urllib.request, zipfile
 from pathlib import Path
-import argparse, subprocess, sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT/'scripts'))
-from course_documents import DECK_FILES
+ROOT = Path(__file__).resolve().parent.parent
+MAT = ROOT / 'Material'
+EXT = MAT / 'Extended Applications'
+OUT = ROOT / '_build' / 'release'
+REPO = 'msfasha/307312-Applied-Statistics'
+TAG = 'materials'
+
+DECKS = {  # deck in Material/ -> download name
+    'Part 1 Descriptive Statistics': 'Part-1-Descriptive-Statistics.pdf',
+    'Part 2 - Introduction to Probability Distributions': 'Part-2-Probability-Distributions.pdf',
+    'Part 3 - Introduction to Inferential Statistics': 'Part-3-Inferential-Statistics.pdf',
+}
+PRACTICALS = {  # folder in Material/Practical/ -> download name (students.xlsx only)
+    '1- Descriptive Statistics - Practical Exercises': 'Practical-1-Descriptive-Statistics.zip',
+    '2- Inferential Statistics - Practical Exercises': 'Practical-2-Inferential-Statistics.zip',
+}
+EXT_ZIP = 'Extended-Applications.zip'
 
 
-def git(*args, check=True):
-    return subprocess.run(['git', *args], cwd=ROOT, check=check, text=True, capture_output=True).stdout.strip()
+def run(*cmd, **kw):
+    print('+', ' '.join(map(str, cmd)))
+    return subprocess.run(cmd, check=True, cwd=ROOT, **kw)
 
 
-def step(title, *command):
-    print(f'\n== {title}', flush=True)
-    subprocess.run(command, cwd=ROOT, check=True)
+def export_decks():
+    for stem in DECKS:
+        pptx, pdf = MAT / f'{stem}.pptx', MAT / f'{stem}.pdf'
+        if pptx.exists() and (not pdf.exists() or pptx.stat().st_mtime > pdf.stat().st_mtime):
+            run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(MAT), str(pptx),
+                stdout=subprocess.DEVNULL)
+        if not pdf.exists():
+            sys.exit(f'Missing {pdf}')
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('-m', '--message', default='Publish course update', help='commit message')
-    parser.add_argument('--no-deploy', action='store_true', help='commit and push, but do not deploy')
-    args = parser.parse_args()
+def build():
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir(parents=True)
+    for stem, name in DECKS.items():
+        shutil.copy2(MAT / f'{stem}.pdf', OUT / name)
+    for folder, name in PRACTICALS.items():
+        src = MAT / 'Practical' / folder / 'students.xlsx'
+        with zipfile.ZipFile(OUT / name, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.write(src, f'{Path(name).stem}/students.xlsx')
+    files = sorted(p for p in EXT.rglob('*') if p.is_file() and p.suffix in {'.ipynb', '.R', '.csv', '.md'})
+    with zipfile.ZipFile(OUT / EXT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
+        for p in files:
+            z.write(p, f'Extended-Applications/{p.relative_to(EXT)}')
+    for p in EXT.glob('*'):
+        if p.suffix in {'.pdf', '.R'}:
+            shutil.copy2(p, OUT / p.name)
+    for p in OUT.iterdir():  # never publish answers
+        if 'solution' in p.name.lower() or (p.suffix == '.zip' and any(
+                'solution' in n.lower() for n in zipfile.ZipFile(p).namelist())):
+            sys.exit(f'Refusing to publish solutions: {p}')
+    print(f'{len(list(OUT.iterdir()))} downloads in {OUT}')
 
-    if git('rev-parse', '--abbrev-ref', 'HEAD') != 'main':
-        sys.exit('Publish from branch main: git switch main')
-    if git('diff', '--name-only', '--diff-filter=U'):
-        sys.exit('Resolve the merge conflicts first.')
-    print('== Updating main from GitHub', flush=True)
-    git('fetch', 'origin', 'main')
-    if git('rev-list', '--count', 'HEAD..origin/main') != '0':
-        stashed = git('status', '--porcelain', '--untracked-files=no') != ''
-        if stashed:
-            git('stash', 'push', '-m', 'publish.py: local changes during update')
-        git('merge', '--ff-only', 'origin/main')
-        if stashed:
-            git('stash', 'pop')
 
-    step('Exporting PowerPoint decks', 'python3', 'scripts/deck_sources.py')
-    step('Building and checking the course', 'python3', 'scripts/build-course.py')
-    step('Refreshing README student links', 'python3', 'scripts/publish-release.py', '--write-readme', '--no-push')
+def commit_and_push(message):
+    run('git', 'add', '-A', '.')  # .gitignore keeps decks, solutions and the archive local
+    if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode:
+        run('git', 'commit', '-m', message)
+    run('git', 'push', 'origin', 'HEAD:main')
 
-    print('\n== Committing and pushing', flush=True)
-    git('add', '-u')
-    git('add', '--', *DECK_FILES, 'README.md')
-    if git('diff', '--cached', '--name-only'):
-        print(git('diff', '--cached', '--stat'))
-        git('commit', '-m', args.message)
-    else:
-        print('No source changes to commit.')
-    git('push', 'origin', 'main')
-    untracked = git('ls-files', '--others', '--exclude-standard')
-    if untracked:
-        print('Not included (untracked; add them yourself if they belong to the course):\n' + untracked)
 
-    if args.no_deploy:
-        print('\nPushed. Website and downloads were not updated (--no-deploy).')
-        return
-    step('Deploying the website and the student downloads', 'python3', 'scripts/publish-course.py', '--skip-render')
-    step('Checking the live website', 'python3', 'scripts/verify-live-course.py')
-    print('\nPublished', git('rev-parse', '--short', 'HEAD'),
-          '\nStudents: https://github.com/msfasha/307312-Applied-Statistics#readme')
+def release():
+    run('gh', 'release', 'upload', TAG, *map(str, sorted(OUT.iterdir())), '--clobber', '-R', REPO)
+    keep = {p.name for p in OUT.iterdir()}
+    names = subprocess.run(['gh', 'release', 'view', TAG, '-R', REPO, '--json', 'assets', '-q', '.assets[].name'],
+                           check=True, capture_output=True, text=True).stdout.split()
+    for n in names:
+        if n not in keep:
+            run('gh', 'release', 'delete-asset', TAG, n, '-y', '-R', REPO)
+
+
+def verify():
+    import re
+    links = set(re.findall(r'\((https://github\.com/[^)]+/releases/[^)]+)\)', (ROOT / 'README.md').read_text()))
+    bad = []
+    for url in sorted(links):
+        try:
+            urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=30)
+        except Exception as e:
+            bad.append(f'{url}: {e}')
+    print(f'{len(links) - len(bad)}/{len(links)} README download links work')
+    if bad:
+        sys.exit('\n'.join(bad))
 
 
 if __name__ == '__main__':
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('-m', '--message', default='Update course material')
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+    export_decks()
+    build()
+    if not a.dry_run:
+        commit_and_push(a.message)
+        release()
+        verify()

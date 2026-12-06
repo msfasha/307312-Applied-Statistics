@@ -104,3 +104,13 @@ __pycache__/
 
 # PowerPoint sources for decks/: speaker notes contain practice answers, keep local
 decks/pptx/
+
+# Archived PowerPoint sources and companion drafts stay local
+archived_r/decks/pptx/
+
+# New course (December 2026): decks stay local; solutions never leave this computer
+Material/**/*solution*
+Material/**/*.zip
+/archived_r/
+/_build/
+/petra_theme/
