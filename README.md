@@ -4,11 +4,13 @@
 
 Click a link to open or download it. The Excel practical files come as a ZIP: extract it, then open `students.xlsx` in Excel.
 
-| Part | Slides | Practical (Excel) |
-|:--|:--|:--|
-| **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Descriptive-Statistics.pdf) | [Practical 1 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) |
-| **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Probability-Distributions.pdf) | — |
-| **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
+| Part | Slides | Videos | Practical (Excel) |
+|:--|:--|:--|:--|
+| **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Descriptive-Statistics.pdf) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgBgSsblw3baR6mnWj5xMPILAbT8wYTLvkVbj2Edx8m3JTs?e=3vaGzO) | [Practical 1 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) |
+| **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Probability-Distributions.pdf) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | — |
+| **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
+
+Videos from earlier semesters: [Old material videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAaiKNu3O8ZRLXnH0q3p4UnAQr1rVPSyMg0kNE2thO3VrY?e=M1dgFV)
 
 ### Extended applications (optional)
 
