@@ -212,26 +212,33 @@
 </div>
 
 </section>
-<section id="business-case-did-a-store-display-change-weekly-sales" class="slide level2">
-<h2>Business case: did a store display change weekly sales?</h2>
-<p>Stores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets.</p>
+<section id="business-case-maroof-coffee-checks-its-decisions" class="slide level2">
+<h2>Business case: Ma’roof Coffee checks its decisions</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>Ma’roof Coffee collects data every day: pack weights, delivery times, drink preparation times, branch sales and customer surveys.</p>
+<p>Hypothesis testing helps the managers decide whether a difference they see is real evidence or could be chance.</p>
+<p>All Ma’roof numbers on these slides are illustrative teaching data.</p>
+</div><div class="column" style="width:55%;">
+<p><img data-src="../assets/maroof/quality-check.jpg" style="width:100.0%" alt="A Ma'roof quality checker inspects boxes of coffee packs with a checklist and magnifying glass"></p>
+</div></div>
 </section>
 <section id="what-is-hypothesis-testing" class="slide level2">
 <h2>What is hypothesis testing?</h2>
 <p>A method that uses <strong>sample data</strong> to decide whether there is enough evidence for a claim about a <strong>population</strong>.</p>
-<p><strong>Business questions it answers:</strong></p>
+<p><strong>Questions Ma’roof can answer with it:</strong></p>
 <ul>
-<li>Does a new marketing campaign increase customer engagement?</li>
-<li>Does a redesigned website improve conversion rates?</li>
-<li>Does a new supplier lead to fewer defective products?</li>
-<li>Does training improve sales team performance?</li>
-<li>Is customer satisfaction different between two branches?</li>
+<li>Are online orders delivered in the promised time?</li>
+<li>Did barista training make drink preparation faster?</li>
+<li>Do the Abdali and Sweifieh cafés sell different amounts per day?</li>
+<li>Did a discount voucher bring more customers back?</li>
+<li>Do customers rate the three coffee blends differently?</li>
 </ul>
 <p>The answer is never “proven”; it is “the data give enough evidence” or “they do not”.</p>
 </section>
 <section id="null-and-alternative-hypotheses" class="slide level2">
 <h2>Null and alternative hypotheses</h2>
-<p>A company claims its average delivery time is <strong>3 days</strong>.</p>
+<p>Ma’roof promises an average delivery time of <strong>75 minutes</strong> for online orders.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -248,20 +255,20 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Null hypothesis</strong> <span class="math inline">\(H_0\)</span></td>
-<td style="text-align: left;">no difference: the mean <strong>is</strong> 3 days</td>
-<td style="text-align: left;"><span class="math inline">\(H_0:\ \mu=3\)</span></td>
+<td style="text-align: left;">no difference: the mean <strong>is</strong> 75 minutes</td>
+<td style="text-align: left;"><span class="math inline">\(H_0:\ \mu=75\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Alternative hypothesis</strong> <span class="math inline">\(H_a\)</span></td>
-<td style="text-align: left;">there is a difference: the mean is <strong>not</strong> 3 days</td>
-<td style="text-align: left;"><span class="math inline">\(H_a:\ \mu\neq3\)</span></td>
+<td style="text-align: left;">there is a difference: the mean is <strong>not</strong> 75 minutes</td>
+<td style="text-align: left;"><span class="math inline">\(H_a:\ \mu\neq75\)</span></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li><span class="math inline">\(H_0\)</span> is the <strong>baseline</strong>. The burden of proof is on <span class="math inline">\(H_a\)</span>.</li>
 <li>We either <strong>reject</strong> <span class="math inline">\(H_0\)</span> or <strong>fail to reject</strong> it. We never “accept” <span class="math inline">\(H_0\)</span>.</li>
-<li><em>Why?</em> To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it.</li>
+<li><em>Why?</em> To show “every Ma’roof pack weighs at least 250 g” we would need to weigh every pack; one underweight pack is enough to reject it.</li>
 </ul>
 </section>
 <section id="key-concepts" class="slide level2">
@@ -360,10 +367,10 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Example:</strong> a company tests whether a new drug works.</p>
+<p><strong>Example:</strong> Ma’roof tests whether a packing machine fills packs with the right mean weight (<span class="math inline">\(H_0\)</span>: it does).</p>
 <ul>
-<li><strong>Type I:</strong> it concludes the drug works when it does not, leading to recalls and damaged reputation.</li>
-<li><strong>Type II:</strong> it misses a drug that really works, losing revenue and a useful product.</li>
+<li><strong>Type I:</strong> it stops and recalibrates a machine that was fine, losing production time.</li>
+<li><strong>Type II:</strong> it keeps a faulty machine running, selling underweight packs and losing customer trust.</li>
 </ul>
 <p>Lowering <span class="math inline">\(\alpha\)</span> reduces Type I errors but makes Type II errors more likely, unless the sample is larger.</p>
 </section>
@@ -433,41 +440,41 @@
 </section>
 <section id="business-case-checking-a-target-average" class="slide level2">
 <h2>Business case: checking a target average</h2>
-<p>A quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction.</p>
+<p>Ma’roof’s managers compare a sample mean with a promised or planned value. The population standard deviation is unknown, so they use a <span class="math inline">\(t\)</span> test. A two-sided test asks whether the mean differs in either direction.</p>
 </section>
 <section id="one-sample-t-test-two-tails" class="slide level2">
 <h2>One-sample <span class="math inline">\(t\)</span> test, two tails</h2>
-<p>A logistics company believes its mean delivery time is <strong>3 days</strong>. A sample of 40 deliveries gives <span class="math inline">\(\bar{x}=3.4\)</span> days, <span class="math inline">\(s=1.37\)</span>. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+<p>Ma’roof promises a mean delivery time of <strong>75 minutes</strong>. A sample of 40 online orders gives <span class="math inline">\(\bar{x}=76.6\)</span> minutes, <span class="math inline">\(s=5.5\)</span> minutes. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
-<p><span class="math inline">\(H_0:\ \mu=3 \qquad H_a:\ \mu\neq3\)</span></p>
-<p><span class="math display">\[t=\frac{3.4-3}{1.37/\sqrt{40}}\approx1.84\]</span></p>
+<p><span class="math inline">\(H_0:\ \mu=75 \qquad H_a:\ \mu\neq75\)</span></p>
+<p><span class="math display">\[t=\frac{76.6-75}{5.5/\sqrt{40}}\approx1.84\]</span></p>
 <p><span class="math inline">\(p=0.073&gt;0.05\)</span>, so we <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>.</p>
-<p>The data do not give enough evidence that the mean differs from 3 days.</p>
+<p>The data do not give enough evidence that the mean delivery time differs from 75 minutes.</p>
 </div><div class="column" style="width:55%;">
-<p>With the raw data: <code>t.test(times, mu = 3)</code>.</p>
+<p>With the raw data: <code>t.test(times, mu = 75)</code>.</p>
 </div></div>
 </section>
 <section id="r-one-sample-t-test-two-tails" class="slide level2">
 <h2>R: One-sample <span class="math inline">\(t\)</span> test, two tails</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">40</span>; xbar <span class="ot">&lt;-</span> <span class="fl">3.4</span>; s <span class="ot">&lt;-</span> <span class="fl">1.37375</span></span>
-<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>t_stat <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">/</span> (s <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">40</span>; xbar <span class="ot">&lt;-</span> <span class="fl">76.6</span>; s <span class="ot">&lt;-</span> <span class="fl">5.5</span></span>
+<span id="cb3-2"><a aria-hidden="true" tabindex="-1"></a>t_stat <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> <span class="dv">75</span>) <span class="sc">/</span> (s <span class="sc">/</span> <span class="fu">sqrt</span>(n))</span>
 <span id="cb3-3"><a aria-hidden="true" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="fu">abs</span>(t_stat), <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>,</span>
 <span id="cb3-4"><a aria-hidden="true" tabindex="-1"></a>                  <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb3-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">t =</span> t_stat, <span class="at">p_value =</span> p_value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         t    p_value 
-1.84154477 0.07315655 </code></pre>
+1.83987064 0.07340735 </code></pre>
 </div>
 </div>
 </section>
 <section id="one-sample-t-test-one-tail" class="slide level2">
 <h2>One-sample <span class="math inline">\(t\)</span> test, one tail</h2>
-<p>A factory believes its daily output is <strong>more than 500 units</strong>. Over 30 days: <span class="math inline">\(\bar{x}=520\)</span>, <span class="math inline">\(s^2=340.07\)</span>. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+<p>Ma’roof’s roastery believes it roasts <strong>more than 500 kg</strong> of coffee a day. Over 30 days: <span class="math inline">\(\bar{x}=520\)</span> kg, <span class="math inline">\(s^2=340.07\)</span>. Test at <span class="math inline">\(\alpha=0.05\)</span>.</p>
 <p><span class="math inline">\(H_0:\ \mu\le500 \qquad H_a:\ \mu&gt;500\)</span> (upper tail)</p>
 <p><span class="math display">\[t=\frac{520-500}{\sqrt{340.07/30}}\approx5.94\]</span></p>
-<p><span class="math inline">\(p&lt;0.001\)</span>, so we <strong>reject</strong> <span class="math inline">\(H_0\)</span>: mean output is above 500 units.</p>
+<p><span class="math inline">\(p&lt;0.001\)</span>, so we <strong>reject</strong> <span class="math inline">\(H_0\)</span>: the mean daily roast is above 500 kg.</p>
 </section>
 <section id="r-one-sample-t-test-one-tail" class="slide level2">
 <h2>R: One-sample <span class="math inline">\(t\)</span> test, one tail</h2>
@@ -484,9 +491,9 @@
 </div>
 </div>
 </section>
-<section id="business-case-comparing-two-independent-groups" class="slide level2">
-<h2>Business case: comparing two independent groups</h2>
-<p>A team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design.</p>
+<section id="business-case-comparing-two-groups" class="slide level2">
+<h2>Business case: comparing two groups</h2>
+<p>Ma’roof compares a numerical outcome between two groups: the same baristas before and after training, or two independent groups such as two cafés or two delivery services. The design decides which <span class="math inline">\(t\)</span> test to use.</p>
 </section>
 <section id="two-sample-t-tests" class="slide level2">
 <h2>Two-sample <span class="math inline">\(t\)</span> tests</h2>
@@ -499,113 +506,113 @@
 <thead>
 <tr class="header">
 <th style="text-align: left;">Design</th>
-<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Ma’roof example</th>
 <th style="text-align: left;">R</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>Paired</strong> (dependent): same people measured twice</td>
-<td style="text-align: left;">exam scores before and after a tutorial</td>
-<td style="text-align: left;"><code>t.test(after, before, paired = TRUE)</code></td>
+<td style="text-align: left;"><strong>Paired</strong> (dependent): same baristas measured twice</td>
+<td style="text-align: left;">drink preparation time before and after training</td>
+<td style="text-align: left;"><code>t.test(before, after, paired = TRUE)</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Independent, equal variances</strong> (pooled)</td>
-<td style="text-align: left;">salaries of male and female graduates</td>
+<td style="text-align: left;">daily sales at Abdali and Sweifieh</td>
 <td style="text-align: left;"><code>t.test(x, y, var.equal = TRUE)</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Independent, unequal variances</strong> (Welch)</td>
-<td style="text-align: left;">salaries in two majors</td>
+<td style="text-align: left;">delivery times: own drivers vs a delivery app</td>
 <td style="text-align: left;"><code>t.test(x, y)</code> (Welch is R’s default)</td>
 </tr>
 </tbody>
 </table>
 <p><span class="math inline">\(H_0\)</span>: the two population means are equal (or the mean difference is 0).</p>
 </section>
-<section id="paired-t-test-online-tutorial" class="slide level2">
-<h2>Paired <span class="math inline">\(t\)</span> test: online tutorial</h2>
-<p>Did students who took an online tutorial score higher on the second exam than the first? <span class="math inline">\(H_a\)</span>: mean of (score2 − score1) <span class="math inline">\(&gt;0\)</span>.</p>
-<p><span class="math inline">\(p=0.0017\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>; scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it <em>caused</em> the rise.</p>
+<section id="paired-t-test-barista-training" class="slide level2">
+<h2>Paired <span class="math inline">\(t\)</span> test: barista training</h2>
+<p>20 baristas were timed (seconds per drink) before and after a training course. Did preparation time fall? <span class="math inline">\(H_a\)</span>: mean of (before − after) <span class="math inline">\(&gt;0\)</span>.</p>
+<p><span class="math inline">\(p=0.0015\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>; preparation time fell by 3.05 seconds on average. There was no comparison group, so the training alone may not have <em>caused</em> the change (baristas also gain experience over time).</p>
 </section>
-<section id="r-paired-t-test-online-tutorial" class="slide level2">
-<h2>R: Paired <span class="math inline">\(t\)</span> test: online tutorial</h2>
+<section id="r-paired-t-test-barista-training" class="slide level2">
+<h2>R: Paired <span class="math inline">\(t\)</span> test: barista training</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>paired <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/paired_scores.csv"</span>)</span>
-<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(paired<span class="sc">$</span>score2, paired<span class="sc">$</span>score1, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a>training <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/maroof/barista_training.csv"</span>)</span>
+<span id="cb9-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(training<span class="sc">$</span>before, training<span class="sc">$</span>after, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Paired t-test
 
-data:  paired$score2 and paired$score1
-t = 3.188, df = 29, p-value = 0.001711
+data:  training$before and training$after
+t = 3.4047, df = 19, p-value = 0.001486
 alternative hypothesis: true mean difference is greater than 0
 95 percent confidence interval:
- 1.338791      Inf
+ 1.501002      Inf
 sample estimates:
 mean difference 
-       2.866667 </code></pre>
+           3.05 </code></pre>
 </div>
 </div>
 </section>
-<section id="independent-t-test-graduate-salaries" class="slide level2">
-<h2>Independent <span class="math inline">\(t\)</span> test: graduate salaries</h2>
-<p>Is the mean annual salary of male and female graduates different? Two-tailed, <span class="math inline">\(\alpha=0.05\)</span>, variances assumed equal.</p>
-<p><span class="math inline">\(p&lt;0.001\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Mean salaries of male and female graduates differ.</p>
+<section id="independent-t-test-two-cafés" class="slide level2">
+<h2>Independent <span class="math inline">\(t\)</span> test: two cafés</h2>
+<p>Do the Abdali and Sweifieh cafés have different mean daily sales (JD)? 30 days at each café, two-tailed, <span class="math inline">\(\alpha=0.05\)</span>, variances assumed equal (sample SDs 163 and 173 JD).</p>
+<p><span class="math inline">\(p=0.017\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Mean daily sales differ: about 1,485 JD at Abdali and 1,378 JD at Sweifieh.</p>
 </section>
-<section id="r-independent-t-test-graduate-salaries" class="slide level2">
-<h2>R: Independent <span class="math inline">\(t\)</span> test: graduate salaries</h2>
+<section id="r-independent-t-test-two-cafés" class="slide level2">
+<h2>R: Independent <span class="math inline">\(t\)</span> test: two cafés</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>salaries <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/graduate_salaries.csv"</span>)</span>
-<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(salaries<span class="sc">$</span>male, salaries<span class="sc">$</span>female, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/maroof/branch_sales.csv"</span>)</span>
+<span id="cb11-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(sales<span class="sc">$</span>abdali, sales<span class="sc">$</span>sweifieh, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Two Sample t-test
 
-data:  salaries$male and salaries$female
-t = 4.3077, df = 58, p-value = 6.453e-05
+data:  sales$abdali and sales$sweifieh
+t = 2.453, df = 58, p-value = 0.01719
 alternative hypothesis: true difference in means is not equal to 0
 95 percent confidence interval:
-  5429.062 14854.493
+  19.61301 193.58699
 sample estimates:
 mean of x mean of y 
- 46465.25  36323.47 </code></pre>
+   1484.5    1377.9 </code></pre>
 </div>
 </div>
 </section>
-<section id="welch-t-test-two-majors" class="slide level2">
-<h2>Welch <span class="math inline">\(t\)</span> test: two majors</h2>
-<p>Do female political science graduates earn <strong>more</strong> than social science graduates? One-tailed, <span class="math inline">\(\alpha=0.01\)</span>, unequal variances.</p>
-<p><span class="math inline">\(p=0.018&gt;0.01\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. Not enough evidence at the 1% level that political science salaries are higher.</p>
+<section id="welch-t-test-delivery-services" class="slide level2">
+<h2>Welch <span class="math inline">\(t\)</span> test: delivery services</h2>
+<p>Do orders delivered by a <strong>delivery app</strong> take <strong>longer</strong> than orders delivered by Ma’roof’s own drivers? 30 orders each, one-tailed, <span class="math inline">\(\alpha=0.01\)</span>, unequal variances.</p>
+<p><span class="math inline">\(p=0.020&gt;0.01\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. Not enough evidence at the 1% level that app deliveries are slower (it would be significant at 5%).</p>
 </section>
-<section id="r-welch-t-test-two-majors" class="slide level2">
-<h2>R: Welch <span class="math inline">\(t\)</span> test: two majors</h2>
+<section id="r-welch-t-test-delivery-services" class="slide level2">
+<h2>R: Welch <span class="math inline">\(t\)</span> test: delivery services</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>majors <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/female_major_salaries.csv"</span>)</span>
-<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(majors<span class="sc">$</span>political_science, majors<span class="sc">$</span>social_science,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a>delivery <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/maroof/delivery_times.csv"</span>)</span>
+<span id="cb13-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(delivery<span class="sc">$</span>delivery_app, delivery<span class="sc">$</span>own_drivers,</span>
 <span id="cb13-3"><a aria-hidden="true" tabindex="-1"></a>       <span class="at">alternative =</span> <span class="st">"greater"</span>, <span class="at">conf.level =</span> <span class="fl">0.99</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
 
-data:  majors$political_science and majors$social_science
-t = 2.1512, df = 50.421, p-value = 0.01814
+data:  delivery$delivery_app and delivery$own_drivers
+t = 2.1229, df = 44.166, p-value = 0.0197
 alternative hypothesis: true difference in means is greater than 0
 99 percent confidence interval:
- -324.1923       Inf
+ -0.4796099        Inf
 sample estimates:
 mean of x mean of y 
- 34882.24  32108.72 </code></pre>
+ 77.66667  74.16667 </code></pre>
 </div>
 </div>
 </section>
 <section id="business-case-checking-a-satisfaction-benchmark" class="slide level2">
 <h2>Business case: checking a satisfaction benchmark</h2>
-<p>A service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected.</p>
+<p>Ma’roof asks whether the share of satisfied customers meets its target. Define “satisfied” before counting, and state how the customers were selected.</p>
 </section>
 <section id="testing-proportions" class="slide level2">
 <h2>Testing proportions</h2>
-<p>A <strong>proportion</strong> is the share of a population with a trait: satisfied customers, defective items, conversions.</p>
+<p>A <strong>proportion</strong> is the share of a population with a trait: satisfied customers, underweight packs, returning customers.</p>
 <ul>
 <li>The data are <strong>categorical</strong> (success/failure), not continuous.</li>
 <li>For large samples the binomial is approximately normal, so we use a <span class="math inline">\(z\)</span> test.</li>
@@ -616,9 +623,9 @@ mean of x mean of y
 </section>
 <section id="one-sample-proportion-test" class="slide level2">
 <h2>One-sample proportion test</h2>
-<p>A company claims <strong>75%</strong> of customers are satisfied. In a sample of 200, <strong>140</strong> are satisfied (<span class="math inline">\(\hat{p}=0.70\)</span>).</p>
+<p>Ma’roof claims <strong>75%</strong> of its customers are satisfied. In a survey of 200 customers, <strong>140</strong> are satisfied (<span class="math inline">\(\hat{p}=0.70\)</span>).</p>
 <p><span class="math inline">\(H_0:\ p=0.75 \qquad H_a:\ p\neq0.75\)</span></p>
-<p><span class="math inline">\(p\approx0.10&gt;0.05\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. The sample does not give enough evidence that satisfaction differs from 75%.</p>
+<p><span class="math inline">\(p\approx0.10&gt;0.05\)</span>: <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>. The survey does not give enough evidence that satisfaction differs from 75%.</p>
 </section>
 <section id="r-one-sample-proportion-test" class="slide level2">
 <h2>R: One-sample proportion test</h2>
@@ -641,9 +648,9 @@ sample estimates:
 </section>
 <section id="two-sample-proportion-test" class="slide level2">
 <h2>Two-sample proportion test</h2>
-<p>A new treatment helped <strong>65 of 100</strong> patients; the standard treatment helped <strong>50 of 100</strong>.</p>
+<p>200 customers were randomly split into two groups. <strong>65 of 100</strong> customers who received a discount voucher came back within a month; <strong>50 of 100</strong> without a voucher came back.</p>
 <p><span class="math inline">\(H_0:\ p_1=p_2 \qquad H_a:\ p_1&gt;p_2\)</span></p>
-<p><span class="math inline">\(p\approx0.016&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. The new treatment has a higher success rate.</p>
+<p><span class="math inline">\(p\approx0.016&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Customers with a voucher were more likely to return.</p>
 </section>
 <section id="r-two-sample-proportion-test" class="slide level2">
 <h2>R: Two-sample proportion test</h2>
@@ -664,13 +671,13 @@ prop 1 prop 2
 </div>
 </div>
 </section>
-<section id="business-case-product-preference-across-age-groups" class="slide level2">
-<h2>Business case: product preference across age groups</h2>
-<p>A retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference.</p>
+<section id="business-case-drink-preference-across-age-groups" class="slide level2">
+<h2>Business case: drink preference across age groups</h2>
+<p>Ma’roof asks whether the preferred drink is associated with the customer’s age group. The test uses counts and does not show that age causes the preference.</p>
 </section>
 <section id="chi-square-test-of-independence" class="slide level2">
 <h2>Chi-square test of independence</h2>
-<p>Are two <strong>categorical</strong> variables related? Example: is product preference linked to age group?</p>
+<p>Are two <strong>categorical</strong> variables related? Example: is drink preference linked to age group?</p>
 <ol type="1">
 <li>Put the <strong>observed</strong> counts <span class="math inline">\(O\)</span> in a contingency table.</li>
 <li>Find the <strong>expected</strong> count for each cell if the variables were independent: <span class="math display">\[E=\frac{\text{row total}\times\text{column total}}{\text{grand total}}\]</span></li>
@@ -679,15 +686,15 @@ prop 1 prop 2
 </ol>
 <p><span class="math inline">\(H_0\)</span>: the variables are <strong>independent</strong> (no association). <span class="math inline">\(\quad H_a\)</span>: they are <strong>associated</strong>.</p>
 </section>
-<section id="chi-square-example-beverages-and-age" class="slide level2">
-<h2>Chi-square example: beverages and age</h2>
-<p><strong>Observed counts</strong> (200 customers)</p>
+<section id="chi-square-example-drinks-and-age" class="slide level2">
+<h2>Chi-square example: drinks and age</h2>
+<p><strong>Observed counts</strong> (200 Ma’roof customers)</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Age</th>
-<th style="text-align: right;">Product A</th>
-<th style="text-align: right;">Product B</th>
+<th style="text-align: right;">Turkish coffee</th>
+<th style="text-align: right;">Espresso drinks</th>
 <th style="text-align: right;">Total</th>
 </tr>
 </thead>
@@ -718,15 +725,15 @@ prop 1 prop 2
 </tr>
 </tbody>
 </table>
-<p>Expected for “Under 30, A”: <span class="math inline">\(70\times100/200=35\)</span>.</p>
-<p><span class="math inline">\(\chi^2\approx8.43\)</span>, <span class="math inline">\(df=2\)</span>, <span class="math inline">\(p\approx0.015&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Product preference is associated with age group.</p>
+<p>Expected for “Under 30, Turkish coffee”: <span class="math inline">\(70\times100/200=35\)</span>.</p>
+<p><span class="math inline">\(\chi^2\approx8.43\)</span>, <span class="math inline">\(df=2\)</span>, <span class="math inline">\(p\approx0.015&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Drink preference is associated with age group.</p>
 </section>
-<section id="r-chi-square-example-beverages-and-age" class="slide level2">
-<h2>R: Chi-square example: beverages and age</h2>
+<section id="r-chi-square-example-drinks-and-age" class="slide level2">
+<h2>R: Chi-square example: drinks and age</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>beverages <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">30</span>),</span>
-<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>                    <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>test <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(beverages, <span class="at">correct =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>drinks <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">30</span>, <span class="dv">20</span>, <span class="dv">30</span>),</span>
+<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a>                 <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb19-3"><a aria-hidden="true" tabindex="-1"></a>test <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(drinks, <span class="at">correct =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb19-4"><a aria-hidden="true" tabindex="-1"></a>test<span class="sc">$</span>expected</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     [,1] [,2]
@@ -739,14 +746,21 @@ prop 1 prop 2
 <pre><code>
     Pearson's Chi-squared test
 
-data:  beverages
+data:  drinks
 X-squared = 8.4286, df = 2, p-value = 0.01478</code></pre>
 </div>
 </div>
 </section>
-<section id="business-case-comparing-several-teaching-methods" class="slide level2">
-<h2>Business case: comparing several teaching methods</h2>
-<p>A training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences.</p>
+<section id="business-case-comparing-three-blends" class="slide level2">
+<h2>Business case: comparing three blends</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>Ma’roof compares the mean rating of three coffee blends in a tasting test.</p>
+<p>A significant ANOVA result says at least one mean differs; a follow-up test shows which ones.</p>
+</div><div class="column" style="width:55%;">
+<p><img data-src="../assets/maroof/lab-test.jpg" style="width:100.0%" alt="A Ma'roof quality analyst examines a coffee sample in a laboratory"></p>
+<p><span style="font-size: 0.6em; color: #666;">Image: <a href="https://biodynamic.coffee/blogs/lifestyle/understanding-coffee-lab-testing-why-biodynamic-coffee-is-the-cleanest-cup-you-can-drink">biodynamic.coffee, “Understanding coffee lab testing”</a></span></p>
+</div></div>
 </section>
 <section id="one-way-anova" class="slide level2">
 <h2>One-way ANOVA</h2>
@@ -760,27 +774,27 @@ X-squared = 8.4286, df = 2, p-value = 0.01478</code></pre>
 <li>If significant, a <strong>post hoc</strong> test (e.g.&nbsp;Tukey’s HSD, <code>TukeyHSD()</code>) shows <em>which</em> groups differ.</li>
 </ul>
 </section>
-<section id="anova-example-teaching-methods" class="slide level2">
-<h2>ANOVA example: teaching methods</h2>
-<p>Students were randomly assigned to teaching method A, B or C. Do mean test scores differ?</p>
-<p><span class="math inline">\(p&lt;0.05\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. At least one teaching method gives a different mean score.</p>
+<section id="anova-example-three-blends" class="slide level2">
+<h2>ANOVA example: three blends</h2>
+<p>15 tasters were randomly assigned, 5 to each blend (Classic, Cardamom, Dark), and rated it out of 100. Do mean ratings differ?</p>
+<p><span class="math inline">\(p&lt;0.001\)</span>: <strong>reject</strong> <span class="math inline">\(H_0\)</span>. At least one blend has a different mean rating (means: Cardamom 80, Classic 85, Dark 91.6).</p>
 </section>
-<section id="r-anova-example-teaching-methods" class="slide level2">
-<h2>R: ANOVA example: teaching methods</h2>
+<section id="r-anova-example-three-blends" class="slide level2">
+<h2>R: ANOVA example: three blends</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>methods <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/teaching_methods.csv"</span>)</span>
-<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(score <span class="sc">~</span> group, <span class="at">data =</span> methods, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>ratings <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/maroof/blend_ratings.csv"</span>)</span>
+<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(rating <span class="sc">~</span> blend, <span class="at">data =</span> ratings, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  group score
-1     A  85.8
-2     B  78.4
-3     C  92.4</code></pre>
+<pre><code>     blend rating
+1 Cardamom   80.0
+2  Classic   85.0
+3     Dark   91.6</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(score <span class="sc">~</span> group, <span class="at">data =</span> methods))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(rating <span class="sc">~</span> blend, <span class="at">data =</span> ratings))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)    
-group        2  490.5  245.27   33.75 1.18e-05 ***
-Residuals   12   87.2    7.27                     
+blend        2  338.5  169.27   43.03 3.36e-06 ***
+Residuals   12   47.2    3.93                     
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -788,20 +802,28 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="two-way-anova" class="slide level2">
 <h2>Two-way ANOVA</h2>
-<p>Two grouping factors at once. Does exam score depend on <strong>teaching method</strong> (traditional vs online), <strong>gender</strong>, or their <strong>interaction</strong>?</p>
-<p>Each row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration.</p>
+<p>Two grouping factors at once. Do weekly iced-coffee sales (cups) depend on the <strong>branch</strong> (Abdali, Sweifieh), on a <strong>discount offer</strong> (none, discount), or on their <strong>interaction</strong>? 4 weeks for each combination.</p>
+<p>Each row has its own test: branch, offer, and the interaction (whether the offer works differently in the two branches). Here all three are significant at 5%: the offer added about 61 cups a week at Abdali but only 33 at Sweifieh.</p>
 </section>
 <section id="r-two-way-anova" class="slide level2">
 <h2>R: Two-way ANOVA</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>teaching <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/inferential-statistics/teaching_gender.csv"</span>)</span>
-<span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(score <span class="sc">~</span> gender <span class="sc">*</span> method, <span class="at">data =</span> teaching))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>weekly <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/maroof/weekly_offer_sales.csv"</span>)</span>
+<span id="cb27-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(cups <span class="sc">~</span> branch <span class="sc">+</span> offer, <span class="at">data =</span> weekly, <span class="at">FUN =</span> mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>              Df Sum Sq Mean Sq F value  Pr(&gt;F)   
-gender         1 190.12  190.12  49.065 0.00219 **
-method         1  45.13   45.13  11.645 0.02697 * 
-gender:method  1  15.13   15.13   3.903 0.11939   
-Residuals      4  15.50    3.87                   
+<pre><code>    branch    offer   cups
+1   Abdali Discount 360.00
+2 Sweifieh Discount 277.25
+3   Abdali     None 298.75
+4 Sweifieh     None 244.25</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(cups <span class="sc">~</span> branch <span class="sc">*</span> offer, <span class="at">data =</span> weekly))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+branch        1  18838   18838 173.852 1.68e-08 ***
+offer         1   8883    8883  81.982 1.04e-06 ***
+branch:offer  1    798     798   7.365   0.0188 *  
+Residuals    12   1300     108                     
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
@@ -817,7 +839,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Proportions: <strong><code>prop.test()</code></strong>; two categorical variables: <strong>chi-square</strong>.</li>
 <li>Statistical significance is not the same as practical importance, and association is not causation.</li>
 </ul>
-<p><strong>Full explanations, more examples and all R code:</strong> <a href="../lessons/04-statistical-inference-and-estimation.html">Part 4 lecture notes</a></p>
+<p><strong>All the R code on these slides:</strong> <a href="../downloads/04-2-hypothesis-testing.R">04-2-hypothesis-testing.R</a></p>
 
 
 </section>

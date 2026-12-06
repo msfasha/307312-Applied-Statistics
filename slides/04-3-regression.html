@@ -212,9 +212,9 @@
 </div>
 
 </section>
-<section id="business-case-predicting-credit-card-spending" class="slide level2">
-<h2>Business case: predicting credit-card spending</h2>
-<p>A lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here.</p>
+<section id="business-case-predicting-prices" class="slide level2">
+<h2>Business case: predicting prices</h2>
+<p>A real-estate company wants to predict the selling price of a house from its size. Later, Ma’roof Coffee uses the same method to plan daily iced-coffee sales. Both data sets are observational: regression describes and predicts relationships under assumptions; it does not prove causes.</p>
 </section>
 <section id="what-is-regression" class="slide level2">
 <h2>What is regression?</h2>
@@ -250,7 +250,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Example used today:</strong> a real-estate company predicts the selling <strong>price</strong> of houses (thousands of dollars) from their <strong>size</strong> (square feet).</p>
+<p><strong>Examples used today:</strong> a real-estate company predicts the selling <strong>price</strong> of houses (thousands of dollars) from their <strong>size</strong> (square feet); then Ma’roof Coffee predicts daily iced-coffee sales from temperature.</p>
 </section>
 <section id="the-regression-line" class="slide level2">
 <h2>The regression line</h2>
@@ -461,7 +461,7 @@ F-statistic: 68.53 on 1 and 8 DF,  p-value: 3.412e-05</code></pre>
 </section>
 <section id="business-case-using-several-predictors" class="slide level2">
 <h2>Business case: using several predictors</h2>
-<p>A lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment.</p>
+<p>Size is not the only thing that affects a house price. The company adds bedrooms, age and location. Each coefficient is an association with the other predictors held fixed, not a proven effect.</p>
 </section>
 <section id="multiple-regression" class="slide level2">
 <h2>Multiple regression</h2>
@@ -487,6 +487,183 @@ location3   -142.360     39.276  -3.625    0.022</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>       R2    adj_R2 
 0.9817747 0.9589930 </code></pre>
+</div>
+</div>
+</section>
+<section id="maroof-example-how-much-iced-coffee-to-prepare" class="slide level2">
+<h2>Ma’roof example: how much iced coffee to prepare?</h2>
+<p>Ma’roof Coffee wants to plan how much iced coffee the Abdali café should prepare each day. The manager recorded 30 days of sales with the day’s maximum temperature, whether it was a weekend (1 = Friday or Saturday) and whether a promotion ran (1 = yes). These are observational, illustrative teaching data: regression describes and predicts; it does not prove what <em>causes</em> sales.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Day</th>
+<th style="text-align: right;">Temperature (°C)</th>
+<th style="text-align: right;">Weekend</th>
+<th style="text-align: right;">Promotion</th>
+<th style="text-align: right;">Cups sold</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">134</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">204</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">172</td>
+</tr>
+</tbody>
+</table>
+<p>First 4 of 30 days (<code>data/maroof/iced_coffee_days.csv</code>); temperatures range from 18 to 36 °C.</p>
+</section>
+<section id="r-maroof-iced-coffee-data" class="slide level2">
+<h2>R: Ma’roof iced-coffee data</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a>iced <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/maroof/iced_coffee_days.csv"</span>)</span>
+<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a>iced_simple <span class="ot">&lt;-</span> <span class="fu">lm</span>(cups <span class="sc">~</span> temperature, <span class="at">data =</span> iced)</span>
+<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cups <span class="sc">~</span> temperature, <span class="at">data =</span> iced, <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Maximum temperature (°C)"</span>, <span class="at">ylab =</span> <span class="st">"Iced-coffee cups sold"</span>)</span>
+<span id="cb12-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(iced_simple, <span class="at">col =</span> <span class="st">"#7a1f3d"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+</div>
+<img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center r-stretch" width="576"></section>
+<section id="maroof-reading-the-output" class="slide level2">
+<h2>Ma’roof: reading the output</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Output</th>
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Slope <span class="math inline">\(b_1\)</span></td>
+<td style="text-align: left;">5.94</td>
+<td style="text-align: left;">each extra degree goes with about 6 more cups sold</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Intercept <span class="math inline">\(b_0\)</span></td>
+<td style="text-align: left;">54.71</td>
+<td style="text-align: left;">predicted cups at 0 °C (outside the data, so not meaningful)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R^2\)</span></td>
+<td style="text-align: left;">0.684</td>
+<td style="text-align: left;">temperature explains about <strong>68%</strong> of the variation in cups sold</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Residual standard error</td>
+<td style="text-align: left;">22.44</td>
+<td style="text-align: left;">typical prediction error: about 22 cups</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">95% CI for the slope</td>
+<td style="text-align: left;">4.4 to 7.5</td>
+<td style="text-align: left;">plausible range for the extra cups per degree</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prediction at 30 °C</td>
+<td style="text-align: left;">233</td>
+<td style="text-align: left;">cups to plan for on a 30 °C day</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fitted line:</strong> <span class="math inline">\(\widehat{\text{cups}}=54.71+5.94\times\text{temperature}\)</span></p>
+</section>
+<section id="r-maroof-simple-regression" class="slide level2">
+<h2>R: Ma’roof simple regression</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(iced_simple)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = cups ~ temperature, data = iced)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-45.373 -12.190   0.564   9.223  54.754 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  54.7074    20.8966   2.618   0.0141 *  
+temperature   5.9365     0.7627   7.784 1.77e-08 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 22.44 on 28 degrees of freedom
+Multiple R-squared:  0.6839,    Adjusted R-squared:  0.6726 
+F-statistic: 60.58 on 1 and 28 DF,  p-value: 1.769e-08</code></pre>
+</div>
+</div>
+</section>
+<section id="r-maroof-interval-and-prediction" class="slide level2">
+<h2>R: Ma’roof interval and prediction</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(iced_simple)[<span class="st">"temperature"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   2.5 %   97.5 % 
+4.374138 7.498763 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(iced_simple, <span class="fu">data.frame</span>(<span class="at">temperature =</span> <span class="dv">30</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       1 
+232.8009 </code></pre>
+</div>
+</div>
+</section>
+<section id="maroof-several-predictors" class="slide level2">
+<h2>Ma’roof: several predictors</h2>
+<ul>
+<li>Temperature: about <strong>6.7 more cups</strong> per degree, holding weekend and promotion fixed.</li>
+<li>Weekend: about <strong>34 more cups</strong> than a weekday at the same temperature.</li>
+<li>Promotion: about <strong>13 more cups</strong>, but <span class="math inline">\(p=0.067\)</span>: not significant at the 5% level.</li>
+<li><span class="math inline">\(R^2\)</span> rises from 0.68 to 0.85 (adjusted <span class="math inline">\(R^2\)</span> 0.83).</li>
+</ul>
+<p>Promotions were not randomly assigned, so each slope is an association with the other predictors held fixed, not a proven effect.</p>
+</section>
+<section id="r-maroof-multiple-regression" class="slide level2">
+<h2>R: Ma’roof multiple regression</h2>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-hidden="true" tabindex="-1"></a>iced_multiple <span class="ot">&lt;-</span> <span class="fu">lm</span>(cups <span class="sc">~</span> temperature <span class="sc">+</span> weekend <span class="sc">+</span> promotion, <span class="at">data =</span> iced)</span>
+<span id="cb19-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">summary</span>(iced_multiple)<span class="sc">$</span>coefficients, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)   22.999     16.094   1.429    0.165
+temperature    6.664      0.563  11.837    0.000
+weekend       34.002      6.828   4.980    0.000
+promotion     13.261      6.946   1.909    0.067</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">R2 =</span> <span class="fu">summary</span>(iced_multiple)<span class="sc">$</span>r.squared, <span class="at">adj_R2 =</span> <span class="fu">summary</span>(iced_multiple)<span class="sc">$</span>adj.r.squared)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       R2    adj_R2 
+0.8495817 0.8322257 </code></pre>
 </div>
 </div>
 </section>
@@ -541,15 +718,15 @@ location3   -142.360     39.276  -3.625    0.022</code></pre>
 <section id="r-checking-the-assumptions-in-r" class="slide level2">
 <h2>R: Checking the assumptions in R</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb12-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(simple), <span class="fu">resid</span>(simple), <span class="at">pch =</span> <span class="dv">16</span>,</span>
-<span id="cb12-3"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Fitted price"</span>, <span class="at">ylab =</span> <span class="st">"Residual"</span>, <span class="at">main =</span> <span class="st">"Residuals vs fitted"</span>)</span>
-<span id="cb12-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
-<span id="cb12-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">resid</span>(simple), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">main =</span> <span class="st">"Normal Q-Q plot"</span>)</span>
-<span id="cb12-6"><a aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">resid</span>(simple), <span class="at">col =</span> <span class="st">"#7a1f3d"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb23-2"><a aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(simple), <span class="fu">resid</span>(simple), <span class="at">pch =</span> <span class="dv">16</span>,</span>
+<span id="cb23-3"><a aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Fitted price"</span>, <span class="at">ylab =</span> <span class="st">"Residual"</span>, <span class="at">main =</span> <span class="st">"Residuals vs fitted"</span>)</span>
+<span id="cb23-4"><a aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb23-5"><a aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">resid</span>(simple), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">main =</span> <span class="st">"Normal Q-Q plot"</span>)</span>
+<span id="cb23-6"><a aria-hidden="true" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">resid</span>(simple), <span class="at">col =</span> <span class="st">"#7a1f3d"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
-<img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
+<img data-src="04-3-regression_files/figure-revealjs/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1056"></section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <ul>
@@ -561,7 +738,7 @@ location3   -142.360     39.276  -3.625    0.022</code></pre>
 <li>A strong fit shows association, not causation.</li>
 <li>R: <code>lm()</code>, <code>summary()</code>, <code>confint()</code>, <code>predict()</code>, <code>plot(fitted, resid)</code>, <code>qqnorm()</code>.</li>
 </ul>
-<p><strong>Full explanations, more examples and all R code:</strong> <a href="../lessons/04-statistical-inference-and-estimation.html">Part 4 lecture notes</a></p>
+<p><strong>All the R code on these slides:</strong> <a href="../downloads/04-3-regression.R">04-3-regression.R</a></p>
 
 
 </section>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Statistical inference and estimation – 307312 Applied Statistics for Business</title>
+<title>Statistical inference – 307312 Applied Statistics for Business</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c97112b2c491a459e8c85b642893cd99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4467fb46a4ac8f8894852d70d46a5167.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,6 +75,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/petra-brand.css">
 <link rel="stylesheet" href="../assets/source-slides.css">
@@ -120,7 +149,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Statistical inference and estimation</h1>
+<h1 class="title">Statistical inference</h1>
 </div>
 
 
@@ -137,15 +166,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Start with inference, sampling distributions, the central limit theorem and confidence intervals. Continue with hypothesis testing and regression.</p>
+<p>Part 4 has three sub-parts. Each has its slides and one R script with the examples from those slides. Work through them in order.</p>
 <ul>
-<li>4.1 Introduction to estimation, with the Ma’roof Coffee case and R examples R 2.2.1 to R 2.2.11: <a href="../decks/estimation/estimation.pdf">Slides (PDF)</a> · <a href="../decks/estimation/estimation.R" download="estimation.R">R code (.R)</a></li>
-<li>Slides for presenting in class:
-<ul>
-<li><a href="../slides/04-2-hypothesis-testing.html">4.2 Hypothesis testing</a></li>
-<li><a href="../slides/04-3-regression.html">4.3 Regression</a></li>
-</ul></li>
-<li>Lecture notes (full explanations and all R examples for estimation, hypothesis testing and regression): <a href="../lessons/04-statistical-inference-and-estimation.html">HTML</a> · <a href="../pdf/04-statistical-inference-and-estimation.pdf">PDF</a> · <a href="../downloads/04-statistical-inference-and-estimation.R" download="04-statistical-inference-and-estimation.R">R code (.R)</a></li>
+<li><strong>4.1 Introduction to estimation</strong>: sampling distributions, the central limit theorem and confidence intervals, with the Ma’roof Coffee case and R examples R 2.2.1 to R 2.2.9. <a href="../decks/estimation/estimation.pdf">Slides (PDF)</a> · <a href="../decks/estimation/estimation.R" download="estimation.R">R code (.R)</a></li>
+<li><strong>4.2 Hypothesis testing</strong>: <span class="math inline">\(t\)</span> tests, proportion tests, chi-square and ANOVA. <a href="../slides/04-2-hypothesis-testing.html">Slides</a> · <a href="../downloads/04-2-hypothesis-testing.R" download="04-2-hypothesis-testing.R">R code (.R)</a></li>
+<li><strong>4.3 Regression</strong>: simple and multiple linear regression and checking the assumptions. <a href="../slides/04-3-regression.html">Slides</a> · <a href="../downloads/04-3-regression.R" download="04-3-regression.R">R code (.R)</a></li>
 </ul>
 <p><a href="../index.html">Home</a></p>
 

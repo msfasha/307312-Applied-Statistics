@@ -74,7 +74,7 @@
     "href": "extended-cases/case-04-perfect-parachute.html",
     "title": "Extended Case 4 — Perfect Parachute",
     "section": "",
-    "text": "Start after: independent-group comparisons and more than two means in Part 4.\nSuggested time: 70–90 minutes, including the ANOVA introduction below.\nBusiness question: Do the four suppliers differ in mean tensile strength, and what evidence should guide procurement?\nLearning outcomes:"
+    "text": "Start after: independent-group comparisons and more than two means in Part 4.2.\nSuggested time: 70–90 minutes, including the ANOVA introduction below.\nBusiness question: Do the four suppliers differ in mean tensile strength, and what evidence should guide procurement?\nLearning outcomes:"
   },
   {
     "objectID": "extended-cases/case-04-perfect-parachute.html#the-procurement-managers-brief",
@@ -137,7 +137,7 @@
     "href": "extended-cases/case-02-oxford-cereal.html",
     "title": "Extended Case 2 — Oxford Cereal",
     "section": "",
-    "text": "Start after: sampling distributions, confidence intervals and one-mean testing in Part 4.\nSuggested time: 50–60 minutes.\nBusiness question: Does the reported sample provide evidence that mean box weight differs from the 368 g target?\nLearning outcomes:"
+    "text": "Start after: sampling distributions, confidence intervals and one-mean testing in Parts 4.1 and 4.2.\nSuggested time: 50–60 minutes.\nBusiness question: Does the reported sample provide evidence that mean box weight differs from the 368 g target?\nLearning outcomes:"
   },
   {
     "objectID": "extended-cases/case-02-oxford-cereal.html#the-packaging-managers-brief",
@@ -315,18 +315,18 @@
     "text": "8. Continue\n\nKeep your tables and briefing in your Positron workspace.\nContinue to Practical 2: Order size.\nSource definitions and extract limits: data/business/README.md."
   },
   {
-    "objectID": "slides/04-3-regression.html#business-case-predicting-credit-card-spending",
-    "href": "slides/04-3-regression.html#business-case-predicting-credit-card-spending",
+    "objectID": "slides/04-3-regression.html#business-case-predicting-prices",
+    "href": "slides/04-3-regression.html#business-case-predicting-prices",
     "title": "Regression",
-    "section": "Business case: predicting credit-card spending",
-    "text": "Business case: predicting credit-card spending\nA lender examines spending alongside customer characteristics in an observational workbook. Regression can describe or predict conditional relationships under assumptions; it cannot establish causal effects here."
+    "section": "Business case: predicting prices",
+    "text": "Business case: predicting prices\nA real-estate company wants to predict the selling price of a house from its size. Later, Ma’roof Coffee uses the same method to plan daily iced-coffee sales. Both data sets are observational: regression describes and predicts relationships under assumptions; it does not prove causes."
   },
   {
     "objectID": "slides/04-3-regression.html#what-is-regression",
     "href": "slides/04-3-regression.html#what-is-regression",
     "title": "Regression",
     "section": "What is regression?",
-    "text": "What is regression?\nRegression analysis predicts a dependent variable \\(Y\\) from one or more independent variables \\(X\\), and shows how \\(Y\\) changes when one \\(X\\) changes while the others stay fixed.\n\n\n\n\n\n\n\n\nType\nPredictors\nExample\n\n\n\n\nSimple linear\none\nhouse price from size\n\n\nMultiple linear\nseveral\nhouse price from size, bedrooms, age and location\n\n\nOther types\n\nlogistic, polynomial, ridge, lasso\n\n\n\nExample used today: a real-estate company predicts the selling price of houses (thousands of dollars) from their size (square feet)."
+    "text": "What is regression?\nRegression analysis predicts a dependent variable \\(Y\\) from one or more independent variables \\(X\\), and shows how \\(Y\\) changes when one \\(X\\) changes while the others stay fixed.\n\n\n\n\n\n\n\n\nType\nPredictors\nExample\n\n\n\n\nSimple linear\none\nhouse price from size\n\n\nMultiple linear\nseveral\nhouse price from size, bedrooms, age and location\n\n\nOther types\n\nlogistic, polynomial, ridge, lasso\n\n\n\nExamples used today: a real-estate company predicts the selling price of houses (thousands of dollars) from their size (square feet); then Ma’roof Coffee predicts daily iced-coffee sales from temperature."
   },
   {
     "objectID": "slides/04-3-regression.html#the-regression-line",
@@ -396,7 +396,7 @@
     "href": "slides/04-3-regression.html#business-case-using-several-predictors",
     "title": "Regression",
     "section": "Business case: using several predictors",
-    "text": "Business case: using several predictors\nA lender considers several recorded characteristics together when predicting spending. Coefficients are conditional associations, and the workbook does not establish reporting periods or causal assignment."
+    "text": "Business case: using several predictors\nSize is not the only thing that affects a house price. The company adds bedrooms, age and location. Each coefficient is an association with the other predictors held fixed, not a proven effect."
   },
   {
     "objectID": "slides/04-3-regression.html#multiple-regression",
@@ -411,6 +411,55 @@
     "title": "Regression",
     "section": "R: Multiple regression",
     "text": "R: Multiple regression\n\nhouses$location &lt;- factor(houses$location)\nmultiple &lt;- lm(price ~ size + bedrooms + age + location, data = houses)\nround(summary(multiple)$coefficients, 3)\n\n            Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept) -398.661     94.742  -4.208    0.014\nsize           0.566      0.085   6.667    0.003\nbedrooms     -35.752     17.958  -1.991    0.117\nage           -1.315      1.218  -1.080    0.341\nlocation2    -69.423     29.565  -2.348    0.079\nlocation3   -142.360     39.276  -3.625    0.022\n\nc(R2 = summary(multiple)$r.squared, adj_R2 = summary(multiple)$adj.r.squared)\n\n       R2    adj_R2 \n0.9817747 0.9589930"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#maroof-example-how-much-iced-coffee-to-prepare",
+    "href": "slides/04-3-regression.html#maroof-example-how-much-iced-coffee-to-prepare",
+    "title": "Regression",
+    "section": "Ma’roof example: how much iced coffee to prepare?",
+    "text": "Ma’roof example: how much iced coffee to prepare?\nMa’roof Coffee wants to plan how much iced coffee the Abdali café should prepare each day. The manager recorded 30 days of sales with the day’s maximum temperature, whether it was a weekend (1 = Friday or Saturday) and whether a promotion ran (1 = yes). These are observational, illustrative teaching data: regression describes and predicts; it does not prove what causes sales.\n\n\n\nDay\nTemperature (°C)\nWeekend\nPromotion\nCups sold\n\n\n\n\n1\n21\n0\n0\n134\n\n\n2\n33\n0\n1\n250\n\n\n3\n23\n0\n1\n204\n\n\n4\n22\n0\n0\n172\n\n\n\nFirst 4 of 30 days (data/maroof/iced_coffee_days.csv); temperatures range from 18 to 36 °C."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#r-maroof-iced-coffee-data",
+    "href": "slides/04-3-regression.html#r-maroof-iced-coffee-data",
+    "title": "Regression",
+    "section": "R: Ma’roof iced-coffee data",
+    "text": "R: Ma’roof iced-coffee data\n\niced &lt;- read.csv(\"data/maroof/iced_coffee_days.csv\")\niced_simple &lt;- lm(cups ~ temperature, data = iced)\nplot(cups ~ temperature, data = iced, pch = 16,\n     xlab = \"Maximum temperature (°C)\", ylab = \"Iced-coffee cups sold\")\nabline(iced_simple, col = \"#7a1f3d\", lwd = 2)"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#maroof-reading-the-output",
+    "href": "slides/04-3-regression.html#maroof-reading-the-output",
+    "title": "Regression",
+    "section": "Ma’roof: reading the output",
+    "text": "Ma’roof: reading the output\n\n\n\n\n\n\n\n\nOutput\nValue\nMeaning\n\n\n\n\nSlope \\(b_1\\)\n5.94\neach extra degree goes with about 6 more cups sold\n\n\nIntercept \\(b_0\\)\n54.71\npredicted cups at 0 °C (outside the data, so not meaningful)\n\n\n\\(R^2\\)\n0.684\ntemperature explains about 68% of the variation in cups sold\n\n\nResidual standard error\n22.44\ntypical prediction error: about 22 cups\n\n\n95% CI for the slope\n4.4 to 7.5\nplausible range for the extra cups per degree\n\n\nPrediction at 30 °C\n233\ncups to plan for on a 30 °C day\n\n\n\nFitted line: \\(\\widehat{\\text{cups}}=54.71+5.94\\times\\text{temperature}\\)"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#r-maroof-simple-regression",
+    "href": "slides/04-3-regression.html#r-maroof-simple-regression",
+    "title": "Regression",
+    "section": "R: Ma’roof simple regression",
+    "text": "R: Ma’roof simple regression\n\nsummary(iced_simple)\n\n\nCall:\nlm(formula = cups ~ temperature, data = iced)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-45.373 -12.190   0.564   9.223  54.754 \n\nCoefficients:\n            Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  54.7074    20.8966   2.618   0.0141 *  \ntemperature   5.9365     0.7627   7.784 1.77e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 22.44 on 28 degrees of freedom\nMultiple R-squared:  0.6839,    Adjusted R-squared:  0.6726 \nF-statistic: 60.58 on 1 and 28 DF,  p-value: 1.769e-08"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#r-maroof-interval-and-prediction",
+    "href": "slides/04-3-regression.html#r-maroof-interval-and-prediction",
+    "title": "Regression",
+    "section": "R: Ma’roof interval and prediction",
+    "text": "R: Ma’roof interval and prediction\n\nconfint(iced_simple)[\"temperature\", ]\n\n   2.5 %   97.5 % \n4.374138 7.498763 \n\npredict(iced_simple, data.frame(temperature = 30))\n\n       1 \n232.8009"
+  },
+  {
+    "objectID": "slides/04-3-regression.html#maroof-several-predictors",
+    "href": "slides/04-3-regression.html#maroof-several-predictors",
+    "title": "Regression",
+    "section": "Ma’roof: several predictors",
+    "text": "Ma’roof: several predictors\n\nTemperature: about 6.7 more cups per degree, holding weekend and promotion fixed.\nWeekend: about 34 more cups than a weekday at the same temperature.\nPromotion: about 13 more cups, but \\(p=0.067\\): not significant at the 5% level.\n\\(R^2\\) rises from 0.68 to 0.85 (adjusted \\(R^2\\) 0.83).\n\nPromotions were not randomly assigned, so each slope is an association with the other predictors held fixed, not a proven effect."
+  },
+  {
+    "objectID": "slides/04-3-regression.html#r-maroof-multiple-regression",
+    "href": "slides/04-3-regression.html#r-maroof-multiple-regression",
+    "title": "Regression",
+    "section": "R: Ma’roof multiple regression",
+    "text": "R: Ma’roof multiple regression\n\niced_multiple &lt;- lm(cups ~ temperature + weekend + promotion, data = iced)\nround(summary(iced_multiple)$coefficients, 3)\n\n            Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)   22.999     16.094   1.429    0.165\ntemperature    6.664      0.563  11.837    0.000\nweekend       34.002      6.828   4.980    0.000\npromotion     13.261      6.946   1.909    0.067\n\nc(R2 = summary(iced_multiple)$r.squared, adj_R2 = summary(iced_multiple)$adj.r.squared)\n\n       R2    adj_R2 \n0.8495817 0.8322257"
   },
   {
     "objectID": "slides/04-3-regression.html#assumptions-of-linear-regression",
@@ -438,7 +487,7 @@
     "href": "slides/04-3-regression.html#summary",
     "title": "Regression",
     "section": "Summary",
-    "text": "Summary\n\nRegression predicts \\(Y\\) from \\(X\\): \\(\\hat{Y}=b_0+b_1X\\), fitted by least squares.\nThe slope is the change in predicted \\(Y\\) per one-unit change in \\(X\\).\n\\(R^2\\) is the share of variation explained; the residual standard error is the typical prediction error.\nF-test for the whole model; \\(t\\) test for each coefficient.\nCheck linearity, independence, constant variance, normal errors and multicollinearity.\nA strong fit shows association, not causation.\nR: lm(), summary(), confint(), predict(), plot(fitted, resid), qqnorm().\n\nFull explanations, more examples and all R code: Part 4 lecture notes"
+    "text": "Summary\n\nRegression predicts \\(Y\\) from \\(X\\): \\(\\hat{Y}=b_0+b_1X\\), fitted by least squares.\nThe slope is the change in predicted \\(Y\\) per one-unit change in \\(X\\).\n\\(R^2\\) is the share of variation explained; the residual standard error is the typical prediction error.\nF-test for the whole model; \\(t\\) test for each coefficient.\nCheck linearity, independence, constant variance, normal errors and multicollinearity.\nA strong fit shows association, not causation.\nR: lm(), summary(), confint(), predict(), plot(fitted, resid), qqnorm().\n\nAll the R code on these slides: 04-3-regression.R"
   },
   {
     "objectID": "slides/02-2-numerical-measures.html#business-case-summarizing-order-line-sales",
@@ -658,32 +707,144 @@
     "text": "Summary\n\n\n\n\n\n\n\n\nPurpose\nMeasures\nR\n\n\n\n\nCentre\nmean, median, mode\nmean(), median(), table()\n\n\nSpread\nrange, MAD, variance, SD\nrange(), var(), sd()\n\n\nRelative spread\ncoefficient of variation\nsd(x) / mean(x)\n\n\nAssociation\ncovariance, correlation\ncov(), cor()\n\n\nShape\nskewness\ne1071::skewness()\n\n\nPosition\npercentiles, quartiles, IQR\nquantile(), IQR(), boxplot()\n\n\n\n\nThe mean, SD and range are sensitive to outliers; the median and IQR are robust.\nCorrelation measures only linear relationships and does not prove causation.\n\nFull explanations, more examples and all R code: Part 2 lecture notes"
   },
   {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html",
-    "href": "lessons/04-statistical-inference-and-estimation.html",
-    "title": "Statistical inference and estimation",
+    "objectID": "lessons/02-descriptive-statistics.html",
+    "href": "lessons/02-descriptive-statistics.html",
+    "title": "Part 2: Descriptive Statistics",
     "section": "",
-    "text": "Read each topic and run the Try this in R examples beside it."
+    "text": "This notebook combines the descriptive-statistics teaching material with all 20 executable R examples. Read each topic, then run its Try this in R example in Positron. Open the top-level course folder first and run Example 1 to load students; later examples reuse it."
   },
   {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-02",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-02",
-    "title": "Statistical inference and estimation",
-    "section": "4.1 Statistical inference and estimation",
-    "text": "4.1 Statistical inference and estimation"
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-01",
+    "href": "lessons/02-descriptive-statistics.html#source-title-01",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "307312 Applied Statistics for Business",
+    "text": "307312 Applied Statistics for Business"
   },
   {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-03",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-03",
-    "title": "Statistical inference and estimation",
-    "section": "4.2 Hypothesis testing",
-    "text": "4.2 Hypothesis testing"
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-07",
+    "href": "lessons/02-descriptive-statistics.html#source-title-07",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Types of Data & Levels of Measurements",
+    "text": "Types of Data & Levels of Measurements"
   },
   {
-    "objectID": "lessons/04-statistical-inference-and-estimation.html#part3-04",
-    "href": "lessons/04-statistical-inference-and-estimation.html#part3-04",
-    "title": "Statistical inference and estimation",
-    "section": "4.3 Regression",
-    "text": "4.3 Regression"
+    "objectID": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
+    "href": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Data collection and survey quality",
+    "text": "Data collection and survey quality\nBefore summarizing data, ask how they were obtained.\n\nSource: Are suitable data already available, or must we collect them?\nSelection: Who or what should be included?\nMeasurement: How will we obtain comparable, trustworthy answers?\n\nBy the end of this section, you should be able to select a collection approach, justify a survey mode and sampling method, and identify likely survey errors."
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-13",
+    "href": "lessons/02-descriptive-statistics.html#source-title-13",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Descriptive Statistics Tools",
+    "text": "Descriptive Statistics Tools"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-20",
+    "href": "lessons/02-descriptive-statistics.html#source-title-20",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Data Visualization",
+    "text": "Data Visualization"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-35",
+    "href": "lessons/02-descriptive-statistics.html#source-title-35",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Numerical Measures in Descriptive Statistics",
+    "text": "Numerical Measures in Descriptive Statistics"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-57",
+    "href": "lessons/02-descriptive-statistics.html#source-title-57",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Measures of Association",
+    "text": "Measures of Association\n\nCovariance and Coefficient of Correlation"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-65",
+    "href": "lessons/02-descriptive-statistics.html#source-title-65",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Measures of Distribution",
+    "text": "Measures of Distribution\n\nSymmetry and Skewness"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#source-title-70",
+    "href": "lessons/02-descriptive-statistics.html#source-title-70",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Percentiles, Quartiles and Boxplots",
+    "text": "Percentiles, Quartiles and Boxplots"
+  },
+  {
+    "objectID": "lessons/02-descriptive-statistics.html#review-together",
+    "href": "lessons/02-descriptive-statistics.html#review-together",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "Review together",
+    "text": "Review together\n\nWhich tables summarize a single variable, and which compare two variables?\nWhich charts suit categorical data, and which suit numerical data?\nWhen should observations be joined by a line? How does a dot plot differ from a histogram?\nHow do the mean and median describe different aspects of the same distribution?\nWhich dispersion measures retain the original units, and which do not?\nWhat do the 90th percentile and the quartiles tell us about the data?\nWhy does an outlier flag call for investigation rather than automatic deletion?"
+  },
+  {
+    "objectID": "extended-cases/index.html",
+    "href": "extended-cases/index.html",
+    "title": "Extended scenarios",
+    "section": "",
+    "text": "Apply the course methods to another business setting after the relevant course topics.\nEach case stays together as one notebook, with a worked analysis and independent business tasks.\nYour instructor may assign selected cases or sections; the extended cases are optional.\nANOVA, forecasting and process control include introductions and are marked as extensions.\nCases 1–6 draw on Berenson, Levine and Krehbiel’s Basic Business Statistics: Concepts and Applications, ninth edition. Each identifies its source, observational unit and limits; Oxford uses reported summary inputs rather than raw box weights."
+  },
+  {
+    "objectID": "extended-cases/index.html#downloads",
+    "href": "extended-cases/index.html#downloads",
+    "title": "Extended scenarios",
+    "section": "Downloads",
+    "text": "Downloads\n\nPositron files (.zip) — editable notebooks and data for running the code.\nPDF collection (.zip) — all lessons and scenarios for reading.\n\nHome"
+  },
+  {
+    "objectID": "course/part-3.html",
+    "href": "course/part-3.html",
+    "title": "Probability distributions",
+    "section": "",
+    "text": "Random variables and the main discrete and continuous probability distributions, taught through the Ma’roof Coffee business case with numbered R examples (R 2.1.1 to R 2.1.18) and practice exercises.\n\nSlides: PDF · R code (.R)\n\nThe R code file contains every numbered example from the slides. Example R 2.1.18 needs the fitdistrplus package: run install.packages(\"fitdistrplus\") once.\nHome"
+  },
+  {
+    "objectID": "course/part-1.html",
+    "href": "course/part-1.html",
+    "title": "Part 1: Introduction to R",
+    "section": "",
+    "text": "One concise, runnable notebook covers R and Positron, basic programming, data frames, dplyr, conventional plots and ggplot2 pipelines.\n\nIntroduction to R: HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "307312 Applied Statistics for Business",
+    "section": "",
+    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability distributions\nPart 4 - Statistical inference: 4.1 estimation, 4.2 hypothesis testing, 4.3 regression"
+  },
+  {
+    "objectID": "index.html#course-material",
+    "href": "index.html#course-material",
+    "title": "307312 Applied Statistics for Business",
+    "section": "",
+    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability distributions\nPart 4 - Statistical inference: 4.1 estimation, 4.2 hypothesis testing, 4.3 regression"
+  },
+  {
+    "objectID": "index.html#other-downloads",
+    "href": "index.html#other-downloads",
+    "title": "307312 Applied Statistics for Business",
+    "section": "Other Downloads",
+    "text": "Other Downloads\n\nDownload R code files\nPDF collection (.zip)\nExtended scenarios"
+  },
+  {
+    "objectID": "course/part-2.html",
+    "href": "course/part-2.html",
+    "title": "Part 2: Descriptive Statistics",
+    "section": "",
+    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nSlides (for presenting in class):\n\n2.1 Data, tables and charts\n2.2 Numerical measures\n\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
+  },
+  {
+    "objectID": "course/part-4.html",
+    "href": "course/part-4.html",
+    "title": "Statistical inference",
+    "section": "",
+    "text": "Part 4 has three sub-parts. Each has its slides and one R script with the examples from those slides. Work through them in order.\n\n4.1 Introduction to estimation: sampling distributions, the central limit theorem and confidence intervals, with the Ma’roof Coffee case and R examples R 2.2.1 to R 2.2.9. Slides (PDF) · R code (.R)\n4.2 Hypothesis testing: \\(t\\) tests, proportion tests, chi-square and ANOVA. Slides · R code (.R)\n4.3 Regression: simple and multiple linear regression and checking the assumptions. Slides · R code (.R)\n\nHome"
   },
   {
     "objectID": "lessons/01-introduction-to-r.html",
@@ -782,146 +943,6 @@
     "title": "Introduction to R",
     "section": "Sources",
     "text": "Sources\nCondensed and adapted from the four supplied 307307 R introduction notebooks and their images, retained in the course reference history. The Superstore CSV is unchanged tutorial data supplied with those materials. The original pipe and Grammar of Graphics illustrations are retained unchanged from the supplied 307307 material. The car examples use the built-in R datasets::mtcars data and the units/provenance documented in ?mtcars.\nOfficial references: R project contributors, Introduction to R, dplyr, ggplot2, Quarto with R, and Positron workspace layout."
-  },
-  {
-    "objectID": "course/part-4.html",
-    "href": "course/part-4.html",
-    "title": "Statistical inference and estimation",
-    "section": "",
-    "text": "Start with inference, sampling distributions, the central limit theorem and confidence intervals. Continue with hypothesis testing and regression.\n\n4.1 Introduction to estimation, with the Ma’roof Coffee case and R examples R 2.2.1 to R 2.2.11: Slides (PDF) · R code (.R)\nSlides for presenting in class:\n\n4.2 Hypothesis testing\n4.3 Regression\n\nLecture notes (full explanations and all R examples for estimation, hypothesis testing and regression): HTML · PDF · R code (.R)\n\nHome"
-  },
-  {
-    "objectID": "course/part-2.html",
-    "href": "course/part-2.html",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "",
-    "text": "Read the explanations and run the 20 R examples in one notebook. The examples use the supplied student dataset and a historical airline time series.\n\nSlides (for presenting in class):\n\n2.1 Data, tables and charts\n2.2 Numerical measures\n\nLecture notes (full explanations and all R examples): HTML · PDF · R code (.R)\n\nHome"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "307312 Applied Statistics for Business",
-    "section": "",
-    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability distributions\nPart 4 - Statistical inference and estimation"
-  },
-  {
-    "objectID": "index.html#course-material",
-    "href": "index.html#course-material",
-    "title": "307312 Applied Statistics for Business",
-    "section": "",
-    "text": "Part 1 - Introduction to R\nPart 2 - Descriptive Statistics\nPart 3 - Probability distributions\nPart 4 - Statistical inference and estimation"
-  },
-  {
-    "objectID": "index.html#other-downloads",
-    "href": "index.html#other-downloads",
-    "title": "307312 Applied Statistics for Business",
-    "section": "Other Downloads",
-    "text": "Other Downloads\n\nDownload R code files\nPDF collection (.zip)\nExtended scenarios"
-  },
-  {
-    "objectID": "course/part-1.html",
-    "href": "course/part-1.html",
-    "title": "Part 1: Introduction to R",
-    "section": "",
-    "text": "One concise, runnable notebook covers R and Positron, basic programming, data frames, dplyr, conventional plots and ggplot2 pipelines.\n\nIntroduction to R: HTML · PDF · R code (.R)\n\nHome"
-  },
-  {
-    "objectID": "course/part-3.html",
-    "href": "course/part-3.html",
-    "title": "Probability distributions",
-    "section": "",
-    "text": "Random variables and the main discrete and continuous probability distributions, taught through the Ma’roof Coffee business case with numbered R examples (R 2.1.1 to R 2.1.18) and practice exercises.\n\nSlides: PDF · R code (.R)\n\nThe R code file contains every numbered example from the slides. Example R 2.1.18 needs the fitdistrplus package: run install.packages(\"fitdistrplus\") once.\nHome"
-  },
-  {
-    "objectID": "extended-cases/index.html",
-    "href": "extended-cases/index.html",
-    "title": "Extended scenarios",
-    "section": "",
-    "text": "Apply the course methods to another business setting after the relevant course topics.\nEach case stays together as one notebook, with a worked analysis and independent business tasks.\nYour instructor may assign selected cases or sections; the extended cases are optional.\nANOVA, forecasting and process control include introductions and are marked as extensions.\nCases 1–6 draw on Berenson, Levine and Krehbiel’s Basic Business Statistics: Concepts and Applications, ninth edition. Each identifies its source, observational unit and limits; Oxford uses reported summary inputs rather than raw box weights."
-  },
-  {
-    "objectID": "extended-cases/index.html#downloads",
-    "href": "extended-cases/index.html#downloads",
-    "title": "Extended scenarios",
-    "section": "Downloads",
-    "text": "Downloads\n\nPositron files (.zip) — editable notebooks and data for running the code.\nPDF collection (.zip) — all lessons and scenarios for reading.\n\nHome"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html",
-    "href": "lessons/02-descriptive-statistics.html",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "",
-    "text": "This notebook combines the descriptive-statistics teaching material with all 20 executable R examples. Read each topic, then run its Try this in R example in Positron. Open the top-level course folder first and run Example 1 to load students; later examples reuse it."
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-01",
-    "href": "lessons/02-descriptive-statistics.html#source-title-01",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "307312 Applied Statistics for Business",
-    "text": "307312 Applied Statistics for Business"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-07",
-    "href": "lessons/02-descriptive-statistics.html#source-title-07",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Types of Data & Levels of Measurements",
-    "text": "Types of Data & Levels of Measurements"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
-    "href": "lessons/02-descriptive-statistics.html#data-collection-and-survey-quality",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Data collection and survey quality",
-    "text": "Data collection and survey quality\nBefore summarizing data, ask how they were obtained.\n\nSource: Are suitable data already available, or must we collect them?\nSelection: Who or what should be included?\nMeasurement: How will we obtain comparable, trustworthy answers?\n\nBy the end of this section, you should be able to select a collection approach, justify a survey mode and sampling method, and identify likely survey errors."
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-13",
-    "href": "lessons/02-descriptive-statistics.html#source-title-13",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Descriptive Statistics Tools",
-    "text": "Descriptive Statistics Tools"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-20",
-    "href": "lessons/02-descriptive-statistics.html#source-title-20",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Data Visualization",
-    "text": "Data Visualization"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-35",
-    "href": "lessons/02-descriptive-statistics.html#source-title-35",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Numerical Measures in Descriptive Statistics",
-    "text": "Numerical Measures in Descriptive Statistics"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-57",
-    "href": "lessons/02-descriptive-statistics.html#source-title-57",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Measures of Association",
-    "text": "Measures of Association\n\nCovariance and Coefficient of Correlation"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-65",
-    "href": "lessons/02-descriptive-statistics.html#source-title-65",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Measures of Distribution",
-    "text": "Measures of Distribution\n\nSymmetry and Skewness"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#source-title-70",
-    "href": "lessons/02-descriptive-statistics.html#source-title-70",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Percentiles, Quartiles and Boxplots",
-    "text": "Percentiles, Quartiles and Boxplots"
-  },
-  {
-    "objectID": "lessons/02-descriptive-statistics.html#review-together",
-    "href": "lessons/02-descriptive-statistics.html#review-together",
-    "title": "Part 2: Descriptive Statistics",
-    "section": "Review together",
-    "text": "Review together\n\nWhich tables summarize a single variable, and which compare two variables?\nWhich charts suit categorical data, and which suit numerical data?\nWhen should observations be joined by a line? How does a dot plot differ from a histogram?\nHow do the mean and median describe different aspects of the same distribution?\nWhich dispersion measures retain the original units, and which do not?\nWhat do the 90th percentile and the quartiles tell us about the data?\nWhy does an outlier flag call for investigation rather than automatic deletion?"
   },
   {
     "objectID": "slides/02-1-data-tables-and-charts.html#what-is-statistics",
@@ -1155,25 +1176,25 @@
     "text": "Summary\n\n\n\n\n\n\n\n\nData\nOne variable\nTwo variables\n\n\n\n\nCategorical\nfrequency table, bar chart, pie chart, Pareto chart\ncontingency table, side-by-side bar chart\n\n\nNumerical\ngrouped frequency table, dot plot, histogram\nscatter plot\n\n\nOver time\nline chart\n\n\n\n\n\nKnow the type and level of each variable before choosing a table or chart.\nHow the data were collected decides how far the results can be trusted.\nR: read.csv(), table(), prop.table(), cut(), addmargins(), barplot(), pie(), hist(), stripchart(), plot().\n\nFull explanations, more examples and all R code: Part 2 lecture notes"
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#business-case-did-a-store-display-change-weekly-sales",
-    "href": "slides/04-2-hypothesis-testing.html#business-case-did-a-store-display-change-weekly-sales",
+    "objectID": "slides/04-2-hypothesis-testing.html#business-case-maroof-coffee-checks-its-decisions",
+    "href": "slides/04-2-hypothesis-testing.html#business-case-maroof-coffee-checks-its-decisions",
     "title": "Hypothesis testing",
-    "section": "Business case: did a store display change weekly sales?",
-    "text": "Business case: did a store display change weekly sales?\nStores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets."
+    "section": "Business case: Ma’roof Coffee checks its decisions",
+    "text": "Business case: Ma’roof Coffee checks its decisions\n\n\nMa’roof Coffee collects data every day: pack weights, delivery times, drink preparation times, branch sales and customer surveys.\nHypothesis testing helps the managers decide whether a difference they see is real evidence or could be chance.\nAll Ma’roof numbers on these slides are illustrative teaching data."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",
     "href": "slides/04-2-hypothesis-testing.html#what-is-hypothesis-testing",
     "title": "Hypothesis testing",
     "section": "What is hypothesis testing?",
-    "text": "What is hypothesis testing?\nA method that uses sample data to decide whether there is enough evidence for a claim about a population.\nBusiness questions it answers:\n\nDoes a new marketing campaign increase customer engagement?\nDoes a redesigned website improve conversion rates?\nDoes a new supplier lead to fewer defective products?\nDoes training improve sales team performance?\nIs customer satisfaction different between two branches?\n\nThe answer is never “proven”; it is “the data give enough evidence” or “they do not”."
+    "text": "What is hypothesis testing?\nA method that uses sample data to decide whether there is enough evidence for a claim about a population.\nQuestions Ma’roof can answer with it:\n\nAre online orders delivered in the promised time?\nDid barista training make drink preparation faster?\nDo the Abdali and Sweifieh cafés sell different amounts per day?\nDid a discount voucher bring more customers back?\nDo customers rate the three coffee blends differently?\n\nThe answer is never “proven”; it is “the data give enough evidence” or “they do not”."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#null-and-alternative-hypotheses",
     "href": "slides/04-2-hypothesis-testing.html#null-and-alternative-hypotheses",
     "title": "Hypothesis testing",
     "section": "Null and alternative hypotheses",
-    "text": "Null and alternative hypotheses\nA company claims its average delivery time is 3 days.\n\n\n\n\n\n\n\n\n\nStatement\nSymbols\n\n\n\n\nNull hypothesis \\(H_0\\)\nno difference: the mean is 3 days\n\\(H_0:\\ \\mu=3\\)\n\n\nAlternative hypothesis \\(H_a\\)\nthere is a difference: the mean is not 3 days\n\\(H_a:\\ \\mu\\neq3\\)\n\n\n\n\n\\(H_0\\) is the baseline. The burden of proof is on \\(H_a\\).\nWe either reject \\(H_0\\) or fail to reject it. We never “accept” \\(H_0\\).\nWhy? To show “all students live in Amman” we would need to check everyone; one student who lives elsewhere is enough to reject it."
+    "text": "Null and alternative hypotheses\nMa’roof promises an average delivery time of 75 minutes for online orders.\n\n\n\n\n\n\n\n\n\nStatement\nSymbols\n\n\n\n\nNull hypothesis \\(H_0\\)\nno difference: the mean is 75 minutes\n\\(H_0:\\ \\mu=75\\)\n\n\nAlternative hypothesis \\(H_a\\)\nthere is a difference: the mean is not 75 minutes\n\\(H_a:\\ \\mu\\neq75\\)\n\n\n\n\n\\(H_0\\) is the baseline. The burden of proof is on \\(H_a\\).\nWe either reject \\(H_0\\) or fail to reject it. We never “accept” \\(H_0\\).\nWhy? To show “every Ma’roof pack weighs at least 250 g” we would need to weigh every pack; one underweight pack is enough to reject it."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#key-concepts",
@@ -1201,7 +1222,7 @@
     "href": "slides/04-2-hypothesis-testing.html#type-i-and-type-ii-errors",
     "title": "Hypothesis testing",
     "section": "Type I and Type II errors",
-    "text": "Type I and Type II errors\n\n\n\n\n\n\n\n\n\n\\(H_0\\) is true\n\\(H_0\\) is false\n\n\n\n\nReject \\(H_0\\)\nType I error (false alarm), probability \\(\\alpha\\)\ncorrect decision\n\n\nFail to reject \\(H_0\\)\ncorrect decision\nType II error (missed effect)\n\n\n\nExample: a company tests whether a new drug works.\n\nType I: it concludes the drug works when it does not, leading to recalls and damaged reputation.\nType II: it misses a drug that really works, losing revenue and a useful product.\n\nLowering \\(\\alpha\\) reduces Type I errors but makes Type II errors more likely, unless the sample is larger."
+    "text": "Type I and Type II errors\n\n\n\n\n\n\n\n\n\n\\(H_0\\) is true\n\\(H_0\\) is false\n\n\n\n\nReject \\(H_0\\)\nType I error (false alarm), probability \\(\\alpha\\)\ncorrect decision\n\n\nFail to reject \\(H_0\\)\ncorrect decision\nType II error (missed effect)\n\n\n\nExample: Ma’roof tests whether a packing machine fills packs with the right mean weight (\\(H_0\\): it does).\n\nType I: it stops and recalibrates a machine that was fine, losing production time.\nType II: it keeps a faulty machine running, selling underweight packs and losing customer trust.\n\nLowering \\(\\alpha\\) reduces Type I errors but makes Type II errors more likely, unless the sample is larger."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#choosing-the-right-test",
@@ -1215,28 +1236,28 @@
     "href": "slides/04-2-hypothesis-testing.html#business-case-checking-a-target-average",
     "title": "Hypothesis testing",
     "section": "Business case: checking a target average",
-    "text": "Business case: checking a target average\nA quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction."
+    "text": "Business case: checking a target average\nMa’roof’s managers compare a sample mean with a promised or planned value. The population standard deviation is unknown, so they use a \\(t\\) test. A two-sided test asks whether the mean differs in either direction."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#one-sample-t-test-two-tails",
     "href": "slides/04-2-hypothesis-testing.html#one-sample-t-test-two-tails",
     "title": "Hypothesis testing",
     "section": "One-sample \\(t\\) test, two tails",
-    "text": "One-sample \\(t\\) test, two tails\nA logistics company believes its mean delivery time is 3 days. A sample of 40 deliveries gives \\(\\bar{x}=3.4\\) days, \\(s=1.37\\). Test at \\(\\alpha=0.05\\).\n\n\n\\(H_0:\\ \\mu=3 \\qquad H_a:\\ \\mu\\neq3\\)\n\\[t=\\frac{3.4-3}{1.37/\\sqrt{40}}\\approx1.84\\]\n\\(p=0.073&gt;0.05\\), so we fail to reject \\(H_0\\).\nThe data do not give enough evidence that the mean differs from 3 days.\n\nWith the raw data: t.test(times, mu = 3)."
+    "text": "One-sample \\(t\\) test, two tails\nMa’roof promises a mean delivery time of 75 minutes. A sample of 40 online orders gives \\(\\bar{x}=76.6\\) minutes, \\(s=5.5\\) minutes. Test at \\(\\alpha=0.05\\).\n\n\n\\(H_0:\\ \\mu=75 \\qquad H_a:\\ \\mu\\neq75\\)\n\\[t=\\frac{76.6-75}{5.5/\\sqrt{40}}\\approx1.84\\]\n\\(p=0.073&gt;0.05\\), so we fail to reject \\(H_0\\).\nThe data do not give enough evidence that the mean delivery time differs from 75 minutes.\n\nWith the raw data: t.test(times, mu = 75)."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-one-sample-t-test-two-tails",
     "href": "slides/04-2-hypothesis-testing.html#r-one-sample-t-test-two-tails",
     "title": "Hypothesis testing",
     "section": "R: One-sample \\(t\\) test, two tails",
-    "text": "R: One-sample \\(t\\) test, two tails\n\nn &lt;- 40; xbar &lt;- 3.4; s &lt;- 1.37375\nt_stat &lt;- (xbar - 3) / (s / sqrt(n))\np_value &lt;- 2 * pt(abs(t_stat), df = n - 1,\n                  lower.tail = FALSE)\nc(t = t_stat, p_value = p_value)\n\n         t    p_value \n1.84154477 0.07315655"
+    "text": "R: One-sample \\(t\\) test, two tails\n\nn &lt;- 40; xbar &lt;- 76.6; s &lt;- 5.5\nt_stat &lt;- (xbar - 75) / (s / sqrt(n))\np_value &lt;- 2 * pt(abs(t_stat), df = n - 1,\n                  lower.tail = FALSE)\nc(t = t_stat, p_value = p_value)\n\n         t    p_value \n1.83987064 0.07340735"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#one-sample-t-test-one-tail",
     "href": "slides/04-2-hypothesis-testing.html#one-sample-t-test-one-tail",
     "title": "Hypothesis testing",
     "section": "One-sample \\(t\\) test, one tail",
-    "text": "One-sample \\(t\\) test, one tail\nA factory believes its daily output is more than 500 units. Over 30 days: \\(\\bar{x}=520\\), \\(s^2=340.07\\). Test at \\(\\alpha=0.05\\).\n\\(H_0:\\ \\mu\\le500 \\qquad H_a:\\ \\mu&gt;500\\) (upper tail)\n\\[t=\\frac{520-500}{\\sqrt{340.07/30}}\\approx5.94\\]\n\\(p&lt;0.001\\), so we reject \\(H_0\\): mean output is above 500 units."
+    "text": "One-sample \\(t\\) test, one tail\nMa’roof’s roastery believes it roasts more than 500 kg of coffee a day. Over 30 days: \\(\\bar{x}=520\\) kg, \\(s^2=340.07\\). Test at \\(\\alpha=0.05\\).\n\\(H_0:\\ \\mu\\le500 \\qquad H_a:\\ \\mu&gt;500\\) (upper tail)\n\\[t=\\frac{520-500}{\\sqrt{340.07/30}}\\approx5.94\\]\n\\(p&lt;0.001\\), so we reject \\(H_0\\): the mean daily roast is above 500 kg."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-one-sample-t-test-one-tail",
@@ -1246,81 +1267,81 @@
     "text": "R: One-sample \\(t\\) test, one tail\n\nt_stat &lt;- (520 - 500) / sqrt(340.07 / 30)\nc(t = t_stat, critical = qt(0.95, df = 29))\n\n       t critical \n5.940274 1.699127 \n\npt(t_stat, df = 29, lower.tail = FALSE)   # p-value\n\n[1] 9.383092e-07"
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#business-case-comparing-two-independent-groups",
-    "href": "slides/04-2-hypothesis-testing.html#business-case-comparing-two-independent-groups",
+    "objectID": "slides/04-2-hypothesis-testing.html#business-case-comparing-two-groups",
+    "href": "slides/04-2-hypothesis-testing.html#business-case-comparing-two-groups",
     "title": "Hypothesis testing",
-    "section": "Business case: comparing two independent groups",
-    "text": "Business case: comparing two independent groups\nA team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design."
+    "section": "Business case: comparing two groups",
+    "text": "Business case: comparing two groups\nMa’roof compares a numerical outcome between two groups: the same baristas before and after training, or two independent groups such as two cafés or two delivery services. The design decides which \\(t\\) test to use."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#two-sample-t-tests",
     "href": "slides/04-2-hypothesis-testing.html#two-sample-t-tests",
     "title": "Hypothesis testing",
     "section": "Two-sample \\(t\\) tests",
-    "text": "Two-sample \\(t\\) tests\n\n\n\n\n\n\n\n\nDesign\nExample\nR\n\n\n\n\nPaired (dependent): same people measured twice\nexam scores before and after a tutorial\nt.test(after, before, paired = TRUE)\n\n\nIndependent, equal variances (pooled)\nsalaries of male and female graduates\nt.test(x, y, var.equal = TRUE)\n\n\nIndependent, unequal variances (Welch)\nsalaries in two majors\nt.test(x, y) (Welch is R’s default)\n\n\n\n\\(H_0\\): the two population means are equal (or the mean difference is 0)."
+    "text": "Two-sample \\(t\\) tests\n\n\n\n\n\n\n\n\nDesign\nMa’roof example\nR\n\n\n\n\nPaired (dependent): same baristas measured twice\ndrink preparation time before and after training\nt.test(before, after, paired = TRUE)\n\n\nIndependent, equal variances (pooled)\ndaily sales at Abdali and Sweifieh\nt.test(x, y, var.equal = TRUE)\n\n\nIndependent, unequal variances (Welch)\ndelivery times: own drivers vs a delivery app\nt.test(x, y) (Welch is R’s default)\n\n\n\n\\(H_0\\): the two population means are equal (or the mean difference is 0)."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#paired-t-test-online-tutorial",
-    "href": "slides/04-2-hypothesis-testing.html#paired-t-test-online-tutorial",
+    "objectID": "slides/04-2-hypothesis-testing.html#paired-t-test-barista-training",
+    "href": "slides/04-2-hypothesis-testing.html#paired-t-test-barista-training",
     "title": "Hypothesis testing",
-    "section": "Paired \\(t\\) test: online tutorial",
-    "text": "Paired \\(t\\) test: online tutorial\nDid students who took an online tutorial score higher on the second exam than the first? \\(H_a\\): mean of (score2 − score1) \\(&gt;0\\).\n\\(p=0.0017\\): reject \\(H_0\\); scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it caused the rise."
+    "section": "Paired \\(t\\) test: barista training",
+    "text": "Paired \\(t\\) test: barista training\n20 baristas were timed (seconds per drink) before and after a training course. Did preparation time fall? \\(H_a\\): mean of (before − after) \\(&gt;0\\).\n\\(p=0.0015\\): reject \\(H_0\\); preparation time fell by 3.05 seconds on average. There was no comparison group, so the training alone may not have caused the change (baristas also gain experience over time)."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#r-paired-t-test-online-tutorial",
-    "href": "slides/04-2-hypothesis-testing.html#r-paired-t-test-online-tutorial",
+    "objectID": "slides/04-2-hypothesis-testing.html#r-paired-t-test-barista-training",
+    "href": "slides/04-2-hypothesis-testing.html#r-paired-t-test-barista-training",
     "title": "Hypothesis testing",
-    "section": "R: Paired \\(t\\) test: online tutorial",
-    "text": "R: Paired \\(t\\) test: online tutorial\n\npaired &lt;- read.csv(\"data/inferential-statistics/paired_scores.csv\")\nt.test(paired$score2, paired$score1, paired = TRUE, alternative = \"greater\")\n\n\n    Paired t-test\n\ndata:  paired$score2 and paired$score1\nt = 3.188, df = 29, p-value = 0.001711\nalternative hypothesis: true mean difference is greater than 0\n95 percent confidence interval:\n 1.338791      Inf\nsample estimates:\nmean difference \n       2.866667"
+    "section": "R: Paired \\(t\\) test: barista training",
+    "text": "R: Paired \\(t\\) test: barista training\n\ntraining &lt;- read.csv(\"data/maroof/barista_training.csv\")\nt.test(training$before, training$after, paired = TRUE, alternative = \"greater\")\n\n\n    Paired t-test\n\ndata:  training$before and training$after\nt = 3.4047, df = 19, p-value = 0.001486\nalternative hypothesis: true mean difference is greater than 0\n95 percent confidence interval:\n 1.501002      Inf\nsample estimates:\nmean difference \n           3.05"
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#independent-t-test-graduate-salaries",
-    "href": "slides/04-2-hypothesis-testing.html#independent-t-test-graduate-salaries",
+    "objectID": "slides/04-2-hypothesis-testing.html#independent-t-test-two-cafés",
+    "href": "slides/04-2-hypothesis-testing.html#independent-t-test-two-cafés",
     "title": "Hypothesis testing",
-    "section": "Independent \\(t\\) test: graduate salaries",
-    "text": "Independent \\(t\\) test: graduate salaries\nIs the mean annual salary of male and female graduates different? Two-tailed, \\(\\alpha=0.05\\), variances assumed equal.\n\\(p&lt;0.001\\): reject \\(H_0\\). Mean salaries of male and female graduates differ."
+    "section": "Independent \\(t\\) test: two cafés",
+    "text": "Independent \\(t\\) test: two cafés\nDo the Abdali and Sweifieh cafés have different mean daily sales (JD)? 30 days at each café, two-tailed, \\(\\alpha=0.05\\), variances assumed equal (sample SDs 163 and 173 JD).\n\\(p=0.017\\): reject \\(H_0\\). Mean daily sales differ: about 1,485 JD at Abdali and 1,378 JD at Sweifieh."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#r-independent-t-test-graduate-salaries",
-    "href": "slides/04-2-hypothesis-testing.html#r-independent-t-test-graduate-salaries",
+    "objectID": "slides/04-2-hypothesis-testing.html#r-independent-t-test-two-cafés",
+    "href": "slides/04-2-hypothesis-testing.html#r-independent-t-test-two-cafés",
     "title": "Hypothesis testing",
-    "section": "R: Independent \\(t\\) test: graduate salaries",
-    "text": "R: Independent \\(t\\) test: graduate salaries\n\nsalaries &lt;- read.csv(\"data/inferential-statistics/graduate_salaries.csv\")\nt.test(salaries$male, salaries$female, var.equal = TRUE)\n\n\n    Two Sample t-test\n\ndata:  salaries$male and salaries$female\nt = 4.3077, df = 58, p-value = 6.453e-05\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n  5429.062 14854.493\nsample estimates:\nmean of x mean of y \n 46465.25  36323.47"
+    "section": "R: Independent \\(t\\) test: two cafés",
+    "text": "R: Independent \\(t\\) test: two cafés\n\nsales &lt;- read.csv(\"data/maroof/branch_sales.csv\")\nt.test(sales$abdali, sales$sweifieh, var.equal = TRUE)\n\n\n    Two Sample t-test\n\ndata:  sales$abdali and sales$sweifieh\nt = 2.453, df = 58, p-value = 0.01719\nalternative hypothesis: true difference in means is not equal to 0\n95 percent confidence interval:\n  19.61301 193.58699\nsample estimates:\nmean of x mean of y \n   1484.5    1377.9"
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#welch-t-test-two-majors",
-    "href": "slides/04-2-hypothesis-testing.html#welch-t-test-two-majors",
+    "objectID": "slides/04-2-hypothesis-testing.html#welch-t-test-delivery-services",
+    "href": "slides/04-2-hypothesis-testing.html#welch-t-test-delivery-services",
     "title": "Hypothesis testing",
-    "section": "Welch \\(t\\) test: two majors",
-    "text": "Welch \\(t\\) test: two majors\nDo female political science graduates earn more than social science graduates? One-tailed, \\(\\alpha=0.01\\), unequal variances.\n\\(p=0.018&gt;0.01\\): fail to reject \\(H_0\\). Not enough evidence at the 1% level that political science salaries are higher."
+    "section": "Welch \\(t\\) test: delivery services",
+    "text": "Welch \\(t\\) test: delivery services\nDo orders delivered by a delivery app take longer than orders delivered by Ma’roof’s own drivers? 30 orders each, one-tailed, \\(\\alpha=0.01\\), unequal variances.\n\\(p=0.020&gt;0.01\\): fail to reject \\(H_0\\). Not enough evidence at the 1% level that app deliveries are slower (it would be significant at 5%)."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#r-welch-t-test-two-majors",
-    "href": "slides/04-2-hypothesis-testing.html#r-welch-t-test-two-majors",
+    "objectID": "slides/04-2-hypothesis-testing.html#r-welch-t-test-delivery-services",
+    "href": "slides/04-2-hypothesis-testing.html#r-welch-t-test-delivery-services",
     "title": "Hypothesis testing",
-    "section": "R: Welch \\(t\\) test: two majors",
-    "text": "R: Welch \\(t\\) test: two majors\n\nmajors &lt;- read.csv(\"data/inferential-statistics/female_major_salaries.csv\")\nt.test(majors$political_science, majors$social_science,\n       alternative = \"greater\", conf.level = 0.99)\n\n\n    Welch Two Sample t-test\n\ndata:  majors$political_science and majors$social_science\nt = 2.1512, df = 50.421, p-value = 0.01814\nalternative hypothesis: true difference in means is greater than 0\n99 percent confidence interval:\n -324.1923       Inf\nsample estimates:\nmean of x mean of y \n 34882.24  32108.72"
+    "section": "R: Welch \\(t\\) test: delivery services",
+    "text": "R: Welch \\(t\\) test: delivery services\n\ndelivery &lt;- read.csv(\"data/maroof/delivery_times.csv\")\nt.test(delivery$delivery_app, delivery$own_drivers,\n       alternative = \"greater\", conf.level = 0.99)\n\n\n    Welch Two Sample t-test\n\ndata:  delivery$delivery_app and delivery$own_drivers\nt = 2.1229, df = 44.166, p-value = 0.0197\nalternative hypothesis: true difference in means is greater than 0\n99 percent confidence interval:\n -0.4796099        Inf\nsample estimates:\nmean of x mean of y \n 77.66667  74.16667"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#business-case-checking-a-satisfaction-benchmark",
     "href": "slides/04-2-hypothesis-testing.html#business-case-checking-a-satisfaction-benchmark",
     "title": "Hypothesis testing",
     "section": "Business case: checking a satisfaction benchmark",
-    "text": "Business case: checking a satisfaction benchmark\nA service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected."
+    "text": "Business case: checking a satisfaction benchmark\nMa’roof asks whether the share of satisfied customers meets its target. Define “satisfied” before counting, and state how the customers were selected."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#testing-proportions",
     "href": "slides/04-2-hypothesis-testing.html#testing-proportions",
     "title": "Hypothesis testing",
     "section": "Testing proportions",
-    "text": "Testing proportions\nA proportion is the share of a population with a trait: satisfied customers, defective items, conversions.\n\nThe data are categorical (success/failure), not continuous.\nFor large samples the binomial is approximately normal, so we use a \\(z\\) test.\nCondition: \\(np\\ge10\\) and \\(n(1-p)\\ge10\\), using the hypothesised \\(p\\).\n\n\\[z=\\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}\\]\nwhere \\(\\hat{p}\\) is the sample proportion and \\(p_0\\) the value in \\(H_0\\)."
+    "text": "Testing proportions\nA proportion is the share of a population with a trait: satisfied customers, underweight packs, returning customers.\n\nThe data are categorical (success/failure), not continuous.\nFor large samples the binomial is approximately normal, so we use a \\(z\\) test.\nCondition: \\(np\\ge10\\) and \\(n(1-p)\\ge10\\), using the hypothesised \\(p\\).\n\n\\[z=\\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}\\]\nwhere \\(\\hat{p}\\) is the sample proportion and \\(p_0\\) the value in \\(H_0\\)."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#one-sample-proportion-test",
     "href": "slides/04-2-hypothesis-testing.html#one-sample-proportion-test",
     "title": "Hypothesis testing",
     "section": "One-sample proportion test",
-    "text": "One-sample proportion test\nA company claims 75% of customers are satisfied. In a sample of 200, 140 are satisfied (\\(\\hat{p}=0.70\\)).\n\\(H_0:\\ p=0.75 \\qquad H_a:\\ p\\neq0.75\\)\n\\(p\\approx0.10&gt;0.05\\): fail to reject \\(H_0\\). The sample does not give enough evidence that satisfaction differs from 75%."
+    "text": "One-sample proportion test\nMa’roof claims 75% of its customers are satisfied. In a survey of 200 customers, 140 are satisfied (\\(\\hat{p}=0.70\\)).\n\\(H_0:\\ p=0.75 \\qquad H_a:\\ p\\neq0.75\\)\n\\(p\\approx0.10&gt;0.05\\): fail to reject \\(H_0\\). The survey does not give enough evidence that satisfaction differs from 75%."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-one-sample-proportion-test",
@@ -1334,7 +1355,7 @@
     "href": "slides/04-2-hypothesis-testing.html#two-sample-proportion-test",
     "title": "Hypothesis testing",
     "section": "Two-sample proportion test",
-    "text": "Two-sample proportion test\nA new treatment helped 65 of 100 patients; the standard treatment helped 50 of 100.\n\\(H_0:\\ p_1=p_2 \\qquad H_a:\\ p_1&gt;p_2\\)\n\\(p\\approx0.016&lt;0.05\\): reject \\(H_0\\). The new treatment has a higher success rate."
+    "text": "Two-sample proportion test\n200 customers were randomly split into two groups. 65 of 100 customers who received a discount voucher came back within a month; 50 of 100 without a voucher came back.\n\\(H_0:\\ p_1=p_2 \\qquad H_a:\\ p_1&gt;p_2\\)\n\\(p\\approx0.016&lt;0.05\\): reject \\(H_0\\). Customers with a voucher were more likely to return."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-two-sample-proportion-test",
@@ -1344,39 +1365,39 @@
     "text": "R: Two-sample proportion test\n\nprop.test(c(65, 50), c(100, 100), alternative = \"greater\", correct = FALSE)\n\n\n    2-sample test for equality of proportions without continuity correction\n\ndata:  c(65, 50) out of c(100, 100)\nX-squared = 4.6036, df = 1, p-value = 0.01595\nalternative hypothesis: greater\n95 percent confidence interval:\n 0.03633835 1.00000000\nsample estimates:\nprop 1 prop 2 \n  0.65   0.50"
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#business-case-product-preference-across-age-groups",
-    "href": "slides/04-2-hypothesis-testing.html#business-case-product-preference-across-age-groups",
+    "objectID": "slides/04-2-hypothesis-testing.html#business-case-drink-preference-across-age-groups",
+    "href": "slides/04-2-hypothesis-testing.html#business-case-drink-preference-across-age-groups",
     "title": "Hypothesis testing",
-    "section": "Business case: product preference across age groups",
-    "text": "Business case: product preference across age groups\nA retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference."
+    "section": "Business case: drink preference across age groups",
+    "text": "Business case: drink preference across age groups\nMa’roof asks whether the preferred drink is associated with the customer’s age group. The test uses counts and does not show that age causes the preference."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#chi-square-test-of-independence",
     "href": "slides/04-2-hypothesis-testing.html#chi-square-test-of-independence",
     "title": "Hypothesis testing",
     "section": "Chi-square test of independence",
-    "text": "Chi-square test of independence\nAre two categorical variables related? Example: is product preference linked to age group?\n\nPut the observed counts \\(O\\) in a contingency table.\nFind the expected count for each cell if the variables were independent: \\[E=\\frac{\\text{row total}\\times\\text{column total}}{\\text{grand total}}\\]\nCompute \\(\\displaystyle\\chi^2=\\sum\\frac{(O-E)^2}{E}\\), with \\(df=(\\text{rows}-1)(\\text{columns}-1)\\).\nA large \\(\\chi^2\\) (small p-value) means the observed counts are far from independence.\n\n\\(H_0\\): the variables are independent (no association). \\(\\quad H_a\\): they are associated."
+    "text": "Chi-square test of independence\nAre two categorical variables related? Example: is drink preference linked to age group?\n\nPut the observed counts \\(O\\) in a contingency table.\nFind the expected count for each cell if the variables were independent: \\[E=\\frac{\\text{row total}\\times\\text{column total}}{\\text{grand total}}\\]\nCompute \\(\\displaystyle\\chi^2=\\sum\\frac{(O-E)^2}{E}\\), with \\(df=(\\text{rows}-1)(\\text{columns}-1)\\).\nA large \\(\\chi^2\\) (small p-value) means the observed counts are far from independence.\n\n\\(H_0\\): the variables are independent (no association). \\(\\quad H_a\\): they are associated."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#chi-square-example-beverages-and-age",
-    "href": "slides/04-2-hypothesis-testing.html#chi-square-example-beverages-and-age",
+    "objectID": "slides/04-2-hypothesis-testing.html#chi-square-example-drinks-and-age",
+    "href": "slides/04-2-hypothesis-testing.html#chi-square-example-drinks-and-age",
     "title": "Hypothesis testing",
-    "section": "Chi-square example: beverages and age",
-    "text": "Chi-square example: beverages and age\nObserved counts (200 customers)\n\n\n\nAge\nProduct A\nProduct B\nTotal\n\n\n\n\nUnder 30\n30\n40\n70\n\n\n30 to 50\n50\n30\n80\n\n\nOver 50\n20\n30\n50\n\n\nTotal\n100\n100\n200\n\n\n\nExpected for “Under 30, A”: \\(70\\times100/200=35\\).\n\\(\\chi^2\\approx8.43\\), \\(df=2\\), \\(p\\approx0.015&lt;0.05\\): reject \\(H_0\\). Product preference is associated with age group."
+    "section": "Chi-square example: drinks and age",
+    "text": "Chi-square example: drinks and age\nObserved counts (200 Ma’roof customers)\n\n\n\nAge\nTurkish coffee\nEspresso drinks\nTotal\n\n\n\n\nUnder 30\n30\n40\n70\n\n\n30 to 50\n50\n30\n80\n\n\nOver 50\n20\n30\n50\n\n\nTotal\n100\n100\n200\n\n\n\nExpected for “Under 30, Turkish coffee”: \\(70\\times100/200=35\\).\n\\(\\chi^2\\approx8.43\\), \\(df=2\\), \\(p\\approx0.015&lt;0.05\\): reject \\(H_0\\). Drink preference is associated with age group."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#r-chi-square-example-beverages-and-age",
-    "href": "slides/04-2-hypothesis-testing.html#r-chi-square-example-beverages-and-age",
+    "objectID": "slides/04-2-hypothesis-testing.html#r-chi-square-example-drinks-and-age",
+    "href": "slides/04-2-hypothesis-testing.html#r-chi-square-example-drinks-and-age",
     "title": "Hypothesis testing",
-    "section": "R: Chi-square example: beverages and age",
-    "text": "R: Chi-square example: beverages and age\n\nbeverages &lt;- matrix(c(30, 40, 50, 30, 20, 30),\n                    nrow = 3, byrow = TRUE)\ntest &lt;- chisq.test(beverages, correct = FALSE)\ntest$expected\n\n     [,1] [,2]\n[1,]   35   35\n[2,]   40   40\n[3,]   25   25\n\ntest\n\n\n    Pearson's Chi-squared test\n\ndata:  beverages\nX-squared = 8.4286, df = 2, p-value = 0.01478"
+    "section": "R: Chi-square example: drinks and age",
+    "text": "R: Chi-square example: drinks and age\n\ndrinks &lt;- matrix(c(30, 40, 50, 30, 20, 30),\n                 nrow = 3, byrow = TRUE)\ntest &lt;- chisq.test(drinks, correct = FALSE)\ntest$expected\n\n     [,1] [,2]\n[1,]   35   35\n[2,]   40   40\n[3,]   25   25\n\ntest\n\n\n    Pearson's Chi-squared test\n\ndata:  drinks\nX-squared = 8.4286, df = 2, p-value = 0.01478"
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#business-case-comparing-several-teaching-methods",
-    "href": "slides/04-2-hypothesis-testing.html#business-case-comparing-several-teaching-methods",
+    "objectID": "slides/04-2-hypothesis-testing.html#business-case-comparing-three-blends",
+    "href": "slides/04-2-hypothesis-testing.html#business-case-comparing-three-blends",
     "title": "Hypothesis testing",
-    "section": "Business case: comparing several teaching methods",
-    "text": "Business case: comparing several teaching methods\nA training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences."
+    "section": "Business case: comparing three blends",
+    "text": "Business case: comparing three blends\n\n\nMa’roof compares the mean rating of three coffee blends in a tasting test.\nA significant ANOVA result says at least one mean differs; a follow-up test shows which ones.\n\n\nImage: biodynamic.coffee, “Understanding coffee lab testing”"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#one-way-anova",
@@ -1386,39 +1407,39 @@
     "text": "One-way ANOVA\nCompares the means of three or more independent groups.\n\\(H_0\\): all group means are equal. \\(\\quad H_a\\): at least one mean is different.\n\nBetween-group variation (SSB): how far the group means are from the overall mean.\nWithin-group variation (SSW): how spread out the values are inside each group.\n\\[F=\\frac{MSB}{MSW}=\\frac{SSB/(k-1)}{SSW/(N-k)}\\] where \\(k\\) = number of groups and \\(N\\) = total observations.\nA large \\(F\\) (small p-value) means the groups differ more than chance would explain.\nIf significant, a post hoc test (e.g. Tukey’s HSD, TukeyHSD()) shows which groups differ."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#anova-example-teaching-methods",
-    "href": "slides/04-2-hypothesis-testing.html#anova-example-teaching-methods",
+    "objectID": "slides/04-2-hypothesis-testing.html#anova-example-three-blends",
+    "href": "slides/04-2-hypothesis-testing.html#anova-example-three-blends",
     "title": "Hypothesis testing",
-    "section": "ANOVA example: teaching methods",
-    "text": "ANOVA example: teaching methods\nStudents were randomly assigned to teaching method A, B or C. Do mean test scores differ?\n\\(p&lt;0.05\\): reject \\(H_0\\). At least one teaching method gives a different mean score."
+    "section": "ANOVA example: three blends",
+    "text": "ANOVA example: three blends\n15 tasters were randomly assigned, 5 to each blend (Classic, Cardamom, Dark), and rated it out of 100. Do mean ratings differ?\n\\(p&lt;0.001\\): reject \\(H_0\\). At least one blend has a different mean rating (means: Cardamom 80, Classic 85, Dark 91.6)."
   },
   {
-    "objectID": "slides/04-2-hypothesis-testing.html#r-anova-example-teaching-methods",
-    "href": "slides/04-2-hypothesis-testing.html#r-anova-example-teaching-methods",
+    "objectID": "slides/04-2-hypothesis-testing.html#r-anova-example-three-blends",
+    "href": "slides/04-2-hypothesis-testing.html#r-anova-example-three-blends",
     "title": "Hypothesis testing",
-    "section": "R: ANOVA example: teaching methods",
-    "text": "R: ANOVA example: teaching methods\n\nmethods &lt;- read.csv(\"data/inferential-statistics/teaching_methods.csv\")\naggregate(score ~ group, data = methods, FUN = mean)\n\n  group score\n1     A  85.8\n2     B  78.4\n3     C  92.4\n\nsummary(aov(score ~ group, data = methods))\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \ngroup        2  490.5  245.27   33.75 1.18e-05 ***\nResiduals   12   87.2    7.27                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+    "section": "R: ANOVA example: three blends",
+    "text": "R: ANOVA example: three blends\n\nratings &lt;- read.csv(\"data/maroof/blend_ratings.csv\")\naggregate(rating ~ blend, data = ratings, FUN = mean)\n\n     blend rating\n1 Cardamom   80.0\n2  Classic   85.0\n3     Dark   91.6\n\nsummary(aov(rating ~ blend, data = ratings))\n\n            Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nblend        2  338.5  169.27   43.03 3.36e-06 ***\nResiduals   12   47.2    3.93                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#two-way-anova",
     "href": "slides/04-2-hypothesis-testing.html#two-way-anova",
     "title": "Hypothesis testing",
     "section": "Two-way ANOVA",
-    "text": "Two-way ANOVA\nTwo grouping factors at once. Does exam score depend on teaching method (traditional vs online), gender, or their interaction?\nEach row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration."
+    "text": "Two-way ANOVA\nTwo grouping factors at once. Do weekly iced-coffee sales (cups) depend on the branch (Abdali, Sweifieh), on a discount offer (none, discount), or on their interaction? 4 weeks for each combination.\nEach row has its own test: branch, offer, and the interaction (whether the offer works differently in the two branches). Here all three are significant at 5%: the offer added about 61 cups a week at Abdali but only 33 at Sweifieh."
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#r-two-way-anova",
     "href": "slides/04-2-hypothesis-testing.html#r-two-way-anova",
     "title": "Hypothesis testing",
     "section": "R: Two-way ANOVA",
-    "text": "R: Two-way ANOVA\n\nteaching &lt;- read.csv(\"data/inferential-statistics/teaching_gender.csv\")\nsummary(aov(score ~ gender * method, data = teaching))\n\n              Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngender         1 190.12  190.12  49.065 0.00219 **\nmethod         1  45.13   45.13  11.645 0.02697 * \ngender:method  1  15.13   15.13   3.903 0.11939   \nResiduals      4  15.50    3.87                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+    "text": "R: Two-way ANOVA\n\nweekly &lt;- read.csv(\"data/maroof/weekly_offer_sales.csv\")\naggregate(cups ~ branch + offer, data = weekly, FUN = mean)\n\n    branch    offer   cups\n1   Abdali Discount 360.00\n2 Sweifieh Discount 277.25\n3   Abdali     None 298.75\n4 Sweifieh     None 244.25\n\nsummary(aov(cups ~ branch * offer, data = weekly))\n\n             Df Sum Sq Mean Sq F value   Pr(&gt;F)    \nbranch        1  18838   18838 173.852 1.68e-08 ***\noffer         1   8883    8883  81.982 1.04e-06 ***\nbranch:offer  1    798     798   7.365   0.0188 *  \nResiduals    12   1300     108                     \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
   },
   {
     "objectID": "slides/04-2-hypothesis-testing.html#summary",
     "href": "slides/04-2-hypothesis-testing.html#summary",
     "title": "Hypothesis testing",
     "section": "Summary",
-    "text": "Summary\n\nState \\(H_0\\) (no effect) and \\(H_a\\); choose \\(\\alpha\\) before looking at the data.\nReject \\(H_0\\) when \\(p\\le\\alpha\\); otherwise fail to reject. Never “accept” \\(H_0\\).\nType I error: false alarm (probability \\(\\alpha\\)). Type II error: missed effect.\nMeans: one-sample, paired and two-sample \\(t\\) tests; three or more groups: ANOVA.\nProportions: prop.test(); two categorical variables: chi-square.\nStatistical significance is not the same as practical importance, and association is not causation.\n\nFull explanations, more examples and all R code: Part 4 lecture notes"
+    "text": "Summary\n\nState \\(H_0\\) (no effect) and \\(H_a\\); choose \\(\\alpha\\) before looking at the data.\nReject \\(H_0\\) when \\(p\\le\\alpha\\); otherwise fail to reject. Never “accept” \\(H_0\\).\nType I error: false alarm (probability \\(\\alpha\\)). Type II error: missed effect.\nMeans: one-sample, paired and two-sample \\(t\\) tests; three or more groups: ANOVA.\nProportions: prop.test(); two categorical variables: chi-square.\nStatistical significance is not the same as practical importance, and association is not causation.\n\nAll the R code on these slides: 04-2-hypothesis-testing.R"
   },
   {
     "objectID": "extended-cases/superstore/index.html",
@@ -1495,7 +1516,7 @@
     "href": "extended-cases/case-01-springville-herald.html",
     "title": "Extended Case 1 — Springville Herald",
     "section": "",
-    "text": "Start after: Part 2 for Section A; Part 4 regression for Section B.\nOptional advanced work: Section C introduces trend forecasting.\nSuggested time: 45 minutes for A; 60 minutes for B; 30 minutes for C.\nBusiness question: How can a newspaper describe calling activity, plan telemarketing and forecast its subscription base?\nLearning outcomes:"
+    "text": "Start after: Part 2 for Section A; Part 4.3 regression for Section B.\nOptional advanced work: Section C introduces trend forecasting.\nSuggested time: 45 minutes for A; 60 minutes for B; 30 minutes for C.\nBusiness question: How can a newspaper describe calling activity, plan telemarketing and forecast its subscription base?\nLearning outcomes:"
   },
   {
     "objectID": "extended-cases/case-01-springville-herald.html#the-circulation-managers-brief",
@@ -1544,7 +1565,7 @@
     "href": "extended-cases/case-03-retail-display.html",
     "title": "Extended Case 3 — BLK Retail Display",
     "section": "",
-    "text": "Start after: the independent-groups comparison in Part 4.\nSuggested time: 50–60 minutes.\nRole: apply independent-group comparisons to COLA data and prepare a commercial briefing.\nLearning outcomes:"
+    "text": "Start after: the independent-groups comparison in Part 4.2.\nSuggested time: 50–60 minutes.\nRole: apply independent-group comparisons to COLA data and prepare a commercial briefing.\nLearning outcomes:"
   },
   {
     "objectID": "extended-cases/case-03-retail-display.html#the-merchandising-managers-brief",
@@ -1593,7 +1614,7 @@
     "href": "extended-cases/case-05-mountain-states-potato.html",
     "title": "Extended Case 5 — Mountain States Potato",
     "section": "",
-    "text": "Start after: multiple regression and model diagnostics in Part 4.\nSuggested time: 90–120 minutes.\nBusiness question: Which measured production factors help explain filter-cake solids content, and what should management investigate?\nLearning outcomes:"
+    "text": "Start after: multiple regression and model diagnostics in Part 4.3.\nSuggested time: 90–120 minutes.\nBusiness question: Which measured production factors help explain filter-cake solids content, and what should management investigate?\nLearning outcomes:"
   },
   {
     "objectID": "extended-cases/case-05-mountain-states-potato.html#the-production-managers-brief",
