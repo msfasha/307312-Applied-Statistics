@@ -1,6 +1,6 @@
 ---
 title: "Superstore — Extended Business Case"
-subtitle: "Three descriptive R applications · 307312 Applied Statistics — Masters Level"
+subtitle: "Three descriptive R applications · 307312 Applied Statistics for Business"
 ---
 
 - **Start after:** [Part 2: Descriptive Statistics and its R examples](../../lessons/02-descriptive-statistics.qmd).

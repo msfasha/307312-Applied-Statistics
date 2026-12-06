@@ -7,32 +7,28 @@ BUILD=ROOT/'_build/part3-consolidation'
 
 
 def check():
-    from course_documents import LESSONS
-    sources = {name: (ROOT/'lessons'/(name+'.qmd')).read_text() for name in LESSONS[2:]}
+    # Part 3 became a PowerPoint deck on 6 December 2026 (decks/probability-distributions/);
+    # its historical QMD is archived. This guard now covers the Part 4 lecture notes only.
+    name = '04-statistical-inference-and-estimation'
+    sources = {name: (ROOT/'lessons'/(name+'.qmd')).read_text()}
     source='\n'.join(sources.values())
     ids=re.findall(r'\.source-slide #(part3-[\w-]+)',source)
-    expected=[f'part3-{deck:02}-slide-{slide:02}' for deck,n in enumerate([37,26,57,21],1) for slide in range(1,n+1)]
-    assert len(ids)==141 and set(ids)==set(expected), 'Preserve every original teaching position once'
     manifest=json.loads((ROOT/'instructor/inferential-original-content-manifest.json').read_text())
     from course_sections import inferential_blocks
+    assert len(ids)==len(set(ids))==108, 'Preserve every Part 4 historical teaching position once'
     for name, text in sources.items():
         assert [key for key,_ in inferential_blocks(text)] == manifest['teaching_order_2026_11_20'][name], ('Approved teaching order changed', name)
     assert sources['04-statistical-inference-and-estimation'].index('#inference-sampling-distributions') < sources['04-statistical-inference-and-estimation'].index('#part3-02-slide-12') < sources['04-statistical-inference-and-estimation'].index('#part3-02-slide-06'), 'Sampling distributions and CLT must precede confidence intervals'
-    probability = sources['03-probability-foundations']
-    markers = ['#part3-01-slide-02', '#probability-random-processes', '#probability-outcomes-events', '#probability-sample-space', '#probability-event-rules', '#probability-joint-events', '#probability-combining-events', '#probability-conditional', '#probability-independence', '#probability-joint-rule', '#probability-conditioning-reference', '#probability-dependent-cards', '#part3-01-slide-07', '#part3-01-slide-08', '#probability-discrete-or-continuous', '#part3-01-slide-11', '#probability-mortgage-distribution', '#probability-distribution-summary', '#probability-distribution-roadmap']
-    positions = [probability.index(marker) for marker in markers]
-    assert positions == sorted(positions), 'Teach events before random variables and distributions'
-    assert '#probability-dice-sums' not in probability and '#probability-binomial-arrangements' not in probability
-    assert 'binomial-three-toss-arrangements.svg' in probability
     assert not re.search(r'Excel|CONFIDENCE[.]|NORM[.]DIST|BINOM[.]DIST|POISSON[.]DIST|```python',source)
     cells=re.findall(r'^```\{r\}\n(.*?)^```',source,re.M|re.S)
-    codes=json.loads((ROOT/'scripts/inferential-r-examples.json').read_text())
+    # The JSON also keeps the archived Part 3 examples (keys 1-*); check the Part 4 ones.
+    codes={k:v for k,v in json.loads((ROOT/'scripts/inferential-r-examples.json').read_text()).items() if not k.startswith('1-')}
     actual={}
     for cell in cells:
         match=re.match(r'#\| label: inferential-([\d-]+)\n(.*)',cell,re.S)
         assert match,'Every executable example needs a stable slide label'
         actual[match[1]]=match[2].strip()
-    assert len(cells)==len(actual)==len(codes)==38
+    assert len(cells)==len(actual)==len(codes)==26
     assert actual=={k:v.strip() for k,v in codes.items()},'Canonical notebook R cells differ from the documented examples'
     manifest=json.loads((ROOT/'instructor/inferential-original-content-manifest.json').read_text())
     from course_sections import inferential_blocks, r_panel
@@ -64,7 +60,7 @@ def check():
     blocks=dict(pair for text in sources.values() for pair in inferential_blocks(text))
     recovered=set()
     for resource in catalog['resources']:
-        for key in resource['placements']:
+        for key in [k for k in resource['placements'] if k in blocks]:
             assert resource['active_url'] in blocks[key], ('Missing recovered URL',key,resource['id'])
             image='clt-video-qr.svg' if resource['id']=='clt-video' else 'resources/'+resource['id']+'.svg'
             assert image in blocks[key] and (ROOT/'assets/inferential-statistics'/image).exists(), ('Missing recovered QR',key,resource['id'])
@@ -73,7 +69,7 @@ def check():
                     pattern=r'\[!\[[^\]]*\]\(\.\./'+re.escape(original_image)+r'\)(?:\{[^}]*\})?\]\('+re.escape(resource['active_url'])+r'\)'
                     assert re.search(pattern,blocks[key]), ('Original image link missing',key,original_image)
             recovered.add((key,resource['id']))
-    assert len(catalog['resources'])==15 and len(recovered)==21
+    assert len(recovered)==15, 'Part 4 keeps its 15 recovered resource placements'
     extra=r'''
 stopifnot(choose(3,2)==3, choose(10,2)==45, abs(dbinom(2,3,.5)-3/8)<1e-12)
 stopifnot(abs(dbinom(2,10,.5)-.0439453125)<1e-12)
@@ -86,7 +82,7 @@ stopifnot(nrow(paired)==30,nrow(salaries)==30,nrow(majors)==30)
 stopifnot(sum(beverages)==200,all(expected>5),abs(sum((beverages-expected)^2/expected)-8.42857142857143)<1e-10)
 stopifnot(abs(chi$p.value-.01478287719483942)<1e-10)
 stopifnot(nrow(methods)==15,nrow(teaching)==8,nrow(houses)==10)
-stopifnot(all(is.finite(coef(simple))),all(is.finite(coef(multiple))),all(is.finite(aic)))
+stopifnot(all(is.finite(coef(simple))),all(is.finite(coef(multiple))))
 stopifnot(abs(summary(simple)$r.squared-.89546108625675147)<1e-10)
 '''
     BUILD.mkdir(parents=True,exist_ok=True)
@@ -99,7 +95,7 @@ stopifnot(abs(summary(simple)$r.squared-.89546108625675147)<1e-10)
         result=subprocess.run(['Rscript','--vanilla',str(script)],cwd=ROOT,capture_output=True,text=True)
         (BUILD/'r-checks.log').write_text(result.stdout+result.stderr)
         if result.returncode:raise RuntimeError(result.stderr)
-    report={'original_slide_positions':141,'explained_R_cells':38,'native_markdown_bodies_checked':len(manifest.get('native_markdown_bodies',{})),'unchanged_theory_bodies_checked':len(set(manifest['unchanged_slide_bodies_excluding_R'])-set(manifest.get('authorized_visual_updates',{}))),'authorized_slide_bodies_checked':len(manifest.get('authorized_visual_updates',{})),'numerical_checks':'passed'}
+    report={'part4_historical_positions':108,'explained_R_cells':26,'native_markdown_bodies_checked':len(manifest.get('native_markdown_bodies',{})),'unchanged_theory_bodies_checked':len(set(manifest['unchanged_slide_bodies_excluding_R'])-set(manifest.get('authorized_visual_updates',{}))),'authorized_slide_bodies_checked':len(manifest.get('authorized_visual_updates',{})),'numerical_checks':'passed'}
     (BUILD/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2),flush=True)
 

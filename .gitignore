@@ -101,3 +101,6 @@ __pycache__/
 
 # Positron local session state; shared preferences are in .vscode/settings.json
 /.posit/
+
+# PowerPoint sources for decks/: speaker notes contain practice answers, keep local
+decks/pptx/

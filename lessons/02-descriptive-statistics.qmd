@@ -1,6 +1,6 @@
 ---
 title: "Part 2: Descriptive Statistics"
-subtitle: "307312 Applied Statistics — Masters Level"
+subtitle: "307312 Applied Statistics for Business"
 format:
   html:
     toc: true
@@ -26,9 +26,9 @@ This notebook combines the descriptive-statistics teaching material with all 20 
 
 :::::: {.source-slide #slide-01}
 
-## 307312 Applied Statistics — Masters Level {#source-title-01}
+## 307312 Applied Statistics for Business {#source-title-01}
 
-![](../assets/descriptive-statistics/slide-01-graphic-00.png){width="18%" fig-alt="Illustration: 307312 Applied Statistics — Masters Level"}
+![](../assets/descriptive-statistics/slide-01-graphic-00.png){width="18%" fig-alt="Illustration: 307312 Applied Statistics for Business"}
 
 ::::::
 

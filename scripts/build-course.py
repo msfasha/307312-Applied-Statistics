@@ -6,7 +6,7 @@ import hashlib
 import json
 import shutil
 import subprocess
-from course_documents import LESSONS, EXTENDED, DOCUMENTS, NAVIGATION_PAGES, R_CODE_DOWNLOADS, STUDENT_PROJECT_ZIP
+from course_documents import LESSONS, EXTENDED, DOCUMENTS, NAVIGATION_PAGES, R_CODE_DOWNLOADS, STUDENT_PROJECT_ZIP, DECKS, DECK_FILES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,6 +26,7 @@ def validate(site):
     required += ['data/business/'+p for p in ['superstore-lines.csv','cola.csv','consumer.csv','README.md']]
     required += ['downloads/'+STUDENT_PROJECT_ZIP,'downloads/applied-statistics-pdfs.zip']
     required += ['downloads/'+n for n in R_CODE_DOWNLOADS]
+    required += DECK_FILES
     for name in required:
         if not (site/name).exists():raise RuntimeError('Missing generated page: '+name)
     forbidden=[p for p in site.rglob('*') if p.is_file() and (any(t in p.relative_to(site).parts for t in ['instructor','archived','books','sources','_includes']) or p.suffix.lower() in ['.xlsx','.xls'])]
@@ -33,7 +34,6 @@ def validate(site):
     expected = {
         'lessons/01-introduction-to-r.html': ['Getting started', 'Variables and atomic data types', 'Working with a classical data frame', 'Preparing data with dplyr', 'Build a meaningful business pipeline', 'Understanding ggplot2', 'Map a group to colour and shape', 'Filter data then draw a histogram', 'Summarise data then draw a bar chart'],
         'lessons/02-descriptive-statistics.html': ['What is Statistics?', 'source-title-87'],
-        'lessons/03-probability-foundations.html': ['probability-outcomes-events', 'part3-01-slide-37'],
         'lessons/04-statistical-inference-and-estimation.html': ['inference-sampling-distributions', 'part3-04-slide-21'],
     }
     for page, markers in expected.items():
@@ -57,15 +57,31 @@ def validate(site):
     landing = (site/'course/part-2.html').read_text()
     if 'descriptive-statistics-r-practical.html' in landing:
         raise RuntimeError('Part 2 landing page still presents a separate practical')
-    inferential = '\n'.join((site/'lessons'/(name+'.html')).read_text() for name in LESSONS[2:])
-    if any(f'id="part3-{k:02d}-slide-{i:02d}"' not in inferential
-           for k, count in enumerate([37, 26, 57, 21], 1) for i in range(1, count+1)):
-        raise RuntimeError('Incomplete original inferential slides: expected 141')
+    inferential = (site/'lessons/04-statistical-inference-and-estimation.html').read_text()
+    if len(set(re.findall(r'id="(part3-\d\d-slide-\d\d)"', inferential))) != 108:
+        raise RuntimeError('Incomplete Part 4 historical slides: expected 108')
     r_panels = re.findall(
         r'<div\b(?=[^>]*\bid="r-example-[\d-]+")(?=[^>]*\bclass="try-in-r")[^>]*>',
         inferential)
-    if len(r_panels) != 38:
-        raise RuntimeError('Parts 3–4 must include the 38 executable R examples')
+    if len(r_panels) != 26:
+        raise RuntimeError('Part 4 must include its 26 executable R examples')
+    # PowerPoint-authored parts: the committed PDF must have one page per slide.
+    from deck_sources import newest, slide_count
+    for topic, part, title, prefix in DECKS:
+        pdf = site/'decks'/topic/(topic+'.pdf')
+        pages = int(re.search(r'Pages:\s+(\d+)', subprocess.check_output(['pdfinfo', str(pdf)], text=True))[1])
+        pptx = newest(prefix, '.pptx')  # only on the instructor's machine
+        if pptx and pages != slide_count(pptx):
+            raise RuntimeError(f'{pdf.name}: {pages} pages, but {pptx.name} has {slide_count(pptx)} slides')
+        if (site/'decks'/topic/(topic+'.R')).read_bytes() != (ROOT/'decks'/topic/(topic+'.R')).read_bytes():
+            raise RuntimeError('Deck R script not copied unchanged: '+topic)
+        # Every companion script must run from top to bottom (R 2.1.18 needs fitdistrplus).
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix='deck-r-') as scratch:  # keeps Rplots.pdf out of the course
+            run = subprocess.run(['Rscript', '--vanilla', str(ROOT/'decks'/topic/(topic+'.R'))],
+                                 cwd=scratch, capture_output=True, text=True)
+        if run.returncode:
+            raise RuntimeError(f'{topic}.R failed:\n'+run.stderr[-2000:])
     if any(term in (site/'course/part-4.html').read_text() for term in ['original core slides','Revised 3.1','Open practical','coming soon','forthcoming']):
         raise RuntimeError('Part 4 must present one canonical resource')
 
@@ -94,7 +110,7 @@ def main():
     # Re-stage the explicit data allowlist even when Quarto reuses a resource cache.
     # A previous partial render may have removed files that the cache marks copied.
     import re
-    for name in re.findall(r'^    - (data/[^\n]+)', (ROOT/'_quarto.yml').read_text(), re.M):
+    for name in re.findall(r'^    - (data/[^\n]+)', (ROOT/'_quarto.yml').read_text(), re.M) + DECK_FILES:
         target = ROOT/'_build/website'/name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/name, target)

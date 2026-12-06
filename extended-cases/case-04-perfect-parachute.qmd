@@ -1,6 +1,6 @@
 ---
 title: "Extended Case 4 — Perfect Parachute"
-subtitle: "Compare four suppliers with ANOVA · 307312 Applied Statistics — Masters Level"
+subtitle: "Compare four suppliers with ANOVA · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

@@ -1,6 +1,6 @@
 ---
 title: "Extended Case 2 — Oxford Cereal"
-subtitle: "Packaging weights and inference · 307312 Applied Statistics — Masters Level"
+subtitle: "Packaging weights and inference · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

@@ -1,5 +1,5 @@
 ---
-title: "307312 Applied Statistics"
+title: "307312 Applied Statistics for Business"
 toc: false
 ---
 
@@ -9,7 +9,7 @@ toc: false
 
 [Part 2 - **Descriptive Statistics**](course/part-2.qmd){#part-2-practicals}
 
-[Part 3 - **Probability foundations**](course/part-3.qmd)
+[Part 3 - **Probability distributions**](course/part-3.qmd)
 
 [Part 4 - **Statistical inference and estimation**](course/part-4.qmd)
 

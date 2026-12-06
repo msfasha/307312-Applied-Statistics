@@ -1,6 +1,6 @@
 ---
 title: "Practical 1 — Superstore product mix"
-subtitle: "Categorical tables, percentages and charts · 307312 Applied Statistics"
+subtitle: "Categorical tables, percentages and charts · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

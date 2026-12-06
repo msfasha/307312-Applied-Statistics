@@ -3,12 +3,12 @@ title: "Statistical inference and estimation"
 toc: false
 ---
 
-Study inference, sampling distributions, standard error and the CLT before confidence intervals. Continue with hypothesis testing and regression, with explained R examples throughout.
+Start with inference, sampling distributions, the central limit theorem and confidence intervals. Continue with hypothesis testing and regression.
 
-- Slides (for presenting in class):
-  - [4.1 Inference and estimation](../slides/04-1-inference-and-estimation.qmd)
+- 4.1 Introduction to estimation, with the Ma'roof Coffee case and R examples R 2.2.1 to R 2.2.11: [Slides (PDF)](../decks/estimation/estimation.pdf) · [R code (.R)](../decks/estimation/estimation.R){download="estimation.R"}
+- Slides for presenting in class:
   - [4.2 Hypothesis testing](../slides/04-2-hypothesis-testing.qmd)
   - [4.3 Regression](../slides/04-3-regression.qmd)
-- Lecture notes (full explanations and all R examples): [HTML](../lessons/04-statistical-inference-and-estimation.qmd) · [PDF](../pdf/04-statistical-inference-and-estimation.pdf) · [R code (.R)](../downloads/04-statistical-inference-and-estimation.R){download="04-statistical-inference-and-estimation.R"}
+- Lecture notes (full explanations and all R examples for estimation, hypothesis testing and regression): [HTML](../lessons/04-statistical-inference-and-estimation.qmd) · [PDF](../pdf/04-statistical-inference-and-estimation.pdf) · [R code (.R)](../downloads/04-statistical-inference-and-estimation.R){download="04-statistical-inference-and-estimation.R"}
 
 [Home](../index.qmd)

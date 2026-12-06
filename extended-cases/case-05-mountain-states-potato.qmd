@@ -1,6 +1,6 @@
 ---
 title: "Extended Case 5 — Mountain States Potato"
-subtitle: "Production diagnosis with multiple regression · 307312 Applied Statistics — Masters Level"
+subtitle: "Production diagnosis with multiple regression · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

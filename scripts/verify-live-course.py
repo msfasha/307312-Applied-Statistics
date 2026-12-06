@@ -9,7 +9,7 @@ import re
 import subprocess
 import time
 
-from course_documents import DOCUMENTS, NAVIGATION_PAGES, R_CODE_DOWNLOADS, STUDENT_PROJECT_ZIP
+from course_documents import DOCUMENTS, NAVIGATION_PAGES, R_CODE_DOWNLOADS, STUDENT_PROJECT_ZIP, DECK_FILES
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT/'_build/website'
@@ -40,6 +40,7 @@ if __name__ == '__main__':
     names += ['pdf/'+name+'.pdf' for _, name in DOCUMENTS]
     names += ['downloads/'+STUDENT_PROJECT_ZIP, 'downloads/applied-statistics-pdfs.zip']
     names += ['downloads/'+n for n in R_CODE_DOWNLOADS]
+    names += DECK_FILES
     names += re.findall(r'^    - (data/[^\n]+)', (ROOT/'_quarto.yml').read_text(), re.M)
     verified = []
     for name in names:

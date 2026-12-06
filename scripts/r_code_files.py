@@ -15,7 +15,7 @@ def r_code_files():
         source = (ROOT/folder/(name+'.qmd')).read_text()
         chunks = re.findall(r'^```\{r[^\n]*\}\n(.*?)^```', source, re.M | re.S)
         title = yaml.safe_load(source.split('---', 2)[1])['title']
-        parts = [f'# 307312 Applied Statistics — {title}\n'
+        parts = [f'# 307312 Applied Statistics for Business — {title}\n'
                  '# Run sections in order from the course root folder containing data/.\n'
                  '# Download the complete course ZIP for the required CSV files.\n'
                  '# Explanations and output interpretation are in the matching course notebook.\n']

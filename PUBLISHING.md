@@ -1,192 +1,125 @@
-# Course builds and publication
+# How 307312 Applied Statistics for Business is built and published
 
-Students use <https://msfasha.github.io/307312-Applied-Statistics/>.
+## To publish: one command
 
-## One source for each part
+```sh
+python3 scripts/publish.py -m "Describe the change"
+```
 
-The user authorized a four-part course on 20 November 2026. Quarto is the
-canonical editable source. Fixed requirement (22 November 2026): QMD, HTML, PDF,
-plain R and IPYNB must always stay synchronized. Never edit generated teaching
-copies independently or release a mixture of current and stale formats.
+Run it from the course folder on branch `main`. This is the standard way to publish. It brings
+`main` up to date, exports the PowerPoint decks to PDF, builds and checks every format,
+refreshes the README links, commits and pushes, deploys the website and the GitHub Release,
+and checks the live files. Untracked files are listed, never added automatically.
+`--no-deploy` stops after the push. The steps it runs are described below.
 
-- Part 1: `lessons/01-introduction-to-r.qmd`.
-- Part 2: `lessons/02-descriptive-statistics.qmd`, including 20 R examples.
-- Part 3: `lessons/03-probability-foundations.qmd`: events, random variables and distributions.
-- Part 4: `lessons/04-statistical-inference-and-estimation.qmd`: inference, sampling distributions, SE, CLT, point/interval estimation, hypothesis testing and regression.
-- Six numbered extended cases and three Superstore applications remain separate.
+Students reach the course in two ways:
 
-Parts 3–4 retain every one of the 141 historical teaching positions once and all
-38 explained R examples (36 original, plus the added CLT and exponential examples). The authorized reordered sequence lives in the instructor
-manifest; sampling distributions, SE and CLT precede confidence intervals.
+- The **README** of this repository, whose tables link to files attached to the GitHub Release
+  tagged `materials`. This works on the university network.
+- The **course website** <https://msfasha.github.io/307312-Applied-Statistics/> (GitHub Pages).
+  GitHub Pages is blocked on the university network; moving the website to another host is an open decision.
 
-`scripts/course_documents.py` lists thirteen canonical notebook/PDF pairs. Both
-bundles contain each document once. All thirteen notebooks are runnable; the Part
-3 and Part 4 Quarto copies in the student ZIP must match their canonical sources
-byte-for-byte. All thirteen plain `.R` downloads and R-kernel `.ipynb` notebooks
-are exported reproducibly from the QMDs; the old combined inference file is not
-regenerated. Each student ZIP contains thirteen QMDs, thirteen IPYNBs and thirteen
-plain-R scripts (plus the required shared R helper).
+A release is complete when the approved source is on `main`, the publish workflow has passed,
+and the README links and website serve that revision.
 
-Original PPTX/PDF reference decks remain unchanged under `sources/slides/`.
-Original source errors and interpretation limits remain documented in `instructor/`;
-preservation does not mean that every historical claim is validated. Non-software
-Parts 3–4 slide bodies are guarded by an instructor content manifest. The raw original
-reference files are not public student downloads.
+## What the editable source is
 
-## Build and validate locally
+The course has two kinds of material. Edit only the source; everything else is generated.
+
+| Part | Source you edit | What students get |
+| --- | --- | --- |
+| 1 Introduction to R | `lessons/01-introduction-to-r.qmd` | HTML, PDF, `.R`, `.ipynb` |
+| 2 Descriptive statistics | `lessons/02-descriptive-statistics.qmd`, class decks `slides/02-*.qmd` | HTML, PDF, `.R`, `.ipynb`, slide PDFs |
+| 3 Probability distributions | PowerPoint deck + companion R script, in `decks/probability-distributions/` | slide PDF, `.R` |
+| 4.1 Introduction to estimation | PowerPoint deck + companion R script, in `decks/estimation/` | slide PDF, `.R` |
+| 4 Inference (notes), 4.2 testing, 4.3 regression | `lessons/04-statistical-inference-and-estimation.qmd`, `slides/04-2-*.qmd`, `slides/04-3-*.qmd` | HTML, PDF, `.R`, `.ipynb`, slide PDFs |
+| Extended cases | `extended-cases/**/*.qmd` | HTML, PDF, `.R`, `.ipynb` |
+
+The list of Quarto documents and PowerPoint decks lives in `scripts/course_documents.py`
+(`DOCUMENTS` and `DECKS`). Every script reads it.
+
+### PowerPoint decks (Parts 3 and 4.1, and 4.2 and 4.3 when converted)
+
+Put the newest `.pptx` and its companion `.R` in `decks/pptx/`. Git ignores that folder,
+so the `.pptx` never reaches GitHub. `scripts/deck_sources.py` (run by `publish.py`) picks
+the newest file for each deck by its name prefix and highest `vN`, and writes two public files:
+
+```
+decks/<topic>/<topic>.pdf   exported with LibreOffice; must have one page per visible slide
+decks/<topic>/<topic>.R     the companion script, with "RStudio" replaced by "Positron"
+```
+
+- The prefixes (`Part 2.1 - `, `Part 2.2 - `) are set in `DECKS` in `scripts/course_documents.py`.
+- Check the exported PDF once after a big layout change: LibreOffice can shift fonts.
+- Every R box on a slide is labelled "R 2.x.y", and the script has a header with the same label.
+- The companion scripts include the practice answers; the user chose to publish them (6 December 2026).
+- Scripts use base R plus packages the workflow installs. A new package must be added to
+  `.github/workflows/publish-course.yml`, the README install line and the student ZIP README.
+
+To add a deck (for example 4.2 Hypothesis testing):
+
+1. Put the `.pptx` and `.R` in `decks/pptx/`.
+2. Add a line to `DECKS` in `scripts/course_documents.py`: topic folder, course part, title, file prefix.
+3. Add the two files to `resources:` in `_quarto.yml`, link them from `course/part-N.qmd`,
+   and add the deck to `PARTS` and `SLIDE_LABELS` in `scripts/publish-release.py`.
+4. Retire the Quarto material it replaces by moving it into `archived/<date>-.../`.
+5. Run `python3 scripts/deck_sources.py`, then `python3 scripts/build-course.py`.
+
+### Quarto lessons
+
+One `.qmd` per part or case is the only editable copy. HTML, PDF, plain `.R` and R-kernel
+`.ipynb` are generated from it and must always match. After editing a `.qmd`:
+
+```sh
+python3 scripts/jupyter_notebooks.py          # regenerate the committed notebooks
+python3 scripts/jupyter_notebooks.py --check
+```
+
+Commit the `.qmd` and its `.ipynb` together. If a fact also appears in a class deck under
+`slides/`, update the deck by hand. Keep teaching code, comments and project-root `data/...`
+paths. Notebooks and R scripts run from the course root in Positron.
+
+## Build and check locally
 
 ```sh
 python3 scripts/build-course.py
 ```
 
-This regenerates all thirteen IPYNBs, checks the R examples, rebuilds the complete website, prints all thirteen PDFs
-from executed HTML, packages both student bundles and validates pages, links,
-slide positions, data, source equality and exclusions. It never pushes/publishes.
-The builder records teaching-source fingerprints. `--skip-render` rejects a
-changed source set, and a source change during a build invalidates that build.
+This regenerates notebooks, runs every R example and both deck scripts, renders the website,
+prints the lesson PDFs, checks each deck PDF has one page per slide, packages both student ZIPs,
+and validates links, data and exclusions. It never pushes or publishes.
 
-To refresh/check only the committed notebook exports:
+Requirements: R with knitr, rmarkdown, dplyr, ggplot2, readr, tidyr, zoo, e1071, MASS and
+fitdistrplus; Quarto 1.11; Chrome; LibreOffice; poppler-utils; Ghostscript; Python 3 with PyYAML;
+an authenticated GitHub CLI (`gh auth login`) for publishing.
 
-```sh
-python3 scripts/jupyter_notebooks.py
-python3 scripts/jupyter_notebooks.py --check
-```
+## Publishing from GitHub Actions instead
 
-- `_build/website/` is the generated site.
-- `scripts/check-inferential.py` checks all 141 historical positions across Parts 3–4,
-  preserved non-software text and all 38 explained R cells/results.
-- `scripts/sync-descriptive-r-references.py --check` checks the 20 executable
-  examples in the combined Part 2 notebook.
-- `scripts/check-course.py` checks all thirteen notebooks, pinned data,
-  project-root imports and teaching results.
-- Validate a fresh extraction of the Positron ZIP by running `quarto render`.
+`scripts/publish.py` deploys from your machine. The workflow is the alternative when this
+machine cannot build:
 
-R, Quarto, Chrome/Chromium and the documented R packages are required. MASS is
-used by the original distribution-fitting example. PDFs preserve the HTML
-figures, diagrams, formulas and calculated results; inspect representative pages.
+1. Commit the source changes by path (`git add -- <files>`), check `git diff --cached --stat`,
+   and push to `main` (or merge the reviewed pull request).
+2. Open the [publish workflow](https://github.com/msfasha/307312-Applied-Statistics/actions/workflows/publish-course.yml),
+   choose **Run workflow** on `main`. A push alone does not publish.
+3. The **publish** job builds everything, pushes the website to `gh-pages` and updates the
+   `materials` Release. The **verify** job compares the live files with the build.
+4. Open the README on GitHub, download a deck PDF, its R script and the course ZIP, and check them.
 
-## Student folder workflow
+If **verify** reports an old revision, GitHub Pages did not deploy the workflow's `gh-pages`
+push. Add an empty commit to the `gh-pages` tree named in the build log and rerun **verify**.
 
-Open the extracted top-level folder containing `_quarto.yml`, `data/` and
-`.vscode/` in Positron with File > Open Folder. Keep the R Console at this root.
-`quarto.inlineOutput.enabled` is false, so interactive chunks use that Console
-and fixed `data/...` CSV paths. Do not introduce notebook-relative data imports.
-There is no RStudio project-file requirement.
+The workflow cannot export decks: commit the deck PDFs first (`publish.py --no-deploy` does).
 
-For IPYNB files, select an R kernel and run from the top. Their first code cell
-sets the course-root working directory, preserving the same fixed CSV paths.
-Manual installation examples are Markdown cells so Run All does not install
-packages. Teaching includes are expanded; full Petra styling stays in HTML/PDF.
+## What students download
 
-The shared Petra theme is `assets/petra-theme.md`, synchronized with
-`../petra_theme/petra_theme.md`. Use the shared burgundy headings, neutral teaching
-surfaces, centred figures and consistent meaningful analytical colours.
+- Per part: slide PDFs, lecture-note PDFs and `.R` scripts, linked from the README and the website.
+- `applied-statistics-positron.zip`: the 12 Quarto notebooks with their `.ipynb` and `.R`
+  exports, both deck R scripts, the data, images and Positron settings.
+- `applied-statistics-pdfs.zip`: the 12 lecture-note PDFs and the deck PDFs.
 
-## Presentation slides
+## Never publish
 
-`slides/` holds short Reveal.js decks for presenting in class: Part 2 in two decks
-(`02-1-data-tables-and-charts.qmd`, `02-2-numerical-measures.qmd`), Part 3
-(`03-probability-foundations.qmd`) and Part 4 in three decks (`04-1-inference-and-estimation.qmd`,
-`04-2-hypothesis-testing.qmd`, `04-3-regression.qmd`). Each is a hand-written
-companion to its lecture notes, not a generated copy, so it is exempt from the QMD/HTML/PDF/R/IPYNB synchronization rule
-and the decks are not in the student ZIP or PDF bundle. When the lecture notes change
-a fact, number or notation that a deck also shows, update the deck by hand. Deck R
-chunks run during the website render and read data from `data/`. Check every slide
-for overflow after editing: print with `?print-pdf` in headless Chrome and inspect.
-
-For each probability model, open with a relevant business case, teach the model
-and its distribution properties, then show its R example on a later, dedicated
-slide. Use the same case-first structure for the broad descriptive and inferential
-topics. Keep R code on separate slides after the related theory throughout all six
-classroom decks; allow slide counts to grow as needed. The canonical lecture notes
-follow the same order, and their notebook exports are regenerated from those QMDs.
-
-## Student downloads (GitHub Release, for networks that block GitHub Pages)
-
-Some university networks block `msfasha.github.io` but not github.com. `README.md` is the
-student front door: tables of links to every PDF, R script and ZIP, plus the notebooks
-(linked from the repository, where GitHub renders them). The downloadable files are
-attached to one rolling release, tag `materials`, and the README links use
-`releases/latest/download/<file>`. There is no second repository and no generated file in git.
-
-`scripts/publish-release.py` copies the verified build outputs into one flat folder
-(`_build/release`), exports each slide deck to PDF (it rejects a deck whose page count differs
-from its slide count), checks that every release link in `README.md` names a staged file and
-that every staged file is linked, then uploads with `gh release` and moves the tag to the
-source commit. `publish-course.py` runs it after the website, so both stay in step. The
-GitHub Actions workflow runs it with the built-in token (`GH_TOKEN`); locally it needs `gh auth login`.
-
-- The README "For students" tables are generated between the `STUDENT-LINKS` markers. After adding or renaming a
-  downloadable file, edit `PARTS`, `CASES`, `ZIPS` (and the title/label maps) in the script, run
-  `python3 scripts/publish-release.py --write-readme` and commit the README. The workflow fails on a stale
-  table. `--no-push` stages and checks without uploading.
-- Keep "latest" on this release: it is the only release, and the script passes `--latest`.
-- Slide export needs Chrome with `--window-size=1280,720`; without it Chrome 158 laid the deck out narrow.
-
-## Downloads
-
-Each part landing page has one resource line, formats side by side (HTML · PDF · R code), the same layout as the 307307 GenAI site; each part also offers
-a plain `.R` script exported from its executable notebook cells. All thirteen
-plain-R scripts and both notebook formats are included in the student project.
-
-The student project is `downloads/applied-statistics-positron.zip`; the PDF bundle
-is `downloads/applied-statistics-pdfs.zip`. Only the thirteen canonical PDFs and
-current download names are generated. Superseded entry pages, redirects and
-duplicate downloads have been removed. Old external bookmarks may no longer work.
-Refresh the home-page cache query when changing the download.
-
-## Data and exclusions
-
-Publish only the explicit CSV/guide allowlist in `_quarto.yml`: the historical R
-introduction data, supplied descriptive teaching data, six original inferential
-teaching CSVs, and approved business/extended-case data. Keep the historical
-2014–2017 tutorial Superstore separate from the pinned US 2023–2025 business data.
-
-Student packages include required images, the editable Part 2 fragments, the
-shared R helper, theme specification and Positron settings. Exclude books,
-publisher workbooks, original measurement workbooks, source decks, instructor
-notes/solutions/provenance, archives, unused drafts and build caches. Original
-source workbooks remain unchanged and local-only. No additional raw observations,
-collection dates or causal assignments may be invented.
-
-## Commit, publish and verify
-
-The user explicitly requested consolidation and updating the website and student
-downloads. Commit and push the scoped source changes to `main`, then run:
-
-```sh
-python3 scripts/publish-course.py
-python3 scripts/verify-live-course.py
-```
-
-The publisher calls the local builder, records the source revision, and pushes a
-normal generated-site commit to `gh-pages`; it never force-pushes. `--skip-render`
-is only for a fully completed, checked HTML build and still refreshes downloads.
-Use a full build after structural changes. A source push alone is not publication.
-
-If a local environment cannot run Chrome or publish through Git, the
-`.github/workflows/publish-course.yml` workflow runs the same publisher on a
-GitHub-hosted runner. It supports manual dispatch and runs when that workflow
-file changes on `main`; ordinary source pushes do not automatically publish.
-Its second job verifies every deployed byte against the saved build artifact.
-When the publisher uses GitHub's automatic workflow token, GitHub Pages may not
-start a branch deployment. In that case, use an authenticated GitHub connection
-to add a normal empty commit to the generated `gh-pages` tree after the build
-job finishes. The build log records its exact publication commit and tree for
-this purpose. Do not change any generated teaching/download bytes.
-
-The live verifier checks the deployed source revision and actual bytes of all
-canonical pages/PDFs, data, source downloads and both bundles.
-It writes `_build/extended-review/live-verification.json`. Confirm each Part page
-has one resource line (`Name: HTML · PDF · R code (.R)`) and that the ZIP has one notebook per part.
-
-## Editing in Positron
-
-Parts 2–4 use native Markdown for teaching prose and source tables, so the
-Visual Editor can show editable text instead of raw `<div>`/`<p>` blocks. Diagram
-HTML/SVG remains where its layout requires it. Custom Petra styling appears in
-the rendered preview. `scripts/native_source_markdown.py` checks this convention;
-its one-time conversion report is local instructor material. Parts 3–4 keep the
-historical body checksums and a separate guard for the native-format equivalent.
-Part 1 plot setup uses boolean `echo: false` in separate hidden chunks, avoiding
-the invalid `echo: !expr -1` option while retaining visible chart code.
+Books, publisher workbooks, original student measurement files, `.pptx` files, instructor
+notes and solutions (the deck R scripts' practice answers are the one approved exception), `sources/` reference decks, `archived/`, drafts and build caches.
+Only the data files listed under `resources:` in `_quarto.yml` are published.

@@ -12,7 +12,7 @@ if args.skip_render:
 subprocess.run(build_args, cwd=ROOT, check=True)
 site=ROOT/'_build/website'
 source=run('git','rev-parse','HEAD')
-(site/'deployment.json').write_text(json.dumps({'source_commit':source,'course':'307312 Applied Statistics','published_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()},indent=2)+'\n')
+(site/'deployment.json').write_text(json.dumps({'source_commit':source,'course':'307312 Applied Statistics for Business','published_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()},indent=2)+'\n')
 (site/'.nojekyll').touch()
 run('git','fetch','origin','gh-pages')
 with tempfile.TemporaryDirectory(prefix='307312-pages-') as temp:

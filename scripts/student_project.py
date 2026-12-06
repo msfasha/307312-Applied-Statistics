@@ -5,7 +5,7 @@ import re
 import zipfile
 import yaml
 from urllib.parse import unquote
-from course_documents import DOCUMENTS, STUDENT_PROJECT_ZIP
+from course_documents import DOCUMENTS, STUDENT_PROJECT_ZIP, DECKS
 
 # Website/PDF documents remain unchanged; the Positron ZIP contains runnable work only.
 RUNNABLE_DOCUMENTS = list(DOCUMENTS)
@@ -21,6 +21,11 @@ def student_path(name):
         part = f'part-{int(stem[:2])}-{stem[3:]}'
         return part+'/'+Path(name).name
     return name
+
+def deck_path(topic):
+    part = next(p for t, p, *_ in DECKS if t == topic)
+    folder = 'part-3-probability-distributions' if part == '3' else 'part-4-statistical-inference-and-estimation'
+    return f'{folder}/{topic}.R'
 
 def project_files():
     names = {f'{folder}/{n}.qmd' for folder,n in RUNNABLE_DOCUMENTS}
@@ -107,23 +112,26 @@ def build_student_project(output):
             source = r_code_source(name)
             code = rewrite(source, code, names)
             z.writestr(str(Path(student_path(source)).with_suffix('.R')), code)
+        # PowerPoint-authored parts: their companion R scripts, unchanged.
+        for topic, *_ in DECKS:
+            z.write(ROOT/'decks'/topic/(topic+'.R'), deck_path(topic))
         z.writestr('_quarto.yml', yaml.safe_dump(config, sort_keys=False, allow_unicode=True))
-        z.writestr('README.md', '''# 307312 Applied Statistics — start here
+        z.writestr('README.md', '''# 307312 Applied Statistics for Business — start here
 
 Extract the whole ZIP. In Positron, choose File > Open Folder and open the extracted
 folder containing _quarto.yml, data/ and .vscode/. Keep that folder structure intact.
 Install R, Positron and Quarto, then run once in the R console:
 
 ```r
-install.packages(c("knitr", "rmarkdown", "dplyr", "ggplot2", "readr", "tidyr", "zoo", "e1071", "MASS"))
+install.packages(c("knitr", "rmarkdown", "dplyr", "ggplot2", "readr", "tidyr", "zoo", "e1071", "MASS", "fitdistrplus"))
 ```
 
 Open the folders in this order:
 
 1. **part-1-introduction-to-r/** — one combined Introduction to R notebook, from basic R to dplyr and ggplot2.
 2. **part-2-descriptive-statistics/** — combined Descriptive Statistics notebook: explanations, diagrams and 20 runnable R examples, including line and dot plots.
-3. **part-3-probability-foundations/** — events, random variables and probability distributions.
-4. **part-4-statistical-inference-and-estimation/** — inference, sampling distributions, standard error, CLT, estimation, hypothesis testing and regression.
+3. **part-3-probability-distributions/** — probability-distributions.R, the R examples from the Part 3 slides (PDF on the course website).
+4. **part-4-statistical-inference-and-estimation/** — estimation.R from the Part 4.1 slides, plus the lecture-notes notebook on inference, estimation, hypothesis testing and regression.
 5. **extended-cases/** — optional business applications, including Superstore.
 
 Each teaching notebook is supplied as .qmd and .ipynb, generated from the same
@@ -134,11 +142,11 @@ Package-installation examples are manual Markdown cells, so Run All does not
 install packages. Notebook styling is simpler than the published HTML/PDF.
 Run the .R scripts from the top-level folder with data/ in place.
 The same Quarto sources generate the website, PDFs
-and the notebooks in this project. Parts 2–4 include their teaching material
-and executable R examples together; there are no separate practical notebooks.
+and the notebooks in this project. Parts 1, 2 and 4 include their teaching material
+and executable R examples together; Parts 3 and 4.1 are slide decks with a companion R script.
 
 Keep data/, assets/ and support/ in place: they contain required data, images and a
-shared R helper. There are 13 runnable notebooks. Supporting editable Part 2
+shared R helper. There are 12 runnable notebooks and 2 slide-deck R scripts. Supporting editable Part 2
 diagrams are under support/. Website navigation pages and unused draft notebooks are excluded.
 
 Keep the project root as the working directory. Open the top-level course folder in Positron and select an R interpreter.

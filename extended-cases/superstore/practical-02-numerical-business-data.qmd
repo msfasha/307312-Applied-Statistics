@@ -1,6 +1,6 @@
 ---
 title: "Practical 2 — Superstore order size"
-subtitle: "Numerical summaries, distributions and unusual orders · 307312 Applied Statistics"
+subtitle: "Numerical summaries, distributions and unusual orders · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

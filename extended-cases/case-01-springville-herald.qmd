@@ -1,6 +1,6 @@
 ---
 title: "Extended Case 1 — Springville Herald"
-subtitle: "Calls, subscriptions and forecasting · 307312 Applied Statistics — Masters Level"
+subtitle: "Calls, subscriptions and forecasting · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

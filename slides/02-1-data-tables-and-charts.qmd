@@ -1,7 +1,7 @@
 ---
 title: "Data, tables and charts"
 subtitle: "Part 2.1 · Slides"
-author: "307312 Applied Statistics"
+author: "307312 Applied Statistics for Business"
 format:
   revealjs:
     width: 1280
@@ -9,7 +9,7 @@ format:
     margin: 0.06
     smaller: true
     slide-number: true
-    footer: "307312 Applied Statistics · Part 2.1: Data, tables and charts"
+    footer: "307312 Applied Statistics for Business · Part 2.1: Data, tables and charts"
     code-overflow: wrap
     code-line-numbers: false
     css: ../assets/petra-slides.css

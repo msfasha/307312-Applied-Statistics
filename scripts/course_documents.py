@@ -1,5 +1,5 @@
 """The single approved notebook for each course part and extended application."""
-LESSONS = ['01-introduction-to-r', '02-descriptive-statistics', '03-probability-foundations', '04-statistical-inference-and-estimation']
+LESSONS = ['01-introduction-to-r', '02-descriptive-statistics', '04-statistical-inference-and-estimation']
 SUPERSTORE = ['practical-01-categorical-business-data', 'practical-02-numerical-business-data',
               'practical-03-association-and-groups']
 EXTENDED = ['case-01-springville-herald', 'case-02-oxford-cereal', 'case-03-retail-display',
@@ -11,3 +11,13 @@ NAVIGATION_PAGES = ['index', 'course/part-1', 'course/part-2', 'course/part-3', 
                     'extended-cases/index', 'extended-cases/superstore/index']
 R_CODE_DOWNLOADS = [name+'.R' for _, name in DOCUMENTS]
 STUDENT_PROJECT_ZIP = 'applied-statistics-positron.zip'
+
+# PowerPoint-authored parts (6 December 2026). Drop the newest .pptx and its companion
+# .R into decks/pptx/ (ignored by Git). scripts/publish.py picks the newest file whose name
+# starts with the prefix, exports the PDF and copies the script to decks/<topic>/<topic>.pdf/.R.
+# (topic folder, course part, title, file-name prefix in decks/pptx/)
+DECKS = [
+    ('probability-distributions', '3', 'Introduction to probability distributions', 'Part 2.1 - '),
+    ('estimation', '4.1', 'Introduction to estimation', 'Part 2.2 - '),
+]
+DECK_FILES = [f'decks/{topic}/{topic}{ext}' for topic, *_ in DECKS for ext in ('.pdf', '.R')]

@@ -25,6 +25,10 @@ project:
     - data/business/extended-parachute.csv
     - data/business/extended-potato.csv
     - data/business/extended-harnswell.csv
+    - decks/probability-distributions/probability-distributions.pdf
+    - decks/probability-distributions/probability-distributions.R
+    - decks/estimation/estimation.pdf
+    - decks/estimation/estimation.R
     - "!archived/**"
     - "!.vscode/**"
     - "!instructor/**"
@@ -42,12 +46,9 @@ project:
     - extended-cases/index.qmd
     - lessons/01-introduction-to-r.qmd
     - lessons/02-descriptive-statistics.qmd
-    - lessons/03-probability-foundations.qmd
     - lessons/04-statistical-inference-and-estimation.qmd
     - slides/02-1-data-tables-and-charts.qmd
     - slides/02-2-numerical-measures.qmd
-    - slides/03-probability-foundations.qmd
-    - slides/04-1-inference-and-estimation.qmd
     - slides/04-2-hypothesis-testing.qmd
     - slides/04-3-regression.qmd
     - extended-cases/superstore/index.qmd
@@ -64,7 +65,7 @@ project:
     - "!instructor/**"
 website:
   site-url: https://msfasha.github.io/307312-Applied-Statistics/
-  title: "307312 Applied Statistics"
+  title: "307312 Applied Statistics for Business"
   navbar:
     left:
       - text: "Course"

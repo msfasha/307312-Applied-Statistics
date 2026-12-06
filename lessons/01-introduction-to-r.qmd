@@ -1,6 +1,6 @@
 ---
 title: "Introduction to R"
-subtitle: "307312 Applied Statistics"
+subtitle: "307312 Applied Statistics for Business"
 format:
   html:
     embed-resources: true

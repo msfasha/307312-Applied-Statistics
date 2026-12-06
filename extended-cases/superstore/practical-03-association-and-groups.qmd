@@ -1,6 +1,6 @@
 ---
 title: "Practical 3 — Superstore discounts and profit"
-subtitle: "Association, group comparisons and business interpretation · 307312 Applied Statistics"
+subtitle: "Association, group comparisons and business interpretation · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

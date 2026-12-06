@@ -1,6 +1,6 @@
 ---
 title: "Extended Case 6 — Harnswell Quality"
-subtitle: "Precision parts and process stability · 307312 Applied Statistics — Masters Level"
+subtitle: "Precision parts and process stability · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

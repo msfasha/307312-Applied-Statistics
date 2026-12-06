@@ -6,7 +6,7 @@ from urllib.parse import urljoin, urlsplit
 from html import unescape, escape
 ROOT=Path(__file__).resolve().parents[1]
 SITE=ROOT/'_build/website'
-from course_documents import DOCUMENTS, R_CODE_DOWNLOADS, STUDENT_PROJECT_ZIP
+from course_documents import DOCUMENTS, R_CODE_DOWNLOADS, STUDENT_PROJECT_ZIP, DECKS
 chrome=shutil.which('google-chrome') or shutil.which('chromium')
 if not chrome: raise RuntimeError('Google Chrome or Chromium is required to export the lesson PDFs.')
 (SITE/'pdf').mkdir(exist_ok=True)
@@ -72,6 +72,7 @@ for name, code in r_code_files().items():
     (SITE/'downloads'/name).write_text(code)
 with zipfile.ZipFile(SITE/'downloads/applied-statistics-pdfs.zip','w',zipfile.ZIP_DEFLATED) as z:
     for _, part in DOCUMENTS:z.write(SITE/'pdf'/(part+'.pdf'),part+'.pdf')
+    for topic, *_ in DECKS:z.write(ROOT/'decks'/topic/(topic+'.pdf'),topic+'.pdf')
 from student_project import build_student_project
 build_student_project(SITE/'downloads'/STUDENT_PROJECT_ZIP)
 print('Created student Positron workspace and PDF bundle.',flush=True)

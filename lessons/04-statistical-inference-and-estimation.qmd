@@ -1,6 +1,6 @@
 ---
 title: "Statistical inference and estimation"
-subtitle: "307312 Applied Statistics — Masters Level"
+subtitle: "307312 Applied Statistics for Business"
 format:
   html:
     toc: true

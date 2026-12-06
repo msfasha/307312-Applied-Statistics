@@ -1,6 +1,6 @@
 ---
 title: "Extended Case 3 — BLK Retail Display"
-subtitle: "From a sales difference to a business decision · 307312 Applied Statistics — Masters Level"
+subtitle: "From a sales difference to a business decision · 307312 Applied Statistics for Business"
 format:
   html:
     toc: true

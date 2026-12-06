@@ -40,7 +40,7 @@ jobs:
         shell: Rscript {0}
         run: |
           install.packages(c("knitr", "rmarkdown", "dplyr", "ggplot2", "readr",
-                             "tidyr", "zoo", "e1071", "MASS"))
+                             "tidyr", "zoo", "e1071", "MASS", "fitdistrplus"))
       - name: Build, validate and publish all five formats (website and student release)
         env:
           GH_TOKEN: ${{ github.token }}
