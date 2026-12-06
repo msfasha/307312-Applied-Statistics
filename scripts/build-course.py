@@ -34,7 +34,6 @@ def validate(site):
     expected = {
         'lessons/01-introduction-to-r.html': ['Getting started', 'Variables and atomic data types', 'Working with a classical data frame', 'Preparing data with dplyr', 'Build a meaningful business pipeline', 'Understanding ggplot2', 'Map a group to colour and shape', 'Filter data then draw a histogram', 'Summarise data then draw a bar chart'],
         'lessons/02-descriptive-statistics.html': ['What is Statistics?', 'source-title-87'],
-        'lessons/04-statistical-inference-and-estimation.html': ['inference-sampling-distributions', 'part3-04-slide-21'],
     }
     for page, markers in expected.items():
         content = (site/page).read_text()
@@ -57,14 +56,16 @@ def validate(site):
     landing = (site/'course/part-2.html').read_text()
     if 'descriptive-statistics-r-practical.html' in landing:
         raise RuntimeError('Part 2 landing page still presents a separate practical')
-    inferential = (site/'lessons/04-statistical-inference-and-estimation.html').read_text()
-    if len(set(re.findall(r'id="(part3-\d\d-slide-\d\d)"', inferential))) != 108:
-        raise RuntimeError('Incomplete Part 4 historical slides: expected 108')
-    r_panels = re.findall(
-        r'<div\b(?=[^>]*\bid="r-example-[\d-]+")(?=[^>]*\bclass="try-in-r")[^>]*>',
-        inferential)
-    if len(r_panels) != 26:
-        raise RuntimeError('Part 4 must include its 26 executable R examples')
+    # Parts 4.2 and 4.3: the R script exported from each slide deck must run from the course root.
+    import tempfile
+    from course_documents import SLIDE_R
+    for name in SLIDE_R:
+        with tempfile.TemporaryDirectory(prefix='slide-r-') as scratch:
+            (Path(scratch)/'data').symlink_to(ROOT/'data')
+            run = subprocess.run(['Rscript', '--vanilla', str(site/'downloads'/(name+'.R'))],
+                                 cwd=scratch, capture_output=True, text=True)
+        if run.returncode:
+            raise RuntimeError(f'{name}.R failed:\n'+run.stderr[-2000:])
     # PowerPoint-authored parts: the committed PDF must have one page per slide.
     from deck_sources import newest, slide_count
     for topic, part, title, prefix in DECKS:

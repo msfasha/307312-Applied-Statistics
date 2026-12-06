@@ -15,7 +15,7 @@ execute:
   fig-height: 4.5
 ---
 
-- **Start after:** the [independent-groups comparison in Part 4](../lessons/04-statistical-inference-and-estimation.qmd#part3-title-03-29).
+- **Start after:** the [independent-groups comparison in Part 4.2](../course/part-4.qmd).
 - **Suggested time:** 50–60 minutes.
 - **Role:** apply independent-group comparisons to COLA data and prepare a commercial briefing.
 

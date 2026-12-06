@@ -52,7 +52,7 @@ if __name__ == '__main__':
     scripts = r_code_files()
     for name, code in scripts.items():
         assert (SITE/'downloads'/name).read_text() == code
-    assert len(DOCUMENTS)==12 and len(RUNNABLE_DOCUMENTS)==12
+    assert len(DOCUMENTS)==11 and len(RUNNABLE_DOCUMENTS)==11
     assert not (SITE/'practicals').exists(), 'Obsolete practical entry pages returned'
     assert {p.name for p in (SITE/'pdf').iterdir()} == {n+'.pdf' for _, n in DOCUMENTS}, 'Unexpected duplicate PDF downloads'
     assert {p.name for p in (SITE/'downloads').iterdir()} == {STUDENT_PROJECT_ZIP, 'applied-statistics-pdfs.zip', *R_CODE_DOWNLOADS}, 'Unexpected duplicate downloads'
@@ -73,9 +73,6 @@ if __name__ == '__main__':
     with zipfile.ZipFile(SITE/'downloads'/STUDENT_PROJECT_ZIP) as bundle:
         names = set(bundle.namelist())
         assert '.vscode/settings.json' in names
-        for name in ['04-statistical-inference-and-estimation']:
-            lesson = 'lessons/'+name+'.qmd'
-            assert bundle.read(student_path(lesson)) == (ROOT/lesson).read_bytes(), 'Same Quarto source required: '+name
         assert not any('inferential-statistics-r-practical' in n or 'probability-distributions-draft' in n or 'inferential-statistics-integrated' in n for n in names)
         for image in ['pipe_operator.png', 'clipboard-834917176.png']:
             original = 'assets/introduction-to-r/' + image

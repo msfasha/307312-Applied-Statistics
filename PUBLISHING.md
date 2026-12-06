@@ -32,7 +32,7 @@ The course has two kinds of material. Edit only the source; everything else is g
 | 2 Descriptive statistics | `lessons/02-descriptive-statistics.qmd`, class decks `slides/02-*.qmd` | HTML, PDF, `.R`, `.ipynb`, slide PDFs |
 | 3 Probability distributions | PowerPoint deck + companion R script, in `decks/probability-distributions/` | slide PDF, `.R` |
 | 4.1 Introduction to estimation | PowerPoint deck + companion R script, in `decks/estimation/` | slide PDF, `.R` |
-| 4 Inference (notes), 4.2 testing, 4.3 regression | `lessons/04-statistical-inference-and-estimation.qmd`, `slides/04-2-*.qmd`, `slides/04-3-*.qmd` | HTML, PDF, `.R`, `.ipynb`, slide PDFs |
+| 4.2 Hypothesis testing, 4.3 Regression | `slides/04-2-*.qmd`, `slides/04-3-*.qmd` | slide PDF, `.R` exported from the slide chunks |
 | Extended cases | `extended-cases/**/*.qmd` | HTML, PDF, `.R`, `.ipynb` |
 
 The list of Quarto documents and PowerPoint decks lives in `scripts/course_documents.py`
@@ -61,8 +61,9 @@ To add a deck (for example 4.2 Hypothesis testing):
 1. Put the `.pptx` and `.R` in `decks/pptx/`.
 2. Add a line to `DECKS` in `scripts/course_documents.py`: topic folder, course part, title, file prefix.
 3. Add the two files to `resources:` in `_quarto.yml`, link them from `course/part-N.qmd`,
-   and add the deck to `PARTS` and `SLIDE_LABELS` in `scripts/publish-release.py`.
-4. Retire the Quarto material it replaces by moving it into `archived/<date>-.../`.
+   and replace the part's row in `PARTS` in `scripts/publish-release.py` with `'pptx:<topic>'`.
+4. Retire the Quarto material it replaces (for 4.2 or 4.3: remove the deck from `SLIDE_R`
+   in `course_documents.py` and move `slides/04-x-*.qmd` into `archived/<date>-.../`).
 5. Run `python3 scripts/deck_sources.py`, then `python3 scripts/build-course.py`.
 
 ### Quarto lessons

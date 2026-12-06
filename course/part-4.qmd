@@ -1,14 +1,12 @@
 ---
-title: "Statistical inference and estimation"
+title: "Statistical inference"
 toc: false
 ---
 
-Start with inference, sampling distributions, the central limit theorem and confidence intervals. Continue with hypothesis testing and regression.
+Part 4 has three sub-parts. Each has its slides and one R script with the examples from those slides. Work through them in order.
 
-- 4.1 Introduction to estimation, with the Ma'roof Coffee case and R examples R 2.2.1 to R 2.2.11: [Slides (PDF)](../decks/estimation/estimation.pdf) · [R code (.R)](../decks/estimation/estimation.R){download="estimation.R"}
-- Slides for presenting in class:
-  - [4.2 Hypothesis testing](../slides/04-2-hypothesis-testing.qmd)
-  - [4.3 Regression](../slides/04-3-regression.qmd)
-- Lecture notes (full explanations and all R examples for estimation, hypothesis testing and regression): [HTML](../lessons/04-statistical-inference-and-estimation.qmd) · [PDF](../pdf/04-statistical-inference-and-estimation.pdf) · [R code (.R)](../downloads/04-statistical-inference-and-estimation.R){download="04-statistical-inference-and-estimation.R"}
+- **4.1 Introduction to estimation**: sampling distributions, the central limit theorem and confidence intervals, with the Ma'roof Coffee case and R examples R 2.2.1 to R 2.2.9. [Slides (PDF)](../decks/estimation/estimation.pdf) · [R code (.R)](../decks/estimation/estimation.R){download="estimation.R"}
+- **4.2 Hypothesis testing**: $t$ tests, proportion tests, chi-square and ANOVA. [Slides](../slides/04-2-hypothesis-testing.qmd) · [R code (.R)](../downloads/04-2-hypothesis-testing.R){download="04-2-hypothesis-testing.R"}
+- **4.3 Regression**: simple and multiple linear regression and checking the assumptions. [Slides](../slides/04-3-regression.qmd) · [R code (.R)](../downloads/04-3-regression.R){download="04-3-regression.R"}
 
 [Home](../index.qmd)

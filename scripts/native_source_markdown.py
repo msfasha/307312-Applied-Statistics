@@ -10,7 +10,7 @@ from html import escape
 import argparse, hashlib, json, re, subprocess
 ROOT = Path(__file__).resolve().parents[1]
 from course_documents import LESSONS as CORE_LESSONS
-LESSONS = [ROOT/'lessons'/f'{n}.qmd' for n in ['02-descriptive-statistics', '04-statistical-inference-and-estimation']]
+LESSONS = [ROOT/'lessons'/f'{n}.qmd' for n in ['02-descriptive-statistics']]
 MANIFEST = ROOT/'instructor/native-markdown-conversion.json'
 RAW = re.compile(r'^```\{=html\}\n(.*?)^```', re.M | re.S)
 

@@ -1,5 +1,5 @@
 """The single approved notebook for each course part and extended application."""
-LESSONS = ['01-introduction-to-r', '02-descriptive-statistics', '04-statistical-inference-and-estimation']
+LESSONS = ['01-introduction-to-r', '02-descriptive-statistics']
 SUPERSTORE = ['practical-01-categorical-business-data', 'practical-02-numerical-business-data',
               'practical-03-association-and-groups']
 EXTENDED = ['case-01-springville-herald', 'case-02-oxford-cereal', 'case-03-retail-display',
@@ -9,7 +9,11 @@ DOCUMENTS = ([('lessons', n) for n in LESSONS]
              + [('extended-cases/superstore', n) for n in SUPERSTORE])
 NAVIGATION_PAGES = ['index', 'course/part-1', 'course/part-2', 'course/part-3', 'course/part-4',
                     'extended-cases/index', 'extended-cases/superstore/index']
-R_CODE_DOWNLOADS = [name+'.R' for _, name in DOCUMENTS]
+# Reveal.js slide decks whose R chunks are exported as a plain script (Parts 4.2 and 4.3).
+# (6 December 2026: Part 4 is three sub-parts, each with one slides PDF and one R script;
+# the combined Part 4 lecture notes are archived.)
+SLIDE_R = ['04-2-hypothesis-testing', '04-3-regression']
+R_CODE_DOWNLOADS = [name+'.R' for _, name in DOCUMENTS] + [name+'.R' for name in SLIDE_R]
 STUDENT_PROJECT_ZIP = 'applied-statistics-positron.zip'
 
 # PowerPoint-authored parts (6 December 2026). Drop the newest .pptx and its companion

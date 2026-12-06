@@ -195,4 +195,4 @@ qqline(resid(simple), col = "#7a1f3d", lwd = 2)
 - A strong fit shows association, not causation.
 - R: `lm()`, `summary()`, `confint()`, `predict()`, `plot(fitted, resid)`, `qqnorm()`.
 
-**Full explanations, more examples and all R code:** [Part 4 lecture notes](../lessons/04-statistical-inference-and-estimation.qmd)
+**All the R code on these slides:** [04-3-regression.R](../downloads/04-3-regression.R)

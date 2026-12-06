@@ -375,4 +375,4 @@ summary(aov(score ~ gender * method, data = teaching))
 - Proportions: **`prop.test()`**; two categorical variables: **chi-square**.
 - Statistical significance is not the same as practical importance, and association is not causation.
 
-**Full explanations, more examples and all R code:** [Part 4 lecture notes](../lessons/04-statistical-inference-and-estimation.qmd)
+**All the R code on these slides:** [04-2-hypothesis-testing.R](../downloads/04-2-hypothesis-testing.R)

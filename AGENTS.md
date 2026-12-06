@@ -9,9 +9,13 @@ How to build and publish is in `PUBLISHING.md`.
 - 307312 Applied Statistics for Business (University of Petra), introductory level, taught in R with Positron.
 - Part 1 Introduction to R and Part 2 Descriptive statistics are Quarto lessons.
 - Part 3 Probability distributions and Part 4.1 Introduction to estimation are PowerPoint decks
-  with companion R scripts (user decision, 6 December 2026). Parts 4.2 Hypothesis testing and
-  4.3 Regression will be converted the same way; until then the Part 4 Quarto notes and the
-  `slides/04-2`, `slides/04-3` decks stay live, and they overlap with 4.1 on estimation.
+  with companion R scripts (user decision, 6 December 2026).
+- Part 4 is three sub-parts, 4.1 Estimation, 4.2 Hypothesis testing and 4.3 Regression, each
+  with one slides PDF and one R script, on the website and in the README (user, 6 December 2026).
+  4.2 and 4.3 are the Reveal decks `slides/04-2`, `slides/04-3`; their R scripts are exported
+  from the slide chunks (`SLIDE_R`). They may later become PowerPoint decks like 4.1. The
+  combined Part 4 lecture notes are archived in `archived/2026-12-06-part-4-split/`.
+- Deck examples use the Ma'roof Coffee case only, without duplicate examples (user, 6 December 2026).
 - Nine extended business cases live under `extended-cases/`.
 - The source of truth for which documents and decks exist is `scripts/course_documents.py`.
 

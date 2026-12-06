@@ -5,7 +5,8 @@ import re
 import zipfile
 import yaml
 from urllib.parse import unquote
-from course_documents import DOCUMENTS, STUDENT_PROJECT_ZIP, DECKS
+from course_documents import DOCUMENTS, STUDENT_PROJECT_ZIP, DECKS, SLIDE_R
+PART_4 = 'part-4-statistical-inference-and-estimation'
 
 # Website/PDF documents remain unchanged; the Positron ZIP contains runnable work only.
 RUNNABLE_DOCUMENTS = list(DOCUMENTS)
@@ -20,11 +21,13 @@ def student_path(name):
         stem = Path(name).stem
         part = f'part-{int(stem[:2])}-{stem[3:]}'
         return part+'/'+Path(name).name
+    if name.startswith('slides/04-'):  # R scripts exported from the Part 4.2 and 4.3 slides
+        return PART_4+'/'+Path(name).name
     return name
 
 def deck_path(topic):
     part = next(p for t, p, *_ in DECKS if t == topic)
-    folder = 'part-3-probability-distributions' if part == '3' else 'part-4-statistical-inference-and-estimation'
+    folder = 'part-3-probability-distributions' if part == '3' else PART_4
     return f'{folder}/{topic}.R'
 
 def project_files():
@@ -37,6 +40,13 @@ def project_files():
             if path.startswith('assets/') and (ROOT/path).is_file():
                 names.add(path)
         for data in re.findall(r'data/[\w/-]+\.csv', text):
+            names.add(data)
+            guide = str(Path(data).parent/'README.md')
+            if (ROOT/guide).exists():
+                names.add(guide)
+    # Parts 4.2 and 4.3 are slide decks; their exported R scripts read these CSV files.
+    for name in SLIDE_R:
+        for data in re.findall(r'data/[\w/-]+\.csv', (ROOT/'slides'/(name+'.qmd')).read_text()):
             names.add(data)
             guide = str(Path(data).parent/'README.md')
             if (ROOT/guide).exists():
@@ -131,7 +141,7 @@ Open the folders in this order:
 1. **part-1-introduction-to-r/** — one combined Introduction to R notebook, from basic R to dplyr and ggplot2.
 2. **part-2-descriptive-statistics/** — combined Descriptive Statistics notebook: explanations, diagrams and 20 runnable R examples, including line and dot plots.
 3. **part-3-probability-distributions/** — probability-distributions.R, the R examples from the Part 3 slides (PDF on the course website).
-4. **part-4-statistical-inference-and-estimation/** — estimation.R from the Part 4.1 slides, plus the lecture-notes notebook on inference, estimation, hypothesis testing and regression.
+4. **part-4-statistical-inference-and-estimation/** — one R script for each sub-part: estimation.R (4.1 Introduction to estimation), 04-2-hypothesis-testing.R (4.2) and 04-3-regression.R (4.3). The slides are PDFs on the course website.
 5. **extended-cases/** — optional business applications, including Superstore.
 
 Each teaching notebook is supplied as .qmd and .ipynb, generated from the same
@@ -142,11 +152,11 @@ Package-installation examples are manual Markdown cells, so Run All does not
 install packages. Notebook styling is simpler than the published HTML/PDF.
 Run the .R scripts from the top-level folder with data/ in place.
 The same Quarto sources generate the website, PDFs
-and the notebooks in this project. Parts 1, 2 and 4 include their teaching material
-and executable R examples together; Parts 3 and 4.1 are slide decks with a companion R script.
+and the notebooks in this project. Parts 1 and 2 include their teaching material
+and executable R examples together; Parts 3, 4.1, 4.2 and 4.3 are slide decks with a companion R script.
 
 Keep data/, assets/ and support/ in place: they contain required data, images and a
-shared R helper. There are 12 runnable notebooks and 2 slide-deck R scripts. Supporting editable Part 2
+shared R helper. There are 11 runnable notebooks and 4 slide-deck R scripts. Supporting editable Part 2
 diagrams are under support/. Website navigation pages and unused draft notebooks are excluded.
 
 Keep the project root as the working directory. Open the top-level course folder in Positron and select an R interpreter.

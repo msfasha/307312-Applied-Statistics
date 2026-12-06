@@ -12,7 +12,9 @@ PDFs and R code download when you click them.
 | **1. Introduction to R** | — | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Lecture-notes.pdf) | [Notebook](lessons/01-introduction-to-r.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-R-code.R) |
 | **2. Descriptive statistics** | [2.1 Data, tables and charts](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2.1-Slides.pdf)<br>[2.2 Numerical measures](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2.2-Slides.pdf) | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Lecture-notes.pdf) | [Notebook](lessons/02-descriptive-statistics.ipynb) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-R-code.R) |
 | **3. Probability distributions** | [Slides](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Slides.pdf) | — | — | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-R-code.R) |
-| **4. Statistical inference and estimation** | [4.1 Introduction to estimation](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.1-Slides.pdf)<br>[4.2 Hypothesis testing](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.2-Slides.pdf)<br>[4.3 Regression](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.3-Slides.pdf) | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4-Lecture-notes.pdf) | [Notebook](lessons/04-statistical-inference-and-estimation.ipynb) | [4.1 R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.1-R-code.R)<br>[Lecture notes R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4-R-code.R) |
+| **4.1 Introduction to estimation** | [Slides](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.1-Slides.pdf) | — | — | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.1-R-code.R) |
+| **4.2 Hypothesis testing** | [Slides](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.2-Slides.pdf) | — | — | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.2-R-code.R) |
+| **4.3 Regression** | [Slides](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.3-Slides.pdf) | — | — | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4.3-R-code.R) |
 
 ### Extended cases and applications
 
@@ -31,7 +33,7 @@ PDFs and R code download when you click them.
 ### Downloads
 
 - [Complete course project (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/applied-statistics-positron.zip): every notebook, R script and data file, ready to run.
-- [All lecture notes and Part 3 / 4.1 slides as PDFs (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/applied-statistics-pdfs.zip)
+- [All lecture notes and the Part 3 and 4.1 slides as PDFs (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/applied-statistics-pdfs.zip)
 - [Data files](data/): the CSV files used in the course.
 
 ### Run the R code on your computer
@@ -50,9 +52,9 @@ PDFs and R code download when you click them.
 
 Students do not need this section.
 
-- `lessons/`: Quarto lessons for Part 1, Part 2 and the Part 4 notes, with generated `.ipynb`.
+- `lessons/`: Quarto lessons for Part 1 and Part 2, with generated `.ipynb`.
+- `slides/`: Reveal.js slides for Parts 2.1, 2.2, 4.2 and 4.3; the R scripts for 4.2 and 4.3 are exported from their code.
 - `decks/`: PowerPoint-authored parts (Part 3, Part 4.1): the exported PDF and companion R script per topic. The `.pptx` files stay local in `decks/pptx/`.
-- `slides/`: Reveal.js class decks for Part 2, 4.2 and 4.3.
 - `extended-cases/`: the nine business applications.
 - `data/`: teaching CSVs; only the allowlist in `_quarto.yml` is published.
 - `assets/`: images and the Petra burgundy theme.

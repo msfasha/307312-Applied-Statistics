@@ -105,20 +105,14 @@ abline(v = mu, col = "darkgreen", lwd = 2)
 
 
 # ---------------------------------------------------------------------
-# R 2.2.6 Confidence interval with Z
+# Worked example on the slides (z-table): the same 36 packs, 90% CI
 # ---------------------------------------------------------------------
-# Lecture example: student weights, n = 50, mean = 73.16, sigma = 8.63
-n <- 50; xbar <- 73.16; sigma <- 8.63
-z <- qnorm(0.95)   # 90% CI: 5% in each tail
-z
-# margin of error
-me <- z * sigma / sqrt(n)
-me
-c(xbar - me, xbar + me)
+1.64 * 4 / sqrt(36)                     # margin of error   -> 1.09
+c(252.1 - 1.09, 252.1 + 1.09)           # 90% CI            -> 251.01 253.19
 
 
 # ---------------------------------------------------------------------
-# R 2.2.7 Ma'roof: 95% CI with Z
+# R 2.2.6 Ma'roof: 95% CI with Z
 # ---------------------------------------------------------------------
 n <- 36; xbar <- 252.1; sigma <- 4
 z <- qnorm(0.975)   # 95% CI
@@ -130,23 +124,15 @@ round(c(xbar - me, xbar + me), 2)
 
 
 # ---------------------------------------------------------------------
-# R 2.2.8 Confidence interval with t
+# Worked example on the slides (t-table): 12 cardamom packs, 90% CI
 # ---------------------------------------------------------------------
-# Lecture example: n = 20, mean = 72.94, s = 8.3946, 90% CI
-n <- 20; xbar <- 72.94; s <- 8.3946
-t_val <- qt(0.95, df = n - 1)   # 90% CI
-t_val
-me <- t_val * s / sqrt(n)
-me
-c(xbar - me, xbar + me)
-
-# z vs t for a 95% CI
-qnorm(0.975)
-qt(0.975, df = c(5, 30, 100))
+qt(0.95, df = 11)                       # t score           -> 1.795885
+1.796 * 1.67 / sqrt(12)                 # margin of error   -> 0.87
+c(499.31 - 0.87, 499.31 + 0.87)         # 90% CI            -> 498.44 500.18
 
 
 # ---------------------------------------------------------------------
-# R 2.2.9 Ma'roof: 95% CI with t
+# R 2.2.7 Ma'roof: 95% CI with t
 # ---------------------------------------------------------------------
 # New 500 g cardamom line: 12 packs weighed (raw data)
 cardamom <- c(498.2, 501.5, 497.9, 499.4,
@@ -158,7 +144,7 @@ t.test(cardamom, conf.level = 0.95)$conf.int
 
 
 # ---------------------------------------------------------------------
-# R 2.2.10 Practice answers
+# R 2.2.8 Practice answers
 # ---------------------------------------------------------------------
 # 16 packs of 1 kg Turkish coffee: mean = 998.6 g, s = 6.4 g
 n <- 16; xbar <- 998.6; s <- 6.4
@@ -174,7 +160,7 @@ round(c(xbar - me_z, xbar + me_z), 2)
 
 
 # ---------------------------------------------------------------------
-# R 2.2.11 Needed sample size
+# R 2.2.9 Needed sample size
 # ---------------------------------------------------------------------
 z <- qnorm(0.975); sigma <- 4; E <- 1
 (z * sigma / E)^2

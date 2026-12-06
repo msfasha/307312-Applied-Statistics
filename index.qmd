@@ -11,7 +11,7 @@ toc: false
 
 [Part 3 - **Probability distributions**](course/part-3.qmd)
 
-[Part 4 - **Statistical inference and estimation**](course/part-4.qmd)
+[Part 4 - **Statistical inference**: 4.1 estimation, 4.2 hypothesis testing, 4.3 regression](course/part-4.qmd)
 
 ## Other Downloads
 

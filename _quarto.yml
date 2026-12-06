@@ -46,7 +46,6 @@ project:
     - extended-cases/index.qmd
     - lessons/01-introduction-to-r.qmd
     - lessons/02-descriptive-statistics.qmd
-    - lessons/04-statistical-inference-and-estimation.qmd
     - slides/02-1-data-tables-and-charts.qmd
     - slides/02-2-numerical-measures.qmd
     - slides/04-2-hypothesis-testing.qmd
