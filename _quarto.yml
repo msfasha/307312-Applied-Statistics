@@ -14,6 +14,8 @@ project:
     - data/maroof/weekly_offer_sales.csv
     - data/maroof/iced_coffee_days.csv
     - data/maroof/README.md
+    - data/inferential-statistics/houses.csv
+    - data/inferential-statistics/README.md
     - data/business/superstore-lines.csv
     - data/business/cola.csv
     - data/business/consumer.csv

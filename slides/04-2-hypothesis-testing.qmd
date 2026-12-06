@@ -334,7 +334,16 @@ test
 
 ## Business case: comparing three blends
 
-Ma'roof compares the mean rating of three coffee blends. A significant ANOVA result says at least one mean differs; a follow-up test shows which ones.
+:::: {.columns}
+::: {.column width="45%"}
+Ma'roof compares the mean rating of three coffee blends in a tasting test.
+
+A significant ANOVA result says at least one mean differs; a follow-up test shows which ones.
+:::
+::: {.column width="55%"}
+![](../assets/maroof/lab-test.jpg){width="100%" fig-alt="A Ma'roof quality analyst examines a coffee sample in a laboratory"}
+:::
+::::
 
 ## One-way ANOVA
 
