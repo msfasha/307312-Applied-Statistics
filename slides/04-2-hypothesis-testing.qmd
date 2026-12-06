@@ -342,6 +342,8 @@ A significant ANOVA result says at least one mean differs; a follow-up test show
 :::
 ::: {.column width="55%"}
 ![](../assets/maroof/lab-test.jpg){width="100%" fig-alt="A Ma'roof quality analyst examines a coffee sample in a laboratory"}
+
+[Image: [biodynamic.coffee, "Understanding coffee lab testing"](https://biodynamic.coffee/blogs/lifestyle/understanding-coffee-lab-testing-why-biodynamic-coffee-is-the-cleanest-cup-you-can-drink)]{style="font-size: 0.6em; color: #666;"}
 :::
 ::::
 
