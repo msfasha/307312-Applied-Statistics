@@ -26,36 +26,36 @@ knitr:
     fig.align: center
 ---
 
-## Business case: did a store display change weekly sales?
+## Business case: Ma'roof Coffee checks its decisions
 
-Stores are randomly assigned to two display conditions and cases sold per store per week are recorded. The question is whether the assigned display changes the average. This supports inference about the experiment, not a random sample of all supermarkets.
+Ma'roof Coffee collects data every day: delivery times, drink preparation times, branch sales and customer surveys. Hypothesis testing helps the managers decide whether a difference they see is real evidence or could be chance. All Ma'roof numbers on these slides are illustrative teaching data.
 
 ## What is hypothesis testing?
 
 A method that uses **sample data** to decide whether there is enough evidence for a claim about a **population**.
 
-**Business questions it answers:**
+**Questions Ma'roof can answer with it:**
 
-- Does a new marketing campaign increase customer engagement?
-- Does a redesigned website improve conversion rates?
-- Does a new supplier lead to fewer defective products?
-- Does training improve sales team performance?
-- Is customer satisfaction different between two branches?
+- Are online orders delivered in the promised time?
+- Did barista training make drink preparation faster?
+- Do the Abdali and Sweifieh cafés sell different amounts per day?
+- Did a discount voucher bring more customers back?
+- Do customers rate the three coffee blends differently?
 
 The answer is never "proven"; it is "the data give enough evidence" or "they do not".
 
 ## Null and alternative hypotheses
 
-A company claims its average delivery time is **3 days**.
+Ma'roof promises an average delivery time of **75 minutes** for online orders.
 
 | | Statement | Symbols |
 |:--|:--|:--|
-| **Null hypothesis** $H_0$ | no difference: the mean **is** 3 days | $H_0:\ \mu=3$ |
-| **Alternative hypothesis** $H_a$ | there is a difference: the mean is **not** 3 days | $H_a:\ \mu\neq3$ |
+| **Null hypothesis** $H_0$ | no difference: the mean **is** 75 minutes | $H_0:\ \mu=75$ |
+| **Alternative hypothesis** $H_a$ | there is a difference: the mean is **not** 75 minutes | $H_a:\ \mu\neq75$ |
 
 - $H_0$ is the **baseline**. The burden of proof is on $H_a$.
 - We either **reject** $H_0$ or **fail to reject** it. We never "accept" $H_0$.
-- *Why?* To show "all students live in Amman" we would need to check everyone; one student who lives elsewhere is enough to reject it.
+- *Why?* To show "every Ma'roof pack weighs at least 250 g" we would need to weigh every pack; one underweight pack is enough to reject it.
 
 ## Key concepts
 
@@ -105,10 +105,10 @@ qt(0.975, df = 39)    # two-tailed critical value at alpha = 0.05
 | **Reject $H_0$** | **Type I error** (false alarm), probability $\alpha$ | correct decision |
 | **Fail to reject $H_0$** | correct decision | **Type II error** (missed effect) |
 
-**Example:** a company tests whether a new drug works.
+**Example:** Ma'roof tests whether a packing machine fills packs with the right mean weight ($H_0$: it does).
 
-- **Type I:** it concludes the drug works when it does not, leading to recalls and damaged reputation.
-- **Type II:** it misses a drug that really works, losing revenue and a useful product.
+- **Type I:** it stops and recalibrates a machine that was fine, losing production time.
+- **Type II:** it keeps a faulty machine running, selling underweight packs and losing customer trust.
 
 Lowering $\alpha$ reduces Type I errors but makes Type II errors more likely, unless the sample is larger.
 
@@ -128,32 +128,32 @@ We use $t$ tests because the population SD is almost never known.
 
 ## Business case: checking a target average
 
-A quality manager compares a sample mean with a stated target when the population standard deviation is unknown. The two-sided test asks whether the mean differs in either direction.
+Ma'roof's managers compare a sample mean with a promised or planned value. The population standard deviation is unknown, so they use a $t$ test. A two-sided test asks whether the mean differs in either direction.
 
 ## One-sample $t$ test, two tails
 
-A logistics company believes its mean delivery time is **3 days**. A sample of 40 deliveries gives $\bar{x}=3.4$ days, $s=1.37$. Test at $\alpha=0.05$.
+Ma'roof promises a mean delivery time of **75 minutes**. A sample of 40 online orders gives $\bar{x}=76.6$ minutes, $s=5.5$ minutes. Test at $\alpha=0.05$.
 
 :::: {.columns}
 ::: {.column width="45%"}
-$H_0:\ \mu=3 \qquad H_a:\ \mu\neq3$
+$H_0:\ \mu=75 \qquad H_a:\ \mu\neq75$
 
-$$t=\frac{3.4-3}{1.37/\sqrt{40}}\approx1.84$$
+$$t=\frac{76.6-75}{5.5/\sqrt{40}}\approx1.84$$
 
 $p=0.073>0.05$, so we **fail to reject** $H_0$.
 
-The data do not give enough evidence that the mean differs from 3 days.
+The data do not give enough evidence that the mean delivery time differs from 75 minutes.
 :::
 ::: {.column width="55%"}
-With the raw data: `t.test(times, mu = 3)`.
+With the raw data: `t.test(times, mu = 75)`.
 :::
 ::::
 
 ## R: One-sample $t$ test, two tails
 
 ```{r}
-n <- 40; xbar <- 3.4; s <- 1.37375
-t_stat <- (xbar - 3) / (s / sqrt(n))
+n <- 40; xbar <- 76.6; s <- 5.5
+t_stat <- (xbar - 75) / (s / sqrt(n))
 p_value <- 2 * pt(abs(t_stat), df = n - 1,
                   lower.tail = FALSE)
 c(t = t_stat, p_value = p_value)
@@ -161,13 +161,13 @@ c(t = t_stat, p_value = p_value)
 
 ## One-sample $t$ test, one tail
 
-A factory believes its daily output is **more than 500 units**. Over 30 days: $\bar{x}=520$, $s^2=340.07$. Test at $\alpha=0.05$.
+Ma'roof's roastery believes it roasts **more than 500 kg** of coffee a day. Over 30 days: $\bar{x}=520$ kg, $s^2=340.07$. Test at $\alpha=0.05$.
 
 $H_0:\ \mu\le500 \qquad H_a:\ \mu>500$ (upper tail)
 
 $$t=\frac{520-500}{\sqrt{340.07/30}}\approx5.94$$
 
-$p<0.001$, so we **reject** $H_0$: mean output is above 500 units.
+$p<0.001$, so we **reject** $H_0$: the mean daily roast is above 500 kg.
 
 ## R: One-sample $t$ test, one tail
 
@@ -177,70 +177,70 @@ c(t = t_stat, critical = qt(0.95, df = 29))
 pt(t_stat, df = 29, lower.tail = FALSE)   # p-value
 ```
 
-## Business case: comparing two independent groups
+## Business case: comparing two groups
 
-A team compares a numeric outcome across two independently assigned groups. Welch’s method allows unequal variances; report cases per week and avoid generalizing beyond the design.
+Ma'roof compares a numerical outcome between two groups: the same baristas before and after training, or two independent groups such as two cafés or two delivery services. The design decides which $t$ test to use.
 
 ## Two-sample $t$ tests
 
-| Design | Example | R |
+| Design | Ma'roof example | R |
 |:--|:--|:--|
-| **Paired** (dependent): same people measured twice | exam scores before and after a tutorial | `t.test(after, before, paired = TRUE)` |
-| **Independent, equal variances** (pooled) | salaries of male and female graduates | `t.test(x, y, var.equal = TRUE)` |
-| **Independent, unequal variances** (Welch) | salaries in two majors | `t.test(x, y)` (Welch is R's default) |
+| **Paired** (dependent): same baristas measured twice | drink preparation time before and after training | `t.test(before, after, paired = TRUE)` |
+| **Independent, equal variances** (pooled) | daily sales at Abdali and Sweifieh | `t.test(x, y, var.equal = TRUE)` |
+| **Independent, unequal variances** (Welch) | delivery times: own drivers vs a delivery app | `t.test(x, y)` (Welch is R's default) |
 
 $H_0$: the two population means are equal (or the mean difference is 0).
 
-## Paired $t$ test: online tutorial
+## Paired $t$ test: barista training
 
-Did students who took an online tutorial score higher on the second exam than the first? $H_a$: mean of (score2 − score1) $>0$.
+20 baristas were timed (seconds per drink) before and after a training course. Did preparation time fall? $H_a$: mean of (before − after) $>0$.
 
 
-$p=0.0017$: **reject** $H_0$; scores rose by 2.9 points on average. The tutorial was voluntary, so this alone does not prove it *caused* the rise.
+$p=0.0015$: **reject** $H_0$; preparation time fell by 3.05 seconds on average. There was no comparison group, so the training alone may not have *caused* the change (baristas also gain experience over time).
 
-## R: Paired $t$ test: online tutorial
+## R: Paired $t$ test: barista training
 
 ```{r}
-paired <- read.csv("data/inferential-statistics/paired_scores.csv")
-t.test(paired$score2, paired$score1, paired = TRUE, alternative = "greater")
+training <- read.csv("data/maroof/barista_training.csv")
+t.test(training$before, training$after, paired = TRUE, alternative = "greater")
 ```
 
-## Independent $t$ test: graduate salaries
+## Independent $t$ test: two cafés
 
-Is the mean annual salary of male and female graduates different? Two-tailed, $\alpha=0.05$, variances assumed equal.
+Do the Abdali and Sweifieh cafés have different mean daily sales (JD)? 30 days at each café, two-tailed, $\alpha=0.05$, variances assumed equal (sample SDs 163 and 173 JD).
 
 
-$p<0.001$: **reject** $H_0$. Mean salaries of male and female graduates differ.
+$p=0.017$: **reject** $H_0$. Mean daily sales differ: about 1,485 JD at Abdali and 1,378 JD at Sweifieh.
 
-## R: Independent $t$ test: graduate salaries
+## R: Independent $t$ test: two cafés
 
 ```{r}
-salaries <- read.csv("data/inferential-statistics/graduate_salaries.csv")
-t.test(salaries$male, salaries$female, var.equal = TRUE)
+sales <- read.csv("data/maroof/branch_sales.csv")
+t.test(sales$abdali, sales$sweifieh, var.equal = TRUE)
 ```
 
-## Welch $t$ test: two majors
+## Welch $t$ test: delivery services
 
-Do female political science graduates earn **more** than social science graduates? One-tailed, $\alpha=0.01$, unequal variances.
+Do orders delivered by a **delivery app** take **longer** than orders delivered by Ma'roof's own drivers? 30 orders each, one-tailed, $\alpha=0.01$, unequal variances.
 
 
-$p=0.018>0.01$: **fail to reject** $H_0$. Not enough evidence at the 1% level that political science salaries are higher.
+$p=0.020>0.01$: **fail to reject** $H_0$. Not enough evidence at the 1% level that app deliveries are slower (it would be significant at 5%).
 
-## R: Welch $t$ test: two majors
+## R: Welch $t$ test: delivery services
 
 ```{r}
-majors <- read.csv("data/inferential-statistics/female_major_salaries.csv")
-t.test(majors$political_science, majors$social_science,
+delivery <- read.csv("data/maroof/delivery_times.csv")
+t.test(delivery$delivery_app, delivery$own_drivers,
        alternative = "greater", conf.level = 0.99)
 ```
 
 ## Business case: checking a satisfaction benchmark
 
-A service team asks whether the satisfied-customer proportion meets a benchmark. Define success before counting and state how customers were selected.
+Ma'roof asks whether the share of satisfied customers meets its target. Define "satisfied" before counting, and state how the customers were selected.
 
 ## Testing proportions
 
-A **proportion** is the share of a population with a trait: satisfied customers, defective items, conversions.
+A **proportion** is the share of a population with a trait: satisfied customers, underweight packs, returning customers.
 
 - The data are **categorical** (success/failure), not continuous.
 - For large samples the binomial is approximately normal, so we use a $z$ test.
@@ -252,12 +252,12 @@ where $\hat{p}$ is the sample proportion and $p_0$ the value in $H_0$.
 
 ## One-sample proportion test
 
-A company claims **75%** of customers are satisfied. In a sample of 200, **140** are satisfied ($\hat{p}=0.70$).
+Ma'roof claims **75%** of its customers are satisfied. In a survey of 200 customers, **140** are satisfied ($\hat{p}=0.70$).
 
 $H_0:\ p=0.75 \qquad H_a:\ p\neq0.75$
 
 
-$p\approx0.10>0.05$: **fail to reject** $H_0$. The sample does not give enough evidence that satisfaction differs from 75%.
+$p\approx0.10>0.05$: **fail to reject** $H_0$. The survey does not give enough evidence that satisfaction differs from 75%.
 
 ## R: One-sample proportion test
 
@@ -267,12 +267,12 @@ prop.test(140, 200, p = 0.75, correct = FALSE)
 
 ## Two-sample proportion test
 
-A new treatment helped **65 of 100** patients; the standard treatment helped **50 of 100**.
+200 customers were randomly split into two groups. **65 of 100** customers who received a discount voucher came back within a month; **50 of 100** without a voucher came back.
 
 $H_0:\ p_1=p_2 \qquad H_a:\ p_1>p_2$
 
 
-$p\approx0.016<0.05$: **reject** $H_0$. The new treatment has a higher success rate.
+$p\approx0.016<0.05$: **reject** $H_0$. Customers with a voucher were more likely to return.
 
 ## R: Two-sample proportion test
 
@@ -280,13 +280,13 @@ $p\approx0.016<0.05$: **reject** $H_0$. The new treatment has a higher success r
 prop.test(c(65, 50), c(100, 100), alternative = "greater", correct = FALSE)
 ```
 
-## Business case: product preference across age groups
+## Business case: drink preference across age groups
 
-A retailer asks whether product preference and age category are associated. The test uses cell counts and does not imply age causes preference.
+Ma'roof asks whether the preferred drink is associated with the customer's age group. The test uses counts and does not show that age causes the preference.
 
 ## Chi-square test of independence
 
-Are two **categorical** variables related? Example: is product preference linked to age group?
+Are two **categorical** variables related? Example: is drink preference linked to age group?
 
 1. Put the **observed** counts $O$ in a contingency table.
 2. Find the **expected** count for each cell if the variables were independent:
@@ -296,34 +296,34 @@ Are two **categorical** variables related? Example: is product preference linked
 
 $H_0$: the variables are **independent** (no association). $\quad H_a$: they are **associated**.
 
-## Chi-square example: beverages and age
+## Chi-square example: drinks and age
 
-**Observed counts** (200 customers)
+**Observed counts** (200 Ma'roof customers)
 
-| Age | Product A | Product B | Total |
+| Age | Turkish coffee | Espresso drinks | Total |
 |:--|--:|--:|--:|
 | Under 30 | 30 | 40 | 70 |
 | 30 to 50 | 50 | 30 | 80 |
 | Over 50 | 20 | 30 | 50 |
 | **Total** | **100** | **100** | **200** |
 
-Expected for "Under 30, A": $70\times100/200=35$.
+Expected for "Under 30, Turkish coffee": $70\times100/200=35$.
 
-$\chi^2\approx8.43$, $df=2$, $p\approx0.015<0.05$: **reject** $H_0$. Product preference is associated with age group.
+$\chi^2\approx8.43$, $df=2$, $p\approx0.015<0.05$: **reject** $H_0$. Drink preference is associated with age group.
 
-## R: Chi-square example: beverages and age
+## R: Chi-square example: drinks and age
 
 ```{r}
-beverages <- matrix(c(30, 40, 50, 30, 20, 30),
-                    nrow = 3, byrow = TRUE)
-test <- chisq.test(beverages, correct = FALSE)
+drinks <- matrix(c(30, 40, 50, 30, 20, 30),
+                 nrow = 3, byrow = TRUE)
+test <- chisq.test(drinks, correct = FALSE)
 test$expected
 test
 ```
 
-## Business case: comparing several teaching methods
+## Business case: comparing three blends
 
-A training team compares average scores across several methods. A significant omnibus result indicates at least one mean differs; follow-up comparisons are needed to locate differences.
+Ma'roof compares the mean rating of three coffee blends. A significant ANOVA result says at least one mean differs; a follow-up test shows which ones.
 
 ## One-way ANOVA
 
@@ -337,33 +337,34 @@ $H_0$: all group means are equal. $\quad H_a$: at least one mean is different.
 - A large $F$ (small p-value) means the groups differ more than chance would explain.
 - If significant, a **post hoc** test (e.g. Tukey's HSD, `TukeyHSD()`) shows *which* groups differ.
 
-## ANOVA example: teaching methods
+## ANOVA example: three blends
 
-Students were randomly assigned to teaching method A, B or C. Do mean test scores differ?
+15 tasters were randomly assigned, 5 to each blend (Classic, Cardamom, Dark), and rated it out of 100. Do mean ratings differ?
 
 
-$p<0.05$: **reject** $H_0$. At least one teaching method gives a different mean score.
+$p<0.001$: **reject** $H_0$. At least one blend has a different mean rating (means: Cardamom 80, Classic 85, Dark 91.6).
 
-## R: ANOVA example: teaching methods
+## R: ANOVA example: three blends
 
 ```{r}
-methods <- read.csv("data/inferential-statistics/teaching_methods.csv")
-aggregate(score ~ group, data = methods, FUN = mean)
-summary(aov(score ~ group, data = methods))
+ratings <- read.csv("data/maroof/blend_ratings.csv")
+aggregate(rating ~ blend, data = ratings, FUN = mean)
+summary(aov(rating ~ blend, data = ratings))
 ```
 
 ## Two-way ANOVA
 
-Two grouping factors at once. Does exam score depend on **teaching method** (traditional vs online), **gender**, or their **interaction**?
+Two grouping factors at once. Do weekly iced-coffee sales (cups) depend on the **branch** (Abdali, Sweifieh), on a **discount offer** (none, discount), or on their **interaction**? 4 weeks for each combination.
 
 
-Each row has its own test: gender, method, and the interaction (whether the effect of method depends on gender). With only 8 observations, treat this as an illustration.
+Each row has its own test: branch, offer, and the interaction (whether the offer works differently in the two branches). Here all three are significant at 5%: the offer added about 61 cups a week at Abdali but only 33 at Sweifieh.
 
 ## R: Two-way ANOVA
 
 ```{r}
-teaching <- read.csv("data/inferential-statistics/teaching_gender.csv")
-summary(aov(score ~ gender * method, data = teaching))
+weekly <- read.csv("data/maroof/weekly_offer_sales.csv")
+aggregate(cups ~ branch + offer, data = weekly, FUN = mean)
+summary(aov(cups ~ branch * offer, data = weekly))
 ```
 
 ## Summary

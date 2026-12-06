@@ -7,13 +7,13 @@ project:
     - data/r-introduction/README.md
     - data/descriptive-statistics/students.csv
     - data/descriptive-statistics/README.md
-    - data/inferential-statistics/paired_scores.csv
-    - data/inferential-statistics/graduate_salaries.csv
-    - data/inferential-statistics/female_major_salaries.csv
-    - data/inferential-statistics/teaching_methods.csv
-    - data/inferential-statistics/teaching_gender.csv
-    - data/inferential-statistics/houses.csv
-    - data/inferential-statistics/README.md
+    - data/maroof/barista_training.csv
+    - data/maroof/branch_sales.csv
+    - data/maroof/delivery_times.csv
+    - data/maroof/blend_ratings.csv
+    - data/maroof/weekly_offer_sales.csv
+    - data/maroof/iced_coffee_days.csv
+    - data/maroof/README.md
     - data/business/superstore-lines.csv
     - data/business/cola.csv
     - data/business/consumer.csv
