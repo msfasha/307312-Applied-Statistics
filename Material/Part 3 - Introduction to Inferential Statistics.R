@@ -22,33 +22,45 @@ students <- as.data.frame(read_excel("students.xlsx", sheet = "students",
 
 
 # ---------------------------------------------------------------------
-# R3.00 - Simulation: sample means are normal, and SE ~ their true SD
+# R3.00 - Simulation: means of a skewed population are approximately normal
 #         (slide "Empirical Proof that Standard Error is an Approximate...")
 # ---------------------------------------------------------------------
 set.seed(1)
-# Population: 1,000,000 values with mean 50 and SD 10
-population <- rnorm(1000000, mean = 50, sd = 10)
-true_sigma <- sd(population)
+# Start with a strongly right-skewed exponential population
+population <- rexp(1000000, rate = 1 / 50)
+true_sigma <- 50 # Theoretical SD of an exponential distribution with mean 50
+
 # Simulation setup
 sample_size <- 30
 num_samples <- 1000
 sample_means <- numeric(num_samples)
-sample_sds   <- numeric(num_samples)
+sample_sds <- numeric(num_samples)
 for (i in 1:num_samples) {
   s <- sample(population, sample_size)
   sample_means[i] <- mean(s)
-  sample_sds[i]   <- sd(s)
+  sample_sds[i] <- sd(s)
 }
-# Actual SD of the sample means
+# Compare the observed SD of the sample means with the theoretical SE
 sd_of_sample_means <- sd(sample_means)
-# Average standard error estimate (s / sqrt(n))
 average_se <- mean(sample_sds / sqrt(sample_size))
-cat("True SD of sample means:", round(sd_of_sample_means, 4), "\n")
-cat("Average estimated SE:   ", round(average_se, 4), "\n")
-# Histogram: the sample means look normal
-hist(sample_means, breaks = 30, col = "steelblue",
-     main = "Distribution of Sample Means",
-     xlab = "Sample Mean", ylab = "Frequency")
+theoretical_se <- true_sigma / sqrt(sample_size)
+cat("Observed SD of sample means:", round(sd_of_sample_means, 4), "\n")
+cat("Theoretical SE:", round(theoretical_se, 4), "\n")
+cat("Average estimated SE:", round(average_se, 4), "\n")
+
+# The population is skewed, while the sample means are approximately normal
+par(mfrow = c(1, 2))
+hist(population, breaks = 50, probability = TRUE, col = "gray80",
+     main = "Population (Exponential)",
+     xlab = "Value", ylab = "Density")
+hist(sample_means, breaks = 30, probability = TRUE, col = "steelblue",
+     main = paste("Sample Means (n =", sample_size, ")"),
+     xlab = "Sample Mean", ylab = "Density")
+curve(dnorm(x, mean = mean(population), sd = theoretical_se),
+      add = TRUE, col = "red", lwd = 2)
+legend("topright", legend = "Normal approximation", col = "red",
+       lwd = 2, bty = "n")
+par(mfrow = c(1, 1))
 
 
 # ---------------------------------------------------------------------
