@@ -114,3 +114,6 @@ Material/**/*.zip
 /archived_r/
 /_build/
 /petra_theme/
+
+# Originals and work in progress (local only)
+Material/original inferential/

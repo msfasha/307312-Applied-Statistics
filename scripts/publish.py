@@ -23,7 +23,6 @@ DECKS = {  # deck in Material/ -> download name
     'Part 1 Descriptive Statistics': 'Part-1-Descriptive-Statistics.pdf',
     'Part 2 - Introduction to Probability Distributions': 'Part-2-Probability-Distributions.pdf',
     'Part 3 - Introduction to Inferential Statistics': 'Part-3-Inferential-Statistics.pdf',
-    'Part 4 - Introduction to Linear Regression': 'Part-4-Linear-Regression.pdf',
 }
 PRACTICALS = {  # folder in Material/Practical/ -> download name (students.xlsx only)
     '1- Descriptive Statistics - Practical Exercises': 'Practical-1-Descriptive-Statistics.zip',
@@ -40,8 +39,7 @@ def run(*cmd, **kw):
     return subprocess.run(cmd, check=True, cwd=ROOT, **kw)
 
 
-NOTEBOOKS = {'Part 3 - Introduction to Inferential Statistics': 'Part-3-Inferential-Statistics',
-             'Part 4 - Introduction to Linear Regression': 'Part-4-Linear-Regression'}  # notebook = single source
+NOTEBOOKS = {}  # notebooks under development live in Material/skip_processing (git-ignored)  # notebook = single source
 
 
 def export_notebooks():

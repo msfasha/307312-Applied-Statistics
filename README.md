@@ -2,14 +2,13 @@
 
 ## For students
 
-Click a link to open or download it. The Excel practical files come as a ZIP: extract it, then open `students.xlsx` in Excel. The slides include an R version of each Excel example; the R code for each part runs those examples (install the `readxl` package once with `install.packages("readxl")`, and keep the script in the same folder as `students.xlsx`).
+Click a link to open or download it. The Excel practical files come as a ZIP: extract it, then open `students.xlsx` in Excel. The Part 1 and Part 2 slides include an R version of each Excel example; the R code for those parts runs the examples (install the `readxl` package once with `install.packages("readxl")`, and keep the script in the same folder as `students.xlsx`).
 
-| Part | Slides | R code / Notebook | Videos | Practical (Excel) |
+| Part | Slides | R code | Videos | Practical (Excel) |
 |:--|:--|:--|:--|:--|
 | **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Descriptive-Statistics.pdf) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-R-code.R) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgBgSsblw3baR6mnWj5xMPILAbT8wYTLvkVbj2Edx8m3JTs?e=3vaGzO) | [Practical 1 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) |
 | **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Probability-Distributions.pdf) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-R-code.R) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | — |
-| **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.ipynb) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
-| **Part 4. Introduction to Linear Regression** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4-Linear-Regression.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-4-Linear-Regression.ipynb) | — | — |
+| **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | — | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
 
 Videos from earlier semesters: [Old material videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAaiKNu3O8ZRLXnH0q3p4UnAQr1rVPSyMg0kNE2thO3VrY?e=M1dgFV)
 
