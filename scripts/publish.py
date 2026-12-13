@@ -30,7 +30,6 @@ PRACTICALS = {  # folder in Material/Practical/ -> download name (students.xlsx 
 }
 PRACTICAL_R = {
     '1- Descriptive Statistics - Practical Exercises': {'Part 1 Descriptive Statistics': 'Part-1-R-code.R'},
-    '2- Inferential Statistics - Practical Exercises': {'Part 3 - Introduction to Inferential Statistics': 'Part-3-R-code.R'},
 }
 EXT_ZIP = 'Extended-Applications.zip'
 
@@ -40,8 +39,25 @@ def run(*cmd, **kw):
     return subprocess.run(cmd, check=True, cwd=ROOT, **kw)
 
 
+NOTEBOOKS = {'Part 3 - Introduction to Inferential Statistics': 'Part-3-Inferential-Statistics'}  # notebook = single source
+
+
+def export_notebooks():
+    """Notebook -> PDF (nbconvert to HTML, then headless Chrome) when the notebook is newer."""
+    import tempfile
+    for stem in NOTEBOOKS:
+        nb, pdf = MAT / f'{stem}.ipynb', MAT / f'{stem}.pdf'
+        if not pdf.exists() or nb.stat().st_mtime > pdf.stat().st_mtime:
+            with tempfile.TemporaryDirectory() as t:
+                run('jupyter', 'nbconvert', '--to', 'html', str(nb), '--output-dir', t, '--output', 'nb')
+                run('google-chrome', '--headless', '--no-sandbox', '--no-pdf-header-footer',
+                    f'--print-to-pdf={pdf}', f'file://{t}/nb.html', stdout=subprocess.DEVNULL)
+
+
 def export_decks():
     for stem in DECKS:
+        if stem in NOTEBOOKS:
+            continue
         pptx, pdf = MAT / f'{stem}.pptx', MAT / f'{stem}.pdf'
         if pptx.exists() and (not pdf.exists() or pptx.stat().st_mtime > pdf.stat().st_mtime):
             run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(MAT), str(pptx),
@@ -55,6 +71,8 @@ def build():
     OUT.mkdir(parents=True)
     for stem, name in DECKS.items():
         shutil.copy2(MAT / f'{stem}.pdf', OUT / name)
+        if stem in NOTEBOOKS:
+            shutil.copy2(MAT / f'{stem}.ipynb', OUT / (NOTEBOOKS[stem] + '.ipynb'))
         if (MAT / f'{stem}.R').exists():  # companion R script: Part-N-R-code.R
             shutil.copy2(MAT / f'{stem}.R', OUT / (name.split('-')[0] + '-' + name.split('-')[1] + '-R-code.R'))
     for folder, name in PRACTICALS.items():
@@ -113,6 +131,7 @@ if __name__ == '__main__':
     ap.add_argument('-m', '--message', default='Update course material')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
+    export_notebooks()
     export_decks()
     build()
     if not a.dry_run:

@@ -10,8 +10,6 @@
 #
 #  How to use: open in RStudio and run line by line
 #  (Ctrl + Enter on Windows, Cmd + Enter on Mac).
-#  Set the working folder to the folder that holds students.xlsx:
-#  Session > Set Working Directory > To Source File Location.
 # =====================================================================
 
 

@@ -48,17 +48,17 @@ freq <- sort(table(students$country),
              decreasing = TRUE)
 freq
 #
-#>  Italy  Other     UK  Russa Turkey 
+#>  Italy  Other     UK Russia Turkey 
 #>   2797   2688   1839    585    330 
 
 # Relative (%) and cumulative (%) frequency
 rel <- prop.table(freq) * 100
 round(rel, 2)
 #
-#>  Italy  Other     UK  Russa Turkey 
+#>  Italy  Other     UK Russia Turkey 
 #>  33.95  32.63  22.32   7.10   4.01 
 round(cumsum(rel), 2)
-#>  Italy  Other     UK  Russa Turkey 
+#>  Italy  Other     UK Russia Turkey 
 #>  33.95  66.57  88.89  95.99 100.00 
 
 # Put the three columns together in one table
@@ -71,7 +71,7 @@ data.frame(Students   = as.vector(freq),
 #> Italy      2797    33.95      33.95
 #> Other      2688    32.63      66.57
 #> UK         1839    22.32      88.89
-#> Russa       585     7.10      95.99
+#> Russia      585     7.10      95.99
 #> Turkey      330     4.01     100.00
 
 # ---------------------------------------------------------------------
@@ -133,7 +133,7 @@ round(prop.table(tab, margin = 1) * 100, 1)
 counts <- table(students$country)
 counts
 #
-#>  Italy  Other  Russa Turkey     UK 
+#>  Italy  Other Russia Turkey     UK 
 #>   2797   2688    585    330   1839 
 
 # Step 2: the bar chart
@@ -151,7 +151,7 @@ counts <- table(students$country)
 pct    <- round(prop.table(counts) * 100, 1)
 labels <- paste0(names(counts), ", ", pct, "%")
 labels
-#> [1] "Italy, 33.9%" "Other, 32.6%" "Russa, 7.1%" 
+#> [1] "Italy, 33.9%" "Other, 32.6%" "Russia, 7.1%" 
 #> [4] "Turkey, 4%"   "UK, 22.3%"   
 
 pie(counts,
@@ -167,7 +167,7 @@ pie(counts,
 counts  <- sort(table(students$country), decreasing = TRUE)
 cum_pct <- cumsum(counts) / sum(counts) * 100
 round(cum_pct, 1)
-#>  Italy  Other     UK  Russa Turkey 
+#>  Italy  Other     UK Russia Turkey 
 #>   33.9   66.6   88.9   96.0  100.0 
 
 # Bars: the counts. y axis goes up to the total.
@@ -261,8 +261,7 @@ names(counts)[counts == max(counts)]   # =MODE(array)
 # ---------------------------------------------------------------------
 # Filter the rows (like Excel's table filter)
 italy <- subset(students, country == "Italy")
-# Note: Russia is spelled "Russa" in the data
-russa <- subset(students, country == "Russa")
+russa <- subset(students, country == "Russia")
 
 mean(italy$age);  median(italy$age)
 #> [1] 22.42581
@@ -273,7 +272,7 @@ mean(russa$age);  median(russa$age)
 
 # The mean age of every country in one line
 round(tapply(students$age, students$country, mean), 2)
-#>  Italy  Other  Russa Turkey     UK 
+#>  Italy  Other Russia Turkey     UK 
 #>  22.43  22.65  22.55  22.33  22.59 
 
 # Mode of age for the UK
@@ -321,7 +320,7 @@ sd(age)                        # sample standard deviation
 
 # Same measures for each country (filtering in one line)
 round(tapply(age, students$country, sd), 3)
-#>  Italy  Other  Russa Turkey     UK 
+#>  Italy  Other Russia Turkey     UK 
 #>  5.670  6.392  5.980  5.450  6.285 
 
 # ---------------------------------------------------------------------
@@ -496,7 +495,7 @@ boxplot(height ~ gender, data = students,
 
 # 2) Turkish vs Russian male students
 males <- subset(students, gender == "Male" &
-                  country %in% c("Turkey", "Russa"))
+                  country %in% c("Turkey", "Russia"))
 boxplot(height ~ country, data = males,
         col = c("gray80", "steelblue"),
         main = "Male Heights: Russia vs Turkey",
