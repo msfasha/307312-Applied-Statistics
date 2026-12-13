@@ -2,13 +2,13 @@
 
 ## For students
 
-Click a link to open or download it. The Excel practical files come as a ZIP: extract it, then open `students.xlsx` in Excel.
+Click a link to open or download it. The Excel practical files come as a ZIP: extract it, then open `students.xlsx` in Excel. The slides include an R version of each Excel example; the R code for each part runs those examples (install the `readxl` package once with `install.packages("readxl")`, and keep the script in the same folder as `students.xlsx`).
 
-| Part | Slides | Videos | Practical (Excel) |
-|:--|:--|:--|:--|
-| **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Descriptive-Statistics.pdf) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgBgSsblw3baR6mnWj5xMPILAbT8wYTLvkVbj2Edx8m3JTs?e=3vaGzO) | [Practical 1 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) |
-| **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Probability-Distributions.pdf) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | — |
-| **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
+| Part | Slides | R code | Videos | Practical (Excel) |
+|:--|:--|:--|:--|:--|
+| **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-Descriptive-Statistics.pdf) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-1-R-code.R) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgBgSsblw3baR6mnWj5xMPILAbT8wYTLvkVbj2Edx8m3JTs?e=3vaGzO) | [Practical 1 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) |
+| **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Probability-Distributions.pdf) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-R-code.R) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | — |
+| **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-R-code.R) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
 
 Videos from earlier semesters: [Old material videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAaiKNu3O8ZRLXnH0q3p4UnAQr1rVPSyMg0kNE2thO3VrY?e=M1dgFV)
 
@@ -36,7 +36,7 @@ Cases 1–6 draw on Berenson, Levine and Krehbiel, *Basic Business Statistics: C
 
 ## For the instructor
 
-- `Material/`: the three PowerPoint decks (kept local, not on GitHub) and their PDFs.
+- `Material/`: the three PowerPoint decks (kept local, not on GitHub), their PDFs and their companion R scripts.
 - `Material/Practical/`: the Excel practicals. Only `students.xlsx` is published; the solution workbooks stay local.
 - `Material/Extended Applications/`: the extended cases (Quarto source, notebooks, PDFs, R scripts and `data/`).
 - To publish after editing a deck or a workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`.

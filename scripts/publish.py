@@ -28,6 +28,10 @@ PRACTICALS = {  # folder in Material/Practical/ -> download name (students.xlsx 
     '1- Descriptive Statistics - Practical Exercises': 'Practical-1-Descriptive-Statistics.zip',
     '2- Inferential Statistics - Practical Exercises': 'Practical-2-Inferential-Statistics.zip',
 }
+PRACTICAL_R = {
+    '1- Descriptive Statistics - Practical Exercises': {'Part 1 Descriptive Statistics': 'Part-1-R-code.R'},
+    '2- Inferential Statistics - Practical Exercises': {'Part 3 - Introduction to Inferential Statistics': 'Part-3-R-code.R'},
+}
 EXT_ZIP = 'Extended-Applications.zip'
 
 
@@ -51,10 +55,14 @@ def build():
     OUT.mkdir(parents=True)
     for stem, name in DECKS.items():
         shutil.copy2(MAT / f'{stem}.pdf', OUT / name)
+        if (MAT / f'{stem}.R').exists():  # companion R script: Part-N-R-code.R
+            shutil.copy2(MAT / f'{stem}.R', OUT / (name.split('-')[0] + '-' + name.split('-')[1] + '-R-code.R'))
     for folder, name in PRACTICALS.items():
         src = MAT / 'Practical' / folder / 'students.xlsx'
         with zipfile.ZipFile(OUT / name, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(src, f'{Path(name).stem}/students.xlsx')
+            for stem, r in PRACTICAL_R.get(folder, {}).items():  # R script next to students.xlsx
+                z.write(MAT / f'{stem}.R', f'{Path(name).stem}/{r}')
     files = sorted(p for p in EXT.rglob('*') if p.is_file() and p.suffix in {'.ipynb', '.R', '.csv', '.md'})
     with zipfile.ZipFile(OUT / EXT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
         for p in files:
