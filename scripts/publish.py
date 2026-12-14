@@ -39,14 +39,18 @@ def run(*cmd, **kw):
     return subprocess.run(cmd, check=True, cwd=ROOT, **kw)
 
 
-NOTEBOOKS = {}  # notebooks under development live in Material/skip_processing (git-ignored)  # notebook = single source
+NB = MAT / 'Notebooks'  # notebook version of Parts 3 and 4 (split from the slide deck)
+NOTEBOOKS = {  # notebook in Material/Notebooks -> download name (without extension)
+    'Part 3 - Introduction to Inferential Statistics': 'Notebook-Part-3-Inferential-Statistics',
+    'Part 4 - Introduction to Linear Regression': 'Notebook-Part-4-Linear-Regression',
+}
 
 
 def export_notebooks():
     """Notebook -> PDF (nbconvert to HTML, then headless Chrome) when the notebook is newer."""
     import tempfile
     for stem in NOTEBOOKS:
-        nb, pdf = MAT / f'{stem}.ipynb', MAT / f'{stem}.pdf'
+        nb, pdf = NB / f'{stem}.ipynb', NB / f'{stem}.pdf'
         if not pdf.exists() or nb.stat().st_mtime > pdf.stat().st_mtime:
             with tempfile.TemporaryDirectory() as t:
                 run('jupyter', 'nbconvert', '--to', 'html', str(nb), '--output-dir', t, '--output', 'nb')
@@ -56,8 +60,6 @@ def export_notebooks():
 
 def export_decks():
     for stem in DECKS:
-        if stem in NOTEBOOKS:
-            continue
         pptx, pdf = MAT / f'{stem}.pptx', MAT / f'{stem}.pdf'
         if pptx.exists() and (not pdf.exists() or pptx.stat().st_mtime > pdf.stat().st_mtime):
             run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(MAT), str(pptx),
@@ -71,10 +73,12 @@ def build():
     OUT.mkdir(parents=True)
     for stem, name in DECKS.items():
         shutil.copy2(MAT / f'{stem}.pdf', OUT / name)
-        if stem in NOTEBOOKS:
-            shutil.copy2(MAT / f'{stem}.ipynb', OUT / (NOTEBOOKS[stem] + '.ipynb'))
         if (MAT / f'{stem}.R').exists():  # companion R script: Part-N-R-code.R
             shutil.copy2(MAT / f'{stem}.R', OUT / (name.split('-')[0] + '-' + name.split('-')[1] + '-R-code.R'))
+    for stem, name in NOTEBOOKS.items():
+        for ext in ('ipynb', 'pdf'):
+            shutil.copy2(NB / f'{stem}.{ext}', OUT / f'{name}.{ext}')
+    shutil.copy2(NB / 'Part 3 Data' / 'Part 3 data.xlsx', OUT / 'Part-3-Data.xlsx')
     for folder, name in PRACTICALS.items():
         src = MAT / 'Practical' / folder / 'students.xlsx'
         with zipfile.ZipFile(OUT / name, 'w', zipfile.ZIP_DEFLATED) as z:
