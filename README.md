@@ -12,12 +12,14 @@ Click a link to open or download it. The Excel practical files come as a ZIP: ex
 | **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-Probability-Distributions.pdf) | [R code](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-2-R-code.R) | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | — |
 | **Part 3. Introduction to Inferential Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Inferential-Statistics.pdf) | — | [Videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAe8P-YSJGPQqv7uNy18-UgAauMx9TJNQk1oPsSteeduDk?e=eDrmQB) | [Practical 2 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-2-Inferential-Statistics.zip) |
 
-### Notebook version (Parts 3 and 4)
+### Notebook version (Parts 1 to 4)
 
-The same inferential statistics material as R notebooks: text, examples and runnable R code in one file. Open the notebook in VS Code or Jupyter with the R kernel, or read the PDF. Part 3 covers estimation and hypothesis testing; Part 4 covers linear regression and its assumptions.
+The same material as R notebooks: text, examples and runnable R code in one file. Open the notebook in VS Code or Jupyter with the R kernel, or read the PDF. Part 3 covers estimation and hypothesis testing; Part 4 covers linear regression and its assumptions. The Part 1 notebook reads `students.xlsx` from the Practical 1 ZIP (keep it in the same folder).
 
 | Part | PDF | Notebook | Data (Excel) |
 |:--|:--|:--|:--|
+| **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-1-Descriptive-Statistics.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-1-Descriptive-Statistics.ipynb) | [Practical 1 (ZIP)](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) |
+| **Part 2. Introduction to Probability Distributions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-2-Probability-Distributions.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-2-Probability-Distributions.ipynb) | — |
 | **Part 3. Estimation and Hypothesis Testing** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-3-Inferential-Statistics.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-3-Inferential-Statistics.ipynb) | [Part-3-Data.xlsx](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Part-3-Data.xlsx) |
 | **Part 4. Linear Regression and its Assumptions** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-4-Linear-Regression.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Notebook-Part-4-Linear-Regression.ipynb) | — |
 

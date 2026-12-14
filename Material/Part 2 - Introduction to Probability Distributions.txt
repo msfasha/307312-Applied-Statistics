@@ -1,0 +1,20 @@
+Standard Normal Distribution and Standard Z Scores
+• The standard normal distribution is a special
+case of the normal distribution where the
+mean is zero and the standard deviation is 1.
+• This distribution is also known as the Zdistribution.
+• A value on the standard normal distribution is
+known as a standard score or a Z-score.
+• A standard score represents the number of
+standard deviations above or below the mean
+that a specific observation falls.
+• For example, a standard score of 1.5 indicates
+that the observation is 1.5 standard deviations
+above the mean.
+• On the other hand, a negative score represents
+a value below the average.
+• The mean has a Z-score of 0.
+
+https://medium.com/towards-data-science/what-is-p-value-370056b
+
+

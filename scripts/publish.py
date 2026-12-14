@@ -41,6 +41,8 @@ def run(*cmd, **kw):
 
 NB = MAT / 'Notebooks'  # notebook version of Parts 3 and 4 (split from the slide deck)
 NOTEBOOKS = {  # notebook in Material/Notebooks -> download name (without extension)
+    'Part 1 - Descriptive Statistics': 'Notebook-Part-1-Descriptive-Statistics',
+    'Part 2 - Introduction to Probability Distributions': 'Notebook-Part-2-Probability-Distributions',
     'Part 3 - Introduction to Inferential Statistics': 'Notebook-Part-3-Inferential-Statistics',
     'Part 4 - Introduction to Linear Regression': 'Notebook-Part-4-Linear-Regression',
 }
