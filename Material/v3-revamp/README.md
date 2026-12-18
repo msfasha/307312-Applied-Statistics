@@ -36,7 +36,8 @@ Detailed outline: [OUTLINE.md](OUTLINE.md).
 | 4 Testing Means and Variances; Sample Size | **Draft done** (`Part 4 - Testing Means and Variances; Sample Size.ipynb` + PDF; runs clean; awaiting instructor review) |
 | 5 Comparing Two Means | **Draft done** (`Part 5 - Comparing Two Means.ipynb` + PDF; runs clean; awaiting instructor review) |
 | 6 Comparing Proportions and Variances | **Draft done** (notebook + PDF; runs clean) |
-| 1, 7-10 | Not started (build order in OUTLINE.md) |
+| 7 Chi-Squared Tests | **Draft done** (notebook + PDF; runs clean) |
+| 1, 8-10 | Not started (build order in OUTLINE.md) |
 
 ## When this version is dropped
 Move to `archive/`. If it is chosen, v1 and v2 are archived instead, and `scripts/publish.py` and the root README switch to it (use a `v3-` asset prefix while v1/v2 links are still live).
