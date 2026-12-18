@@ -117,3 +117,6 @@ Material/**/*.zip
 
 # Originals and work in progress (local only)
 Material/v1-slides/original inferential/
+
+# Claude Code temporary files
+.claude/*.tmp*
