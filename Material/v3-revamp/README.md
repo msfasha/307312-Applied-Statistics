@@ -9,24 +9,26 @@ A restructured course, notebook-only (no slide decks), following the eight-lectu
 | v3 Part | Topic | Built from |
 |:--|:--|:--|
 | 1 | Descriptive Statistics | v2 Part 1, trimmed |
-| 2 | Probability Distributions (revamped: simulate-and-see) | v2 Part 2 |
-| 3 | Hypothesis Testing (his lecture 01) | v2 Part 3 |
-| 4 | Testing Means and Variances (02) | v2 Part 3 |
+| 2 | Probability Distributions and Normality (simulate-and-see; assumption toolkit) | v2 Part 2 |
+| 3 | Hypothesis Testing, Significance and Power (his lecture 01) | v2 Part 3 |
+| 4 | Testing Means and Variances; Sample Size (02) | v2 Part 3 |
 | 5 | Comparing Two Means (03) | v2 Part 3 |
-| 6 | Comparing Proportions and Variances (04) | v2 Part 3 |
-| 7 | Chi-Squared Tests (05) | new |
-| 8 | One-Way and Two-Way ANOVA (06) | new; Extended Case 4 |
+| 6 | Comparing Proportions and Variances (04) | v2 Part 3 (proportions) + new variance tests |
+| 7 | Chi-Squared Tests (05) | v2 Part 3 (independence) + new goodness of fit |
+| 8 | One-Way and Two-Way ANOVA (06) | v2 Part 3 + new post-hoc (Tukey); Extended Case 4 |
 | 9 | Correlation and Regression (07) | v2 Part 4 |
-| 10 | Bayesian Inference and Forecasting (08) | new; Extended Case 1 |
+| 10 | Bayesian Inference and Forecasting (08), full notebook | new; Extended Case 1 |
 
 ## Design decisions
 - Teach the t-test as the default for means. Known-sigma z is one short aside. R base has no z-test for means (`t.test()` is Welch by default; `var.equal = TRUE` gives pooled), whereas Excel's Data Analysis tool lists z, t-equal and t-unequal separately, so one table maps Excel tool to R call.
 - One reusable 5-step template per test (question, hypotheses, test and R call, decision, business sentence); one worked example per test family instead of repeated scenarios.
-- One running business dataset across the testing parts; "Your turn" exercise per notebook; effect size next to each p-value.
-- Drop: slide decks, Z/T table lookup, duplicate confidence-interval and sample-size derivations.
+- Every test checks its assumptions (normality, equal variances, independence, expected counts) with a fallback test; sample size, statistical vs practical significance and power analysis are taught. Different simple examples per topic; effect size next to each p-value.
+- Drop: slide decks, Z/T table lookup, duplicate confidence-interval derivations. Sample size is kept (now power-based).
+
+Detailed outline: [OUTLINE.md](OUTLINE.md).
 
 ## Progress
-Outline approved; no notebooks written yet. Update this table as parts are completed.
+Outline revised with the instructor's decisions (see OUTLINE.md), awaiting final go-ahead; no notebooks written yet. Update this table as parts are completed.
 
 ## When this version is dropped
 Move to `archive/`. If it is chosen, v1 and v2 are archived instead, and `scripts/publish.py` and the root README switch to it (use a `v3-` asset prefix while v1/v2 links are still live).

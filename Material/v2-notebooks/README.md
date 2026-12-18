@@ -17,7 +17,7 @@ Notebooks read their Excel file from the working folder (no relative paths).
 GitHub Release `materials`, "Notebook version" table in the root `README.md` (names like `Notebook-Part-3-Inferential-Statistics.ipynb`). Built by `python3 scripts/publish.py` (PDFs via nbconvert + headless Chrome).
 
 ## Known weak spots (motivation for v3)
-Part 3 is one 95-cell notebook covering estimation and every test; many hypothesis-test examples repeat the delivery-time scenario for known and unknown variance. No chi-squared, ANOVA or Bayesian/forecasting.
+Part 3 is one 95-cell notebook covering estimation and every test; many hypothesis-test examples repeat the delivery-time scenario for known and unknown variance. Chi-squared (independence only), one- and two-way ANOVA and proportion tests are all squeezed into the same notebook, so each gets thin coverage. Not covered at all: variance tests, chi-squared goodness of fit, post-hoc tests, Bayesian inference and forecasting.
 
 ## When this version is dropped
 Move to `archive/`; remove the "Notebook version" table from the root README and `NOTEBOOKS` from `scripts/publish.py`.
