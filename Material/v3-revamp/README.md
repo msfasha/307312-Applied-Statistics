@@ -39,7 +39,8 @@ Detailed outline: [OUTLINE.md](OUTLINE.md).
 | 7 Chi-Squared Tests | **Draft done** (notebook + PDF; runs clean) |
 | 8 One-Way and Two-Way ANOVA | **Draft done** (notebook + PDF; runs clean) |
 | 9 Correlation and Regression | **Draft done** (notebook + PDF; runs clean) |
-| 1, 10 | Not started (build order in OUTLINE.md) |
+| 10 Bayesian Inference and Forecasting | **Draft done** (notebook + PDF; runs clean) |
+| 1 | Not started (last in the build order) |
 
 ## When this version is dropped
 Move to `archive/`. If it is chosen, v1 and v2 are archived instead, and `scripts/publish.py` and the root README switch to it (use a `v3-` asset prefix while v1/v2 links are still live).
