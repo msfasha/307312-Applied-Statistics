@@ -50,6 +50,18 @@ Ten notebooks, R kernel, no slide decks. Each: about 25-40 cells, one idea famil
 | 9 | Correlation and Regression | correlation as inference (`cor.test` for Pearson and Spearman, choosing between them using the normality/outlier checks), simple and multiple regression, output interpretation, **assumption checks (kept and tied to the toolkit: linearity, residual normality, constant variance, independence, multicollinearity)** | advertising spend vs sales; add price for multiple | v2 P4 | correlation inference section up front (descriptive Spearman/Pearson already taught in Part 1) |
 | 10 | Bayesian Inference and Forecasting | Bayes rule with a business example, Beta-binomial updating of a conversion rate (and how it contrasts with a p-value), moving average, exponential smoothing, forecast error (MAPE) | email campaign click rate; monthly demand | Extended Case 1 (forecasting) | almost entirely new; full notebook |
 
+## Depth of the effect size / significance / sample size / power thread (decision: STANDARD)
+
+Built as clearly marked sections so depth can be trimmed or extended later by deleting or adding sections.
+
+| Level | What it contains | Where | Size |
+|:--|:--|:--|:--|
+| Minimal | "Significant is not the same as important" box, Cohen's d, one `power.t.test` call | Part 3 | about 3 cells |
+| **Standard (chosen)** | Part 3: full section with the 20,000-box demo (tiny effect, tiny p), the 25-box power example (power 67%), a simulation of power as "how often the test catches a real effect". Part 4: sample-size planning (n for 80% power at d = 0.2 / 0.5 / 0.8 gives 199 / 34 / 15). Parts 6-8: one `power.*` call each (A/B example: 10% vs 12% conversion needs 3,841 per page) | Parts 3, 4, 6, 7, 8 | about 10 cells in Part 3, 8 in Part 4 |
+| Extended | add power curves, effect-size measures per test (Cramer's V, eta-squared), a planning exercise per part | all testing parts | +4-6 cells per part |
+
+Out of scope at every level: non-central distribution maths, post-hoc ("observed") power.
+
 ## Cross-cutting threads (checked at review)
 - Every Part 3-8 notebook has the assumption-check step and a "when it fails" fallback.
 - Every Part 3-8 notebook reports an effect size next to its p-value and ends the interpretation with a business sentence.
