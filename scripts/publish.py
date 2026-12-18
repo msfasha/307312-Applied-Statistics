@@ -13,7 +13,7 @@ import argparse, shutil, subprocess, sys, urllib.request, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAT = ROOT / 'Material'          # shared: Practical/ and Extended Applications/
+MAT = ROOT / 'Material'          # shared: Extended Applications/
 V1 = MAT / 'v1-slides'          # v1: slide decks (ACTIVE) - see Material/v1-slides/README.md
 V2 = MAT / 'v2-notebooks'       # v2: same material as notebooks
 # v3-revamp/ is in development and is NOT published by this script yet
@@ -27,7 +27,7 @@ DECKS = {  # deck in Material/v1-slides -> download name
     'Part 2 - Introduction to Probability Distributions': 'Part-2-Probability-Distributions.pdf',
     'Part 3 - Introduction to Inferential Statistics': 'Part-3-Inferential-Statistics.pdf',
 }
-PRACTICALS = {  # folder in Material/Practical/ -> download name (students.xlsx only)
+PRACTICALS = {  # folder in Material/v1-slides/Practical/ -> download name (students.xlsx only)
     '1- Descriptive Statistics - Practical Exercises': 'Practical-1-Descriptive-Statistics.zip',
     '2- Inferential Statistics - Practical Exercises': 'Practical-2-Inferential-Statistics.zip',
 }
@@ -85,7 +85,7 @@ def build():
             shutil.copy2(NB / f'{stem}.{ext}', OUT / f'{name}.{ext}')
     shutil.copy2(NB / 'Part 3 Data' / 'Part 3 data.xlsx', OUT / 'Part-3-Data.xlsx')
     for folder, name in PRACTICALS.items():
-        src = MAT / 'Practical' / folder / 'students.xlsx'
+        src = V1 / 'Practical' / folder / 'students.xlsx'
         with zipfile.ZipFile(OUT / name, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(src, f'{Path(name).stem}/students.xlsx')
             for stem, r in PRACTICAL_R.get(folder, {}).items():  # R script next to students.xlsx

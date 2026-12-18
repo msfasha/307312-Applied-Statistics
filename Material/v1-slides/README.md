@@ -4,12 +4,13 @@
 
 Three PowerPoint decks, one per part, each with an R slide after the Excel example.
 
-| Part | Deck (PDF; .pptx kept local) | Companion R script | Practical (shared, in `../Practical/`) |
+| Part | Deck (PDF; .pptx kept local) | Companion R script | Practical (in `Practical/` here) |
 |:--|:--|:--|:--|
 | 1. Descriptive Statistics | `Part 1 Descriptive Statistics.pdf` | `.R` | Practical 1 |
 | 2. Probability Distributions | `Part 2 - Introduction to Probability Distributions.pdf` | `.R` | none |
 | 3. Inferential Statistics (estimation + hypothesis tests) | `Part 3 - Introduction to Inferential Statistics.pdf` | none | Practical 2 |
 
+- `Practical/` holds the two Excel practicals (`students.xlsx` is published as a ZIP; `students - solutions.xlsx` stays local, git-ignored). v2 Part 1 also uses Practical 1's `students.xlsx`, through the published ZIP.
 - `.txt` files are the plain-text outlines of the decks.
 - `original inferential/` is the legacy deck set (Parts 2.1 to 2.4, including linear regression) from before the unified template. Local only (git-ignored); the source for Part 3.
 - Regression has no slide deck here; it exists only as a notebook in v2 (Part 4).

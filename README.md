@@ -61,9 +61,8 @@ Next semester the instructor picks v2 or v3 and the unused version is archived. 
 
 ### Files
 
-- `Material/v1-slides/`: the three PowerPoint decks (.pptx kept local, not on GitHub), their PDFs and companion R scripts.
+- `Material/v1-slides/`: the three PowerPoint decks (.pptx kept local, not on GitHub), their PDFs, companion R scripts and the Excel practicals in `Practical/` (only `students.xlsx` is published; the solution workbooks stay local). v2 Part 1 uses Practical 1's `students.xlsx`.
 - `Material/v2-notebooks/`: the four notebooks and their PDFs.
 - `Material/v3-revamp/`: the revamped course (in development).
-- `Material/Practical/`: the Excel practicals, shared by v1 and v2. Only `students.xlsx` is published; the solution workbooks stay local.
 - `Material/Extended Applications/`: the extended cases (Quarto source, notebooks, PDFs, R scripts and `data/`).
 - To publish after editing a deck, notebook or workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks and notebooks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`. v3 is not published yet.

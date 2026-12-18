@@ -6,7 +6,7 @@ The v1 content as R notebooks: text, examples and runnable R code in one `.ipynb
 
 | Part | Notebook | Data |
 |:--|:--|:--|
-| 1. Descriptive Statistics | `Part 1 - Descriptive Statistics.ipynb` | `students.xlsx` from Practical 1 (`../Practical/`) |
+| 1. Descriptive Statistics | `Part 1 - Descriptive Statistics.ipynb` | `students.xlsx` from Practical 1 (file lives in `../v1-slides/Practical/`; students get it from the Practical 1 ZIP) |
 | 2. Probability Distributions | `Part 2 - Introduction to Probability Distributions.ipynb` | none |
 | 3. Estimation and Hypothesis Testing | `Part 3 - Introduction to Inferential Statistics.ipynb` | `Part 3 Data/Part 3 data.xlsx` |
 | 4. Linear Regression and its Assumptions | `Part 4 - Introduction to Linear Regression.ipynb` | none |

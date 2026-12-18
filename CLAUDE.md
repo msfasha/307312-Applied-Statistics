@@ -8,7 +8,7 @@ Three versions of the course live side by side in `Material/` while the instruct
 | v2 | `Material/v2-notebooks/` | Same material as R notebooks (.ipynb + PDF), Parts 1-4 (Part 4 regression has no deck) | Complete, published, candidate for next semester |
 | v3 | `Material/v3-revamp/` | Revamp: notebooks only, structured on Professor Leonard's 8 lectures (hypothesis testing, means/variances, two means, proportions/variances, chi-squared, ANOVA, correlation/regression, Bayesian/forecasting) | In development, not published |
 
-Shared by v1 and v2: `Material/Practical/` (Excel practicals; `students.xlsx` is published, `*solution*` never) and `Material/Extended Applications/` (6 Berenson cases + 3 Superstore notebooks).
+`Material/v1-slides/Practical/` holds the Excel practicals (`students.xlsx` is published, `*solution*` never); v2 Part 1 reuses Practical 1's `students.xlsx` via the published ZIP. Shared by v1 and v2: `Material/Extended Applications/` (6 Berenson cases + 3 Superstore notebooks).
 Each version folder has its own `README.md`; read it before touching that version. Next semester the unused version is moved to `archive/`; not before.
 
 ## Rules
