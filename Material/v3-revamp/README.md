@@ -28,7 +28,11 @@ A restructured course, notebook-only (no slide decks), following the eight-lectu
 Detailed outline: [OUTLINE.md](OUTLINE.md).
 
 ## Progress
-Outline revised with the instructor's decisions (see OUTLINE.md), awaiting final go-ahead; no notebooks written yet. Update this table as parts are completed.
+
+| v3 Part | Status |
+|:--|:--|
+| 3 Hypothesis Testing, Significance and Power | **Draft done** (`Part 3 - Hypothesis Testing, Significance and Power.ipynb` + PDF; runs clean; awaiting instructor review) |
+| 1, 2, 4-10 | Not started (build order in OUTLINE.md) |
 
 ## When this version is dropped
 Move to `archive/`. If it is chosen, v1 and v2 are archived instead, and `scripts/publish.py` and the root README switch to it (use a `v3-` asset prefix while v1/v2 links are still live).
