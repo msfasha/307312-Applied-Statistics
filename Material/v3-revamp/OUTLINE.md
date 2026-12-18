@@ -1,5 +1,7 @@
 # v3 Outline (revised after instructor decisions)
 
+> **Status: all ten notebooks drafted** (see `README.md`). This file records the design and the decisions behind it.
+
 Ten notebooks, R kernel, no slide decks. Each: about 25-40 cells, one idea family, about 45-60 minutes of class.
 
 ## Decisions (instructor, 2026-12-18)

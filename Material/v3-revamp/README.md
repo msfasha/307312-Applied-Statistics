@@ -1,6 +1,6 @@
-# Version 3: Revamp (IN DEVELOPMENT, notebooks only)
+# Version 3: Revamp (COMPLETE DRAFT, notebooks only, awaiting instructor review)
 
-**Status: planning. Nothing here is published, and `scripts/publish.py` ignores this folder until the instructor says so.**
+**Status: all 10 notebooks are drafted, run top to bottom in the R kernel without errors, and have PDF copies. Nothing here is published, and `scripts/publish.py` ignores this folder until the instructor says so.**
 
 A restructured course, notebook-only (no slide decks), following the eight-lecture flow of Professor Leonard's course ("Inside this course"): one test family per lecture, each moving from the business question to the test to the interpretation. Parts 1 and 2 are kept as foundations but revamped and shortened.
 
@@ -29,18 +29,24 @@ Detailed outline: [OUTLINE.md](OUTLINE.md).
 
 ## Progress
 
-| v3 Part | Status |
-|:--|:--|
-| 3 Hypothesis Testing, Significance and Power | **Draft done** (`Part 3 - Hypothesis Testing, Significance and Power.ipynb` + PDF; runs clean; awaiting instructor review) |
-| 2 Probability Distributions and Normality | **Draft done** (`Part 2 - Probability Distributions and Normality.ipynb` + PDF; runs clean; awaiting instructor review) |
-| 4 Testing Means and Variances; Sample Size | **Draft done** (`Part 4 - Testing Means and Variances; Sample Size.ipynb` + PDF; runs clean; awaiting instructor review) |
-| 5 Comparing Two Means | **Draft done** (`Part 5 - Comparing Two Means.ipynb` + PDF; runs clean; awaiting instructor review) |
-| 6 Comparing Proportions and Variances | **Draft done** (notebook + PDF; runs clean) |
-| 7 Chi-Squared Tests | **Draft done** (notebook + PDF; runs clean) |
-| 8 One-Way and Two-Way ANOVA | **Draft done** (notebook + PDF; runs clean) |
-| 9 Correlation and Regression | **Draft done** (notebook + PDF; runs clean) |
-| 10 Bayesian Inference and Forecasting | **Draft done** (notebook + PDF; runs clean) |
-| 1 | Not started (last in the build order) |
+All ten parts are drafted (instructor review pending). Each notebook is self-contained, runs in the R kernel, and has a PDF copy.
+
+| v3 Part | File | Cells |
+|:--|:--|:--|
+| 1 Descriptive Statistics | `Part 1 - Descriptive Statistics.ipynb` | 69 |
+| 2 Probability Distributions and Normality | `Part 2 - Probability Distributions and Normality.ipynb` | 39 |
+| 3 Hypothesis Testing, Significance and Power | `Part 3 - Hypothesis Testing, Significance and Power.ipynb` | 47 |
+| 4 Testing Means and Variances; Sample Size | `Part 4 - Testing Means and Variances; Sample Size.ipynb` | 40 |
+| 5 Comparing Two Means | `Part 5 - Comparing Two Means.ipynb` | 42 |
+| 6 Comparing Proportions and Variances | `Part 6 - Comparing Proportions and Variances.ipynb` | 42 |
+| 7 Chi-Squared Tests | `Part 7 - Chi-Squared Tests.ipynb` | 39 |
+| 8 One-Way and Two-Way ANOVA | `Part 8 - One-Way and Two-Way ANOVA.ipynb` | 39 |
+| 9 Correlation and Regression | `Part 9 - Correlation and Regression.ipynb` | 44 |
+| 10 Bayesian Inference and Forecasting | `Part 10 - Bayesian Inference and Forecasting.ipynb` | 40 |
+
+**Conventions across the notebooks (for agents editing them):** each testing part follows the five steps (hypotheses, assumption check, test, decision with effect size, business sentence); formulas are plain text (the PDF export does not render LaTeX); small example data are typed into the cells or simulated with `set.seed`; Excel-to-R tables are included per topic; `check_normal()` is defined in the setup cell of the parts that use it. Part 1 reads `students.xlsx` from its own folder, falling back to `../v1-slides/Practical/1- Descriptive Statistics - Practical Exercises/`. The notebooks need the packages `readxl`, `car` and `pwr`.
+
+**Still to do before v3 can be taught or published:** instructor review of each part; a `v3-` prefix and a student table in `scripts/publish.py` and the root `README.md`; decide the v2/v3 switch next semester (then archive the unused version).
 
 ## When this version is dropped
 Move to `archive/`. If it is chosen, v1 and v2 are archived instead, and `scripts/publish.py` and the root README switch to it (use a `v3-` asset prefix while v1/v2 links are still live).

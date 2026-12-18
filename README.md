@@ -55,7 +55,7 @@ Cases 1–6 draw on Berenson, Levine and Krehbiel, *Basic Business Statistics: C
 |:--|:--|:--|:--|
 | **v1** | `Material/v1-slides/` | Parts 1-3 as slide decks (PDF) with R scripts | **Active: taught this semester; the "Slides version" table above** |
 | **v2** | `Material/v2-notebooks/` | The same material as R notebooks, Parts 1-4 | Complete and published; the "Notebook version" table above |
-| **v3** | `Material/v3-revamp/` | Revamp: notebooks only, structured on Professor Leonard's eight lectures | In development; not published |
+| **v3** | `Material/v3-revamp/` | Revamp: notebooks only, structured on Professor Leonard's eight lectures | Complete draft (10 notebooks), awaiting review; not published |
 
 Next semester the instructor picks v2 or v3 and the unused version is archived. Each folder has its own `README.md`; `CLAUDE.md` gives the same map for AI agents.
 
