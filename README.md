@@ -49,7 +49,21 @@ Cases 1–6 draw on Berenson, Levine and Krehbiel, *Basic Business Statistics: C
 
 ## For the instructor
 
-- `Material/`: the three PowerPoint decks (kept local, not on GitHub), their PDFs and their companion R scripts.
-- `Material/Practical/`: the Excel practicals. Only `students.xlsx` is published; the solution workbooks stay local.
+### Course versions (three sets side by side)
+
+| Version | Folder | What it is | Status |
+|:--|:--|:--|:--|
+| **v1** | `Material/v1-slides/` | Parts 1-3 as slide decks (PDF) with R scripts | **Active: taught this semester; the "Slides version" table above** |
+| **v2** | `Material/v2-notebooks/` | The same material as R notebooks, Parts 1-4 | Complete and published; the "Notebook version" table above |
+| **v3** | `Material/v3-revamp/` | Revamp: notebooks only, structured on Professor Leonard's eight lectures | In development; not published |
+
+Next semester the instructor picks v2 or v3 and the unused version is archived. Each folder has its own `README.md`; `CLAUDE.md` gives the same map for AI agents.
+
+### Files
+
+- `Material/v1-slides/`: the three PowerPoint decks (.pptx kept local, not on GitHub), their PDFs and companion R scripts.
+- `Material/v2-notebooks/`: the four notebooks and their PDFs.
+- `Material/v3-revamp/`: the revamped course (in development).
+- `Material/Practical/`: the Excel practicals, shared by v1 and v2. Only `students.xlsx` is published; the solution workbooks stay local.
 - `Material/Extended Applications/`: the extended cases (Quarto source, notebooks, PDFs, R scripts and `data/`).
-- To publish after editing a deck or a workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`.
+- To publish after editing a deck, notebook or workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks and notebooks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`. v3 is not published yet.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Publish the course: python3 scripts/publish.py -m "message"
 
-1. Exports each Material/*.pptx to PDF when the deck is newer than its PDF (LibreOffice).
+1. Exports each Material/v1-slides/*.pptx to PDF when the deck is newer than its PDF (LibreOffice).
 2. Builds the student downloads in _build/release/: slide PDFs, one ZIP per Excel practical
    (students.xlsx only, never the solutions) and the extended applications.
 3. Commits the README, scripts and Material (no .pptx, no solutions) and pushes main.
@@ -13,13 +13,16 @@ import argparse, shutil, subprocess, sys, urllib.request, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAT = ROOT / 'Material'
+MAT = ROOT / 'Material'          # shared: Practical/ and Extended Applications/
+V1 = MAT / 'v1-slides'          # v1: slide decks (ACTIVE) - see Material/v1-slides/README.md
+V2 = MAT / 'v2-notebooks'       # v2: same material as notebooks
+# v3-revamp/ is in development and is NOT published by this script yet
 EXT = MAT / 'Extended Applications'
 OUT = ROOT / '_build' / 'release'
 REPO = 'msfasha/307312-Applied-Statistics'
 TAG = 'materials'
 
-DECKS = {  # deck in Material/ -> download name
+DECKS = {  # deck in Material/v1-slides -> download name
     'Part 1 Descriptive Statistics': 'Part-1-Descriptive-Statistics.pdf',
     'Part 2 - Introduction to Probability Distributions': 'Part-2-Probability-Distributions.pdf',
     'Part 3 - Introduction to Inferential Statistics': 'Part-3-Inferential-Statistics.pdf',
@@ -39,8 +42,8 @@ def run(*cmd, **kw):
     return subprocess.run(cmd, check=True, cwd=ROOT, **kw)
 
 
-NB = MAT / 'Notebooks'  # notebook version of Parts 3 and 4 (split from the slide deck)
-NOTEBOOKS = {  # notebook in Material/Notebooks -> download name (without extension)
+NB = V2  # v2 notebooks, Parts 1 to 4
+NOTEBOOKS = {  # notebook in Material/v2-notebooks -> download name (without extension)
     'Part 1 - Descriptive Statistics': 'Notebook-Part-1-Descriptive-Statistics',
     'Part 2 - Introduction to Probability Distributions': 'Notebook-Part-2-Probability-Distributions',
     'Part 3 - Introduction to Inferential Statistics': 'Notebook-Part-3-Inferential-Statistics',
@@ -62,9 +65,9 @@ def export_notebooks():
 
 def export_decks():
     for stem in DECKS:
-        pptx, pdf = MAT / f'{stem}.pptx', MAT / f'{stem}.pdf'
+        pptx, pdf = V1 / f'{stem}.pptx', V1 / f'{stem}.pdf'
         if pptx.exists() and (not pdf.exists() or pptx.stat().st_mtime > pdf.stat().st_mtime):
-            run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(MAT), str(pptx),
+            run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(V1), str(pptx),
                 stdout=subprocess.DEVNULL)
         if not pdf.exists():
             sys.exit(f'Missing {pdf}')
@@ -74,9 +77,9 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     for stem, name in DECKS.items():
-        shutil.copy2(MAT / f'{stem}.pdf', OUT / name)
-        if (MAT / f'{stem}.R').exists():  # companion R script: Part-N-R-code.R
-            shutil.copy2(MAT / f'{stem}.R', OUT / (name.split('-')[0] + '-' + name.split('-')[1] + '-R-code.R'))
+        shutil.copy2(V1 / f'{stem}.pdf', OUT / name)
+        if (V1 / f'{stem}.R').exists():  # companion R script: Part-N-R-code.R
+            shutil.copy2(V1 / f'{stem}.R', OUT / (name.split('-')[0] + '-' + name.split('-')[1] + '-R-code.R'))
     for stem, name in NOTEBOOKS.items():
         for ext in ('ipynb', 'pdf'):
             shutil.copy2(NB / f'{stem}.{ext}', OUT / f'{name}.{ext}')
@@ -86,7 +89,7 @@ def build():
         with zipfile.ZipFile(OUT / name, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(src, f'{Path(name).stem}/students.xlsx')
             for stem, r in PRACTICAL_R.get(folder, {}).items():  # R script next to students.xlsx
-                z.write(MAT / f'{stem}.R', f'{Path(name).stem}/{r}')
+                z.write(V1 / f'{stem}.R', f'{Path(name).stem}/{r}')
     files = sorted(p for p in EXT.rglob('*') if p.is_file() and p.suffix in {'.ipynb', '.R', '.csv', '.md'})
     with zipfile.ZipFile(OUT / EXT_ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
         for p in files:
