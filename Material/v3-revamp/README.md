@@ -46,7 +46,7 @@ All ten parts are drafted (instructor review pending). Each notebook is self-con
 
 **Conventions across the notebooks (for agents editing them):** each testing part follows the five steps (hypotheses, assumption check, test, decision with effect size, business sentence); formulas are plain text (the PDF export does not render LaTeX); small example data are typed into the cells or simulated with `set.seed`; Excel-to-R tables are included per topic; `check_normal()` is defined in the setup cell of the parts that use it. Part 1 reads `students.xlsx` from its own folder, falling back to `../v1-slides/Practical/1- Descriptive Statistics - Practical Exercises/`. The notebooks need the packages `readxl`, `car` and `pwr`.
 
-**Still to do before v3 can be taught or published:** instructor review of each part; a `v3-` prefix and a student table in `scripts/publish.py` and the root `README.md`; decide the v2/v3 switch next semester (then archive the unused version).
+**Still to do before v3 can be taught or published:** instructor review of each part; publishing: `python3 scripts/publish.py --with-v3 -m "..."` builds and uploads the notebooks and PDFs as `v3-Part-N-...` release assets (opt-in; a normal publish ignores v3 and never deletes published `v3-` files), then paste the table from `python3 scripts/publish.py --print-v3-table` into the root `README.md`; decide the v2/v3 switch next semester (then archive the unused version).
 
 ## When this version is dropped
 Move to `archive/`. If it is chosen, v1 and v2 are archived instead, and `scripts/publish.py` and the root README switch to it (use a `v3-` asset prefix while v1/v2 links are still live).

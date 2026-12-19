@@ -13,6 +13,7 @@ Each version folder has its own `README.md`; read it before touching that versio
 
 ## Rules
 - Do not rename or move release asset names produced by `scripts/publish.py` for v1/v2: students' links depend on them. After any path change run `python3 scripts/publish.py --dry-run` and compare asset names with the live release (`gh release view materials`).
+- v3 is published only with `python3 scripts/publish.py --with-v3` (assets named `v3-...`); a normal publish never builds, uploads or deletes v3 files. Do not use `--with-v3` until the user says v3 is approved.
 - Ask before publishing, pushing or committing. `python3 scripts/publish.py -m "msg"` commits, pushes main and updates the Release; only run it when the user asks.
 - Never publish solutions. `.pptx` and `Material/v1-slides/original inferential/` stay local (git-ignored).
 - Course title everywhere: "307312 Applied Statistics for Business".

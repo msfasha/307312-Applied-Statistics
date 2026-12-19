@@ -65,4 +65,4 @@ Next semester the instructor picks v2 or v3 and the unused version is archived. 
 - `Material/v2-notebooks/`: the four notebooks and their PDFs.
 - `Material/v3-revamp/`: the revamped course (in development).
 - `Material/Extended Applications/`: the extended cases (Quarto source, notebooks, PDFs, R scripts and `data/`).
-- To publish after editing a deck, notebook or workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks and notebooks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`. v3 is not published yet.
+- To publish after editing a deck, notebook or workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks and notebooks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`. v3 is opt-in: `--with-v3` publishes the v3 notebooks as `v3-` assets (not yet done).

@@ -8,6 +8,11 @@
 4. Uploads the downloads to the GitHub Release "materials" and removes any older asset.
 5. Checks every README download link.
 Use --dry-run to stop after step 2.
+
+v3 (Material/v3-revamp, notebooks only) is OPT-IN: add --with-v3 to build and upload it as assets named
+"v3-Part-N-....ipynb/.pdf". Without the flag nothing from v3 is built or published, and any v3 assets
+already on the Release are left alone. After the first --with-v3 publish, add the student table printed by
+--print-v3-table to README.md (the link check at the end of a publish then covers it).
 """
 import argparse, shutil, subprocess, sys, urllib.request, zipfile
 from pathlib import Path
@@ -16,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAT = ROOT / 'Material'          # shared: Extended Applications/
 V1 = MAT / 'v1-slides'          # v1: slide decks (ACTIVE) - see Material/v1-slides/README.md
 V2 = MAT / 'v2-notebooks'       # v2: same material as notebooks
-# v3-revamp/ is in development and is NOT published by this script yet
+V3 = MAT / 'v3-revamp'          # v3: revamped notebooks (published only with --with-v3)
 EXT = MAT / 'Extended Applications'
 OUT = ROOT / '_build' / 'release'
 REPO = 'msfasha/307312-Applied-Statistics'
@@ -51,11 +56,35 @@ NOTEBOOKS = {  # notebook in Material/v2-notebooks -> download name (without ext
 }
 
 
-def export_notebooks():
+V3_PREFIX = 'v3-'
+V3_NOTEBOOKS = {  # notebook in Material/v3-revamp -> (download name without extension, student-table title)
+    'Part 1 - Descriptive Statistics': ('v3-Part-1-Descriptive-Statistics', 'Part 1. Descriptive Statistics'),
+    'Part 2 - Probability Distributions and Normality': ('v3-Part-2-Probability-Distributions-and-Normality', 'Part 2. Probability Distributions and Normality'),
+    'Part 3 - Hypothesis Testing, Significance and Power': ('v3-Part-3-Hypothesis-Testing-Significance-and-Power', 'Part 3. Hypothesis Testing, Significance and Power'),
+    'Part 4 - Testing Means and Variances; Sample Size': ('v3-Part-4-Testing-Means-and-Variances-Sample-Size', 'Part 4. Testing Means and Variances; Sample Size'),
+    'Part 5 - Comparing Two Means': ('v3-Part-5-Comparing-Two-Means', 'Part 5. Comparing Two Means'),
+    'Part 6 - Comparing Proportions and Variances': ('v3-Part-6-Comparing-Proportions-and-Variances', 'Part 6. Comparing Proportions and Variances'),
+    'Part 7 - Chi-Squared Tests': ('v3-Part-7-Chi-Squared-Tests', 'Part 7. Chi-Squared Tests'),
+    'Part 8 - One-Way and Two-Way ANOVA': ('v3-Part-8-ANOVA', 'Part 8. One-Way and Two-Way ANOVA'),
+    'Part 9 - Correlation and Regression': ('v3-Part-9-Correlation-and-Regression', 'Part 9. Correlation and Regression'),
+    'Part 10 - Bayesian Inference and Forecasting': ('v3-Part-10-Bayesian-Inference-and-Forecasting', 'Part 10. Bayesian Inference and Forecasting'),
+}
+
+
+def print_v3_table():
+    """The README table for the v3 notebooks (paste it into README.md after the first --with-v3 publish)."""
+    base = f'https://github.com/{REPO}/releases/latest/download'
+    print('| Part | PDF | Notebook |\n|:--|:--|:--|')
+    for name, title in V3_NOTEBOOKS.values():
+        print(f'| **{title}** | [PDF]({base}/{name}.pdf) | [Notebook]({base}/{name}.ipynb) |')
+
+
+def export_notebooks(folder=None, stems=None):
     """Notebook -> PDF (nbconvert to HTML, then headless Chrome) when the notebook is newer."""
     import tempfile
-    for stem in NOTEBOOKS:
-        nb, pdf = NB / f'{stem}.ipynb', NB / f'{stem}.pdf'
+    folder = folder or NB
+    for stem in (stems if stems is not None else NOTEBOOKS):
+        nb, pdf = folder / f'{stem}.ipynb', folder / f'{stem}.pdf'
         if not pdf.exists() or nb.stat().st_mtime > pdf.stat().st_mtime:
             with tempfile.TemporaryDirectory() as t:
                 run('jupyter', 'nbconvert', '--to', 'html', str(nb), '--output-dir', t, '--output', 'nb')
@@ -73,7 +102,7 @@ def export_decks():
             sys.exit(f'Missing {pdf}')
 
 
-def build():
+def build(with_v3=False):
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     for stem, name in DECKS.items():
@@ -84,6 +113,10 @@ def build():
         for ext in ('ipynb', 'pdf'):
             shutil.copy2(NB / f'{stem}.{ext}', OUT / f'{name}.{ext}')
     shutil.copy2(NB / 'Part 3 Data' / 'Part 3 data.xlsx', OUT / 'Part-3-Data.xlsx')
+    if with_v3:
+        for stem, (name, _) in V3_NOTEBOOKS.items():
+            for ext in ('ipynb', 'pdf'):
+                shutil.copy2(V3 / f'{stem}.{ext}', OUT / f'{name}.{ext}')
     for folder, name in PRACTICALS.items():
         src = V1 / 'Practical' / folder / 'students.xlsx'
         with zipfile.ZipFile(OUT / name, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -111,12 +144,14 @@ def commit_and_push(message):
     run('git', 'push', 'origin', 'HEAD:main')
 
 
-def release():
+def release(with_v3=False):
     run('gh', 'release', 'upload', TAG, *map(str, sorted(OUT.iterdir())), '--clobber', '-R', REPO)
     keep = {p.name for p in OUT.iterdir()}
     names = subprocess.run(['gh', 'release', 'view', TAG, '-R', REPO, '--json', 'assets', '-q', '.assets[].name'],
                            check=True, capture_output=True, text=True).stdout.split()
     for n in names:
+        if not with_v3 and n.startswith(V3_PREFIX):  # a run without --with-v3 must not delete published v3 files
+            continue
         if n not in keep:
             run('gh', 'release', 'delete-asset', TAG, n, '-y', '-R', REPO)
 
@@ -139,11 +174,17 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('-m', '--message', default='Update course material')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--with-v3', action='store_true', help='also build and publish the v3 notebooks (assets named v3-...)')
+    ap.add_argument('--print-v3-table', action='store_true', help='print the README table for the v3 notebooks and exit')
     a = ap.parse_args()
+    if a.print_v3_table:
+        print_v3_table(); sys.exit(0)
     export_notebooks()
+    if a.with_v3:
+        export_notebooks(V3, V3_NOTEBOOKS)
     export_decks()
-    build()
+    build(a.with_v3)
     if not a.dry_run:
         commit_and_push(a.message)
-        release()
+        release(a.with_v3)
         verify()
