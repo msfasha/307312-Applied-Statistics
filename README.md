@@ -25,6 +25,23 @@ The same material as R notebooks: text, examples and runnable R code in one file
 
 Videos from earlier semesters: [Old material videos](https://1drv.ms/f/c/29f960dd4fcda274/IgAaiKNu3O8ZRLXnH0q3p4UnAQr1rVPSyMg0kNE2thO3VrY?e=M1dgFV)
 
+### Version 3 (revamp): notebooks, Parts 1 to 10
+
+A revamped set of R notebooks covering the full course in ten parts, from descriptive statistics to Bayesian inference and forecasting. Open the notebook in VS Code or Jupyter with the R kernel, or read the PDF. The Part 1 notebook reads `students.xlsx` from the [Practical 1 ZIP](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/Practical-1-Descriptive-Statistics.zip) (keep it in the same folder); the other parts need no data files.
+
+| Part | PDF | Notebook |
+|:--|:--|:--|
+| **Part 1. Descriptive Statistics** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-1-Descriptive-Statistics.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-1-Descriptive-Statistics.ipynb) |
+| **Part 2. Probability Distributions and Normality** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-2-Probability-Distributions-and-Normality.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-2-Probability-Distributions-and-Normality.ipynb) |
+| **Part 3. Hypothesis Testing, Significance and Power** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-3-Hypothesis-Testing-Significance-and-Power.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-3-Hypothesis-Testing-Significance-and-Power.ipynb) |
+| **Part 4. Testing Means and Variances; Sample Size** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-4-Testing-Means-and-Variances-Sample-Size.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-4-Testing-Means-and-Variances-Sample-Size.ipynb) |
+| **Part 5. Comparing Two Means** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-5-Comparing-Two-Means.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-5-Comparing-Two-Means.ipynb) |
+| **Part 6. Comparing Proportions and Variances** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-6-Comparing-Proportions-and-Variances.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-6-Comparing-Proportions-and-Variances.ipynb) |
+| **Part 7. Chi-Squared Tests** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-7-Chi-Squared-Tests.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-7-Chi-Squared-Tests.ipynb) |
+| **Part 8. One-Way and Two-Way ANOVA** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-8-ANOVA.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-8-ANOVA.ipynb) |
+| **Part 9. Correlation and Regression** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-9-Correlation-and-Regression.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-9-Correlation-and-Regression.ipynb) |
+| **Part 10. Bayesian Inference and Forecasting** | [PDF](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-10-Bayesian-Inference-and-Forecasting.pdf) | [Notebook](https://github.com/msfasha/307312-Applied-Statistics/releases/latest/download/v3-Part-10-Bayesian-Inference-and-Forecasting.ipynb) |
+
 ### Extended applications (optional)
 
 Business cases in R for students who want to go further. Your instructor may assign some of them.
@@ -55,7 +72,7 @@ Cases 1–6 draw on Berenson, Levine and Krehbiel, *Basic Business Statistics: C
 |:--|:--|:--|:--|
 | **v1** | `Material/v1-slides/` | Parts 1-3 as slide decks (PDF) with R scripts | **Active: taught this semester; the "Slides version" table above** |
 | **v2** | `Material/v2-notebooks/` | The same material as R notebooks, Parts 1-4 | Complete and published; the "Notebook version" table above |
-| **v3** | `Material/v3-revamp/` | Revamp: notebooks only, structured on Professor Leonard's eight lectures | Complete draft (10 notebooks), awaiting review; not published |
+| **v3** | `Material/v3-revamp/` | Revamp: notebooks only, structured on Professor Leonard's eight lectures | Complete (10 notebooks); published as `v3-` assets; the "Version 3 (revamp)" table above |
 
 Next semester the instructor picks v2 or v3 and the unused version is archived. Each folder has its own `README.md`; `CLAUDE.md` gives the same map for AI agents.
 
@@ -63,6 +80,6 @@ Next semester the instructor picks v2 or v3 and the unused version is archived. 
 
 - `Material/v1-slides/`: the three PowerPoint decks (.pptx kept local, not on GitHub), their PDFs, companion R scripts and the Excel practicals in `Practical/` (only `students.xlsx` is published; the solution workbooks stay local). v2 Part 1 uses Practical 1's `students.xlsx`.
 - `Material/v2-notebooks/`: the four notebooks and their PDFs.
-- `Material/v3-revamp/`: the revamped course (in development).
+- `Material/v3-revamp/`: the revamped course (published with `--with-v3`).
 - `Material/Extended Applications/`: the extended cases (Quarto source, notebooks, PDFs, R scripts and `data/`).
-- To publish after editing a deck, notebook or workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks and notebooks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`. v3 is opt-in: `--with-v3` publishes the v3 notebooks as `v3-` assets (not yet done).
+- To publish after editing a deck, notebook or workbook: `python3 scripts/publish.py -m "what changed"`. It exports the decks and notebooks to PDF, builds the downloads, commits, pushes and updates the GitHub Release `materials`. v3 is opt-in: `--with-v3` publishes the v3 notebooks as `v3-` assets (published 2026-12-19; include `--with-v3` when republishing v3 changes).
