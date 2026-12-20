@@ -41,10 +41,10 @@ All ten parts are drafted (instructor review pending). Each notebook is self-con
 | 6 Comparing Proportions and Variances | `Part 6 - Comparing Proportions and Variances.ipynb` | 42 |
 | 7 Chi-Squared Tests | `Part 7 - Chi-Squared Tests.ipynb` | 39 |
 | 8 One-Way and Two-Way ANOVA | `Part 8 - One-Way and Two-Way ANOVA.ipynb` | 39 |
-| 9 Correlation and Regression | `Part 9 - Correlation and Regression.ipynb` | 44 |
+| 9 Correlation and Regression | `Part 9 - Correlation and Regression.ipynb` | 76 |
 | 10 Bayesian Inference and Forecasting | `Part 10 - Bayesian Inference and Forecasting.ipynb` | 40 |
 
-**Conventions across the notebooks (for agents editing them):** each testing part follows the five steps (hypotheses, assumption check, test, decision with effect size, business sentence); formulas are plain text (the PDF export does not render LaTeX); small example data are typed into the cells or simulated with `set.seed`; Excel-to-R tables are included per topic; `check_normal()` is defined in the setup cell of the parts that use it. Part 1 reads `students.xlsx` from its own folder, falling back to `../v1-slides/Practical/1- Descriptive Statistics - Practical Exercises/`. The notebooks need the packages `readxl`, `car` and `pwr`.
+**Conventions across the notebooks (for agents editing them):** each testing part follows the five steps (hypotheses, assumption check, test, decision with effect size, business sentence); formulas are plain text (the PDF export does not render LaTeX); small example data are typed into the cells or simulated with `set.seed`; Excel-to-R tables are included per topic; `check_normal()` is defined in the setup cell of the parts that use it. Part 1 reads `students.xlsx` from its own folder, falling back to `../v1-slides/Practical/1- Descriptive Statistics - Practical Exercises/`. The notebooks need the packages `readxl`, `car`, `pwr` and (Part 9) `lmtest`. Part 9's assumption section gives each regression assumption a residual plot and a test (RESET, Durbin-Watson, Breusch-Pagan, Shapiro-Wilk, VIF, Cook's distance), a failing example, and a `check_lm()` helper; adapted from the Data Mining (307304) linear regression notebook.
 
 **Still to do before v3 can be taught:** instructor review of each part (republish changes with `python3 scripts/publish.py --with-v3 -m "..."`; a normal publish ignores v3 and never deletes published `v3-` files); decide the v2/v3 switch next semester (then archive the unused version).
 
